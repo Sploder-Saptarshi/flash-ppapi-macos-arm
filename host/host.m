@@ -99,6 +99,45 @@ static void pump_input(void) {
   }
   atomic_store(&g_shm->in_tail, h);
 }
+
+// ---- cookie sync with Electron (see electron/flash-cookies.js): the core uses the process-wide NSHTTPCookieStorage ----
+static NSString *ck_dir; static NSMutableDictionary<NSString *, NSString *> *ck_known; static double ck_in_mtime; static NSString *ck_last_out = @"";
+static NSString *ck_key(NSString *n, NSString *d, NSString *p) { return [NSString stringWithFormat:@"%@|%@|%@", d, p, n]; }
+static void ck_import(void) {
+  NSString *f = [ck_dir stringByAppendingPathComponent:@"to_flash.json"];
+  NSDictionary *at = [[NSFileManager defaultManager] attributesOfItemAtPath:f error:nil]; if (!at) return;
+  double mt = [at.fileModificationDate timeIntervalSince1970]; if (mt == ck_in_mtime) return; ck_in_mtime = mt;
+  NSData *d = [NSData dataWithContentsOfFile:f]; NSArray *arr = d ? [NSJSONSerialization JSONObjectWithData:d options:0 error:nil] : nil; if (![arr isKindOfClass:[NSArray class]]) return;
+  NSHTTPCookieStorage *st = [NSHTTPCookieStorage sharedHTTPCookieStorage];
+  for (NSDictionary *c in arr) {
+    NSMutableDictionary *pr = [NSMutableDictionary dictionary];
+    pr[NSHTTPCookieName] = c[@"name"]; pr[NSHTTPCookieValue] = c[@"value"]; pr[NSHTTPCookiePath] = c[@"path"] ?: @"/";
+    NSString *dom = c[@"domain"]; if ([c[@"hostOnly"] boolValue] && [dom hasPrefix:@"."]) dom = [dom substringFromIndex:1]; pr[NSHTTPCookieDomain] = dom;
+    if ([c[@"secure"] boolValue]) pr[NSHTTPCookieSecure] = @"TRUE";
+    if ([c[@"httpOnly"] boolValue]) pr[@"HttpOnly"] = @"TRUE";
+    double ex = [c[@"expires"] doubleValue]; if (ex > 0) pr[NSHTTPCookieExpires] = [NSDate dateWithTimeIntervalSince1970:ex];
+    NSHTTPCookie *k = [NSHTTPCookie cookieWithProperties:pr]; if (!k) continue;
+    [st setCookie:k]; ck_known[ck_key(k.name, k.domain, k.path)] = k.value;
+  }
+}
+static void ck_export(void) {  // cookies the core received/changed (not just echoes of what we imported)
+  NSMutableArray *out = [NSMutableArray array];
+  for (NSHTTPCookie *k in [NSHTTPCookieStorage sharedHTTPCookieStorage].cookies) {
+    NSString *key = ck_key(k.name, k.domain, k.path); if ([ck_known[key] isEqualToString:k.value]) continue;
+    [out addObject:@{@"name": k.name, @"value": k.value, @"domain": k.domain, @"path": k.path ?: @"/", @"secure": @(k.isSecure), @"httpOnly": @(k.isHTTPOnly), @"hostOnly": @(![k.domain hasPrefix:@"."]), @"expires": @(k.expiresDate ? [k.expiresDate timeIntervalSince1970] : 0)}];
+  }
+  NSData *d = [NSJSONSerialization dataWithJSONObject:out options:0 error:nil]; NSString *js = [[NSString alloc] initWithData:d encoding:NSUTF8StringEncoding];
+  if ([js isEqualToString:ck_last_out] || !out.count) return; ck_last_out = js;
+  NSString *f = [ck_dir stringByAppendingPathComponent:@"from_flash.json"]; [d writeToFile:f atomically:YES];
+  for (NSDictionary *c in out) ck_known[ck_key(c[@"name"], c[@"domain"], c[@"path"])] = c[@"value"];
+  fprintf(stderr, "[host] cookies exported: %lu\n", (unsigned long)out.count);
+}
+static void ck_start(void) {
+  const char *d = getenv("FLASH_COOKIE_DIR"); if (!d) return; ck_dir = @(d); ck_known = [NSMutableDictionary dictionary];
+  ck_import();
+  [[NSNotificationCenter defaultCenter] addObserverForName:NSApplicationDidFinishLaunchingNotification object:nil queue:nil usingBlock:^(NSNotification *n) {
+    [NSTimer scheduledTimerWithTimeInterval:0.25 repeats:YES block:^(NSTimer *t) { ck_import(); ck_export(); }]; }];
+}
 static void hide_windows(NSNotification *n) {
   NSWindow *w = n.object; [w setAlphaValue:0];
   [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
@@ -123,6 +162,7 @@ int main(int argc, char **argv) {
   /* headless CI/hidden window: the app can never really become active/key, so report it as such (core drops clicks/keys otherwise) */
   { Method a = class_getInstanceMethod([NSWindow class], @selector(isKeyWindow)); method_setImplementation(a, imp_implementationWithBlock(^BOOL(id s_) { return YES; }));
     Method b = class_getInstanceMethod([NSApplication class], @selector(isActive)); method_setImplementation(b, imp_implementationWithBlock(^BOOL(id s_) { return YES; })); }
+  ck_start();
   void *h = dlopen(core_path, RTLD_NOW);
   if (!h) { fprintf(stderr, "dlopen: %s\n", dlerror()); return 3; }
   int (*cm)(int, char **) = dlsym(h, "main");
