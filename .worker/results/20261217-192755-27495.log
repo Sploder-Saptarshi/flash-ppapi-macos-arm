@@ -1,0 +1,5 @@
+standalone core flushes/s (visible window): 49
+.worker/queue/20261217-192755-27495.sh: line 11: 16107 Terminated: 15          FLASH_SHOW=1 "$H/Flash Player" "$H/core.bundle" /tmp/fshm "$PWD/work/anim.swf" > /dev/null 2>&1
+RAF 19.2
+RAF 22.6
+RAF 19.9
