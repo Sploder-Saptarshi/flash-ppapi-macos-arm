@@ -6,6 +6,6 @@ app.commandLine.appendSwitch('no-sandbox');
 app.whenReady().then(() => {
   console.log('electron', process.versions.electron, 'chrome', process.versions.chrome, 'arch', process.arch);
   const w = new BrowserWindow({ width: 400, height: 300, show: true, webPreferences: { plugins: true } });
-  w.loadURL('data:text/html,<embed type="application/x-shockwave-flash" src="about:blank" width="300" height="200">');
+  w.loadFile(process.env.PAGE);
   setTimeout(() => app.quit(), Number(process.env.WAIT_MS || 12000));
 });
