@@ -75,7 +75,7 @@ static char *ei_in_invoke(const char *xml) {
     if (nm && !strcmp(nm, name)) {
       void **vt = *(void ***)node;
       if (g_ei_trace) fprintf(stderr, "[host] ei invoke %s node=%p vt[3]=%p\n", name, node, vt[3]);
-      return ((char *(*)(void *, const char *, void *))vt[3])(node, xml, node);
+      return ((char *(*)(void *, const char *, void *, unsigned long))vt[3])(node, xml, node, 0);
     }
   }
   if (g_ei_trace) fprintf(stderr, "[host] ei invoke: no callback '%s'\n", name);
