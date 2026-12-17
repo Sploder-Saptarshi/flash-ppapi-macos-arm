@@ -184,3 +184,9 @@ Broker/sandbox mode verified too: OBJID=flashobj, FROMJS result=14.
 ### Sploder EI verified (tests/sploder_ei.sh, sandbox+broker)
 play.php: `window.top.location.href` eval returns the page URL. ppg.php (creator5_b22 + TextureGenBridge): `console.log` calls, `addCallback scrollEvent` -> ok, and the `setupScrolling` helper is injected via eval, all through the Chromium-sandboxed broker path.
 Screenshots (sandbox+broker, job 20261217-225523-28026): play.php renders the game (Trampoline One Shot) and ppg.php shows the Physics Puzzle Maker welcome dialog, with EI active.
+
+### SharedObject persistence — verified (tests/so3.sh)
+Two separate Electron launches: run 1 → COUNT=1, run 2 → `RUN COUNT=2, flush=flushed`. Store: `~/Library/Preferences/Macromedia/Flash Player/#SharedObjects/<hash>/localhost/persisttest.sol` (the standard Flash location, same as the x86 player).
+
+### PPB_* interfaces the browser offers (URLLoader/Flash/Clipboard/Menu)
+The shim is the PPAPI *plugin*; the core is the standalone player, which does its own networking (cookies bridged), uses NSPasteboard/NSMenu natively in the host process, and has no PPB dependence. So these browser-side interfaces are not required by the core; remaining differences are limited to browser-integrated behaviours (e.g. Chromium-owned context menu, PPB_URLLoader-routed loads).
