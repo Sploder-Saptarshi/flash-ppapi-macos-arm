@@ -22,7 +22,7 @@ cd ../../..
 cp tests/swf/fps3.swf work/fps3.swf
 cat > work/fps.html <<X
 <html><body style='margin:0'><script>
-var raf=0; (function f(){raf++; requestAnimationFrame(f);})();
+console.log('PLUGINS='+Array.from(navigator.plugins).map(function(p){return p.name+':'+p.description}).join('|')); var raf=0; (function f(){raf++; requestAnimationFrame(f);})();
 setTimeout(function(){ var e=document.querySelector('embed'), c0=e.getCount(), r0=raf, t0=performance.now();
   setTimeout(function(){ var c1=e.getCount(), r1=raf, dt=(performance.now()-t0)/1000;
     console.log('FPS flash='+((c1-c0)/dt).toFixed(1)+' pageRAF='+((r1-r0)/dt).toFixed(1)); }, 5000); }, 5000);
@@ -31,8 +31,8 @@ X
 cp work/fps.html work/x86/el/fps.html; cp work/fps.html work/el/fps.html
 pkill -f Electron; pkill -f "Flash Player.app"
 echo "== x86 Pepper under Rosetta"
-(cd work/x86/el && arch -x86_64 env PAGE="$PWD/fps.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=30000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
-sleep 14; screencapture -x $OUT/x86.png; sleep 20; pgrep -fl "Electron" | head -3; grep -a "FPS\|arch\|rror\|ppapi\|plugin" $OUT/x86.log | head
+(cd work/x86/el && arch -x86_64 env ELECTRON_ENABLE_LOGGING=1 PAGE="$PWD/fps.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=30000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
+sleep 14; screencapture -x $OUT/x86.png; sleep 20; pgrep -fl "Electron" | head -3; grep -a -i "PLUGINS\|FPS\|arch\|rror\|ppapi\|plugin\|pepper" $OUT/x86.log | head -20
 pkill -f Electron; sleep 2
 echo "== our arm64"
 BUILD_ONLY=1 bash tests/electron_shim.sh > $OUT/build.log 2>&1
