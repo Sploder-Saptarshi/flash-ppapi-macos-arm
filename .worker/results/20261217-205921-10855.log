@@ -1,0 +1,8 @@
+ffe
+::warning::Cask 'jpexs-ffdec' is unavailable: No Cask with this name exists.
+[34m==>[0m [1mSearching for similarly named casks...[0m
+::error::No casks found for jpexs-ffdec.
+-rw-r--r--  1 runner  staff  12498 Dec 17 20:59 contest.swf
+FF=
+.worker/queue/20261217-205921-10855.sh: line 6: : command not found
+grep: out_contest.swf: No such file or directory
