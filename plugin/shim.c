@@ -18,6 +18,9 @@
 #include "ppapi/c/ppb_graphics_2d.h"
 #include "ppapi/c/ppb_image_data.h"
 #include "ppapi/c/ppb_instance.h"
+#include "ppapi/c/ppb_url_loader.h"
+#include "ppapi/c/ppb_url_response_info.h"
+#include "ppapi/c/pp_var.h"
 #include "ppapi/c/ppb_view.h"
 #include "ppapi/c/ppb_input_event.h"
 #include "ppapi/c/ppp_input_event.h"
@@ -100,23 +103,8 @@ static void bundle_path(char *out) {
   snprintf(out, PATH_MAX, "%s/../Resources/host/Flash Player.app/Contents/MacOS", dirname(p));
 }
 
-static PP_Bool DidCreate(PP_Instance i, uint32_t argc, const char *argn[], const char *argv[]) {
-  const char *src = NULL, *fv = NULL;
-  for (uint32_t k = 0; k < argc; k++) {
-    if (!strcasecmp(argn[k], "src")) src = argv[k];
-    if (!strcasecmp(argn[k], "flashvars")) fv = argv[k];
-  }
-  LOG("DidCreate inst=%d src=%s flashvars=%s", (int)i, src ? src : "(null)", fv ? fv : "(null)");
-  if (!src || !*src) return PP_TRUE;  // nothing to play (probe instance)
-  char url[8192]; snprintf(url, sizeof url, "%s", src);
-  if (url_if && var_if) {  // absolute URL of the plugin source
-    struct PP_Var v = url_if->GetPluginInstanceURL(i, NULL);
-    if (v.type == PP_VARTYPE_STRING) { uint32_t n; const char *c = var_if->VarToUtf8(v, &n); if (c && n && n < sizeof url) { memcpy(url, c, n); url[n] = 0; } var_if->Release(v); }
-    else LOG("GetPluginInstanceURL gave type %d", (int)v.type);
-  }
-  if (!strncmp(url, "file://", 7)) memmove(url, url + 7, strlen(url) - 6);
-  else append_q(url, sizeof url, fv);
-  LOG("resolved url=%s", url);
+static void start_instance(PP_Instance i, const char *url) {
+  if (find(i)) return;
   Inst *S = calloc(1, sizeof *S); S->inst = i; S->active = 1;
   for (int k = 0; k < MAXI; k++) if (!insts[k]) { insts[k] = S; break; }
   snprintf(S->shmpath, sizeof S->shmpath, "/tmp/flashshim-%d-%d", getpid(), (int)i);
@@ -134,6 +122,26 @@ static PP_Bool DidCreate(PP_Instance i, uint32_t argc, const char *argn[], const
   LOG("spawn rc=%d pid=%d", rc, (int)S->child);
   in_if->RequestInputEvents(i, PP_INPUTEVENT_CLASS_MOUSE | PP_INPUTEVENT_CLASS_WHEEL | PP_INPUTEVENT_CLASS_KEYBOARD);
   schedule(S, 4);
+}
+
+static PP_Bool DidCreate(PP_Instance i, uint32_t argc, const char *argn[], const char *argv[]) {
+  const char *src = NULL, *fv = NULL;
+  for (uint32_t k = 0; k < argc; k++) {
+    if (!strcasecmp(argn[k], "src")) src = argv[k];
+    if (!strcasecmp(argn[k], "flashvars")) fv = argv[k];
+  }
+  LOG("DidCreate inst=%d src=%s flashvars=%s", (int)i, src ? src : "(null)", fv ? fv : "(null)");
+  if (!src || !*src) return PP_TRUE;  // nothing to play (probe instance)
+  char url[8192]; snprintf(url, sizeof url, "%s", src);
+  if (url_if && var_if) {  // absolute URL of the plugin source
+    struct PP_Var v = url_if->GetPluginInstanceURL(i, NULL);
+    if (v.type == PP_VARTYPE_STRING) { uint32_t n; const char *c = var_if->VarToUtf8(v, &n); if (c && n && n < sizeof url) { memcpy(url, c, n); url[n] = 0; } var_if->Release(v); }
+    else LOG("GetPluginInstanceURL gave type %d", (int)v.type);
+  }
+  if (!strncmp(url, "file://", 7)) memmove(url, url + 7, strlen(url) - 6);
+  else append_q(url, sizeof url, fv);
+  LOG("resolved url=%s", url);
+  start_instance(i, url);
   return PP_TRUE;
 }
 static void DidDestroy(PP_Instance i) {
@@ -186,7 +194,22 @@ static PP_Bool HandleInputEvent(PP_Instance i, PP_Resource ev) {
 }
 static struct PPP_InputEvent_0_1 ppp_input = {HandleInputEvent};
 static void DidChangeFocus(PP_Instance i, PP_Bool f) {}
-static PP_Bool HandleDocumentLoad(PP_Instance i, PP_Resource l) { return PP_FALSE; }
+/* a .swf opened as the top-level document: take the URL from the response, the core fetches the SWF itself */
+static PP_Bool HandleDocumentLoad(PP_Instance i, PP_Resource l) {
+  if (find(i)) return PP_TRUE;
+  const struct PPB_URLLoader_1_0 *ul = g_get(PPB_URLLOADER_INTERFACE_1_0); const struct PPB_URLResponseInfo_1_0 *ri = g_get(PPB_URLRESPONSEINFO_INTERFACE_1_0);
+  if (!ul || !ri || !var_if) return PP_FALSE;
+  PP_Resource resp = ul->GetResponseInfo(l); if (!resp) return PP_FALSE;
+  struct PP_Var v = ri->GetProperty(resp, PP_URLRESPONSEPROPERTY_URL);
+  char url[8192] = ""; if (v.type == PP_VARTYPE_STRING) { uint32_t n; const char *c = var_if->VarToUtf8(v, &n); if (c && n < sizeof url) { memcpy(url, c, n); url[n] = 0; } var_if->Release(v); }
+  core->ReleaseResource(resp);
+  LOG("HandleDocumentLoad inst=%d url=%s", (int)i, url);
+  if (!*url) return PP_FALSE;
+  ul->Close(l);
+  if (!strncmp(url, "file://", 7)) memmove(url, url + 7, strlen(url) - 6);
+  start_instance(i, url);
+  return PP_TRUE;
+}
 static struct PPP_Instance_1_1 ppp_inst = {DidCreate, DidDestroy, DidChangeView, DidChangeFocus, HandleDocumentLoad};
 
 __attribute__((visibility("default"))) int32_t PPP_InitializeModule(PP_Module m, PPB_GetInterface g) {
