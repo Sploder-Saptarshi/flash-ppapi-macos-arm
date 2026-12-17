@@ -68,3 +68,30 @@ Perf on the headless runner (software GL, ~20 rAF/s ceiling for plain Chromium):
 ~10-14 frames/s delivered through Graphics2D, i.e. limited by Chromium's compositor here, not by the core
 (tests/bench.sh). Needs a real-GPU machine for a true parity number.
 TODO: input events (PPP_InputEvent -> NSEvent injection in host), PPB_URLLoader for http SWFs, resize, sandbox.
+
+## Milestone 5 – input (mouse, keyboard, wheel)
+Electron -> `PPP_InputEvent` -> shm ring -> host timer -> core.  Findings (found by disassembling the core, `otool -tvV`):
+* `FP_FPWindow -sendEvent:` hands left-click events to `NSWindow`, which drops synthetic clicks in a headless app: the host calls
+  `-[FP_FPWindow mouseDown:/mouseUp:/mouseDragged:/rightMouse*]` directly.
+* `-[FP_FPContentView keyDown:]` goes through `interpretKeyEvents:` (text input system) which does nothing headless: the host calls
+  `-sendFlashKey:keyCode:modifiers:(char, macKeyCode, NSEventModifierFlags)` directly; key-up uses `keyUp:`.
+* The host reports `NSWindow.isKeyWindow` / `NSApplication.isActive` as YES and must NOT set `ignoresMouseEvents`.
+* Synthetic Electron `keyDown` arrives as `PP_INPUTEVENT_TYPE_KEYDOWN` (real keyboards: RAWKEYDOWN + CHAR): the shim accepts either once per press.
+* Verified with tools/mkswf_ctrl.py (`tests/ctrl.sh`): mouse follow, mouse down/up (red/green), arrow keys (Key listener and Key.isDown with autorepeat).
+
+## Milestone 6 – cookies (`electron/flash-cookies.js` + host `ck_*`)
+The core networks with its own NSURLSession, so Chromium's jar is mirrored through JSON files in `FLASH_COOKIE_DIR`
+(`to_flash.json` Electron->Flash incl. HttpOnly, `from_flash.json` Flash->Electron, 250 ms / 300 ms polling).
+Usage: `require('./flash-cookies').attach(session.defaultSession)` in the main process before loading pages (sets FLASH_COOKIE_DIR, inherited by plugin+host).
+Verified with tests/cookies.sh (tests/cookie_server.py + tools/mkswf_cookie.py): the SWF's own requests carry an HttpOnly Chromium cookie
+and a `Set-Cookie` answered to the SWF appears in Chromium's jar.
+
+## Milestone 7 – Sploder (tests/sploder.sh)
+play.php?s=113_1645 (game2.swf + contest.swf + events7.swf) and make/ppg.php (creator5_b22.swf + TextureGenBridge.swf) load and show the game / the Physics Puzzle Maker welcome dialog with cookies bridged (PHPSESSID exported).
+
+## Known differences from the x86_64 Pepper Flash (not yet done)
+* ExternalInterface / JS<->AS scripting (needs PPP_Instance_Private + PPB_Var bridge; the standalone core has no scripting host).
+* A .swf opened as the top-level document (`HandleDocumentLoad`), `PPB_URLLoader` based loads, `PPB_Flash_*` interfaces (clipboard, fullscreen, context menu, settings dialog).
+* Plugin-view resize is not propagated to the core window; frames are copied (glReadPixels -> shm -> ImageData), so speed depends on GPU readback: parity with the standalone's frame rate is not achieved on the software-GL CI runner (needs real GPU hardware; next step PBO/IOSurface).
+* Audio goes straight to CoreAudio from the host process (not routed through Chromium).
+* Runs with `--no-sandbox` (host is spawned from the plugin).
