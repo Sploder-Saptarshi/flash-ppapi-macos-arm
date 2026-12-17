@@ -125,6 +125,9 @@ int main(int argc, char **argv) {
     [[NSRunLoop currentRunLoop] addTimer:[NSTimer timerWithTimeInterval:0.004 repeats:YES block:^(NSTimer *t){ pump_input(); }] forMode:NSEventTrackingRunLoopMode]; }];
   if (!getenv("FLASH_SHOW"))
     [[NSNotificationCenter defaultCenter] addObserverForName:NSWindowDidUpdateNotification object:nil queue:nil usingBlock:^(NSNotification *n){ hide_windows(n); }];
+  /* headless CI/hidden window: the app can never really become active/key, so report it as such (core drops clicks/keys otherwise) */
+  { Method a = class_getInstanceMethod([NSWindow class], @selector(isKeyWindow)); method_setImplementation(a, imp_implementationWithBlock(^BOOL(id s_) { return YES; }));
+    Method b = class_getInstanceMethod([NSApplication class], @selector(isActive)); method_setImplementation(b, imp_implementationWithBlock(^BOOL(id s_) { return YES; })); }
   void *h = dlopen(core_path, RTLD_NOW);
   if (!h) { fprintf(stderr, "dlopen: %s\n", dlerror()); return 3; }
   int (*cm)(int, char **) = dlsym(h, "main");
