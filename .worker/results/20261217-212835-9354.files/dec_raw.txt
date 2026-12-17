@@ -1,0 +1,125 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /Users/runner/Library/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /Users/runner/Library/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (952 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+WARN  OS Truststore load failed: X509 trusted CA certificates not found (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2071 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/FileFormats/ghidra_scripts
+    /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/ghidra
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/8051/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/BSim/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Swift/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/PDB/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/BytePatterns/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/PyGhidra/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Base/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: /Users/runner/gproj/fp (HeadlessAnalyzer)  
+INFO  Opening project: /Users/runner/gproj/fp (HeadlessProject)  
+INFO  REPORT: Processing project file: /core.bundle (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: Decomp.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/ghidra/Decomp.java (HeadlessAnalyzer)  
+INFO  Decomp.java> === FUN_1000ad598 @ 1000ad598 === (GhidraScript)  
+INFO  Decomp.java> 
+undefined8 FUN_1000ad598(long *param_1,long *param_2,long param_3)
+
+{
+  int iVar1;
+  long lVar2;
+  long *plVar3;
+  undefined8 *puVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  long lVar7;
+  undefined8 uVar8;
+  char *pcVar9;
+  undefined8 uVar10;
+  long lVar11;
+  long lVar12;
+  undefined8 local_60 [2];
+  
+  if (param_2 == (long *)0x0) {
+    return 0;
+  }
+  lVar2 = FUN_10037b82c();
+  lVar11 = *(long *)(lVar2 + 0x10);
+  if (lVar11 != 0) {
+    pcVar9 = (char *)param_2[8];
+    lVar12 = lVar11;
+    do {
+      iVar1 = _strcmp(*(char **)(lVar12 + 0x40),pcVar9);
+      if (iVar1 == 0) {
+        uVar10 = *(undefined8 *)(lVar12 + 0x48);
+        lVar11 = param_2[9];
+        iVar1 = FUN_1002bee68(lVar11,uVar10,1);
+        if (iVar1 == 0) {
+          if (param_3 == 0) {
+            (**(code **)(*param_2 + 0x10))(param_2);
+            return 0;
+          }
+          puVar4 = (undefined8 *)FUN_1002becb4(lVar11);
+          FUN_1000c791c(local_60,*puVar4);
+          (**(code **)(*param_2 + 0x10))(param_2);
+          uVar5 = FUN_1006b3d0c(*(undefined8 *)(param_3 + 0x48),0x16);
+          uVar6 = FUN_10068c028(*(undefined8 *)(*(long *)(*(long *)(param_3 + 0x20) + 8) + 8),
+                                local_60[0]);
+          uVar8 = *(undefined8 *)(*(long *)(*(long *)(param_3 + 0x20) + 8) + 8);
+          puVar4 = (undefined8 *)FUN_1002becb4(uVar10);
+          uVar10 = FUN_10068c028(uVar8,*puVar4);
+          FUN_10069a560(uVar5,0x80b,uVar6,uVar10,0);
+          FUN_1000c79e8(local_60);
+          return 0;
+        }
+        lVar11 = *(long *)(lVar2 + 0x10);
+        if (*(long *)(lVar2 + 0x10) != lVar12) goto LAB_1000ad64c;
+        *(long **)(lVar2 + 0x10) = param_2;
+        goto LAB_1000ad700;
+      }
+      lVar12 = *(long *)(lVar12 + 0x58);
+    } while (lVar12 != 0);
+  }
+  param_2[0xb] = lVar11;
+  *(long **)(lVar2 + 0x10) = param_2;
+  goto LAB_1000ad5fc;
+  while (lVar11 = *(long *)(lVar7 + 0x58), *(long *)(lVar7 + 0x58) != lVar12) {
+LAB_1000ad64c:
+    lVar7 = lVar11;
+    if (lVar7 == 0) goto LAB_1000ad5fc;
+  }
+  *(long **)(lVar7 + 0x58) = param_2;
+LAB_1000ad700:
+  param_2[0xb] = *(long *)(lVar12 + 0x58);
+  *(undefined8 *)(lVar12 + 0x58) = *(undefined8 *)(lVar2 + 0x18);
+  *(long *)(lVar2 + 0x18) = lVar12;
+LAB_1000ad5fc:
+  plVar3 = (long *)(**(code **)(*param_1 + 0x1c8))(param_1);
+  (**(code **)(*plVar3 + 0x470))(plVar3,param_2[8]);
+  return 1;
+}
+
+ (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /core.bundle (HeadlessAnalyzer)  
