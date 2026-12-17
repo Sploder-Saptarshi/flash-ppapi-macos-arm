@@ -36,6 +36,11 @@
 #include "ppapi/c/ppp.h"
 #include "ppapi/c/private/ppb_tcp_socket_private.h"
 #include "ppapi/c/ppp_instance.h"
+#include "ppapi/c/private/ppb_instance_private.h"
+#include "ppapi/c/private/ppp_instance_private.h"
+#include "ppapi/c/dev/ppb_var_deprecated.h"
+#include "ppapi/c/dev/ppp_class_deprecated.h"
+#include "ppapi/c/private/ppb_flash_message_loop.h"
 #include "../shared/frame.h"
 
 extern char **environ;
@@ -55,6 +60,7 @@ typedef struct Inst {
   /* broker (sandbox) mode: frames/input over loopback TCP via PPB_TCPSocket_Private */
   char url[8192]; int net, connected; PP_Resource sock; uint8_t hdr[8]; uint8_t *rbuf, *pbuf; size_t rcap, pcap, rgot, rneed; int rphase; uint32_t pw, ph; int have_frame;
   uint8_t *wa, *wp; size_t wa_len, wa_off, wp_len, wp_cap, wa_cap; int wbusy;
+  char objid[128]; uint32_t ei_handled, in_ctr, rtype; int in_done, in_ok; char *in_rsp; PP_Resource ml; int ml_running;
   PP_Resource reuse; struct PP_Size reuse_sz; double ft0, a_create, a_copy, a_flush; uint32_t n_stat;
 } Inst;
 static int mode_ = -1;  // SHIM_MODE: 0 ReplaceContents(new image), 1 PaintImageData(reused image)
@@ -68,6 +74,117 @@ static const struct PPB_KeyboardInputEvent_1_2 *key_if;
 static const struct PPB_WheelInputEvent_1_0 *wheel_if;
 static const struct PPB_URLUtil_Dev_0_7 *url_if;
 static const struct PPB_TCPSocket_Private_0_5 *tcp_if;
+static const struct PPB_Instance_Private_0_1 *ipriv;
+static const struct PPB_Var_Deprecated *vdep;
+static const struct PPB_Flash_MessageLoop_0_1 *fml;
+
+
+/* ---- ExternalInterface bridge.  The core (host.m hooks) sends: EVAL(js) -> run in the page via PPB_Instance_Private::ExecuteScript, string result back;
+   ADDCB(name) -> expose embed[name]() that calls back through the instance object's CallFunction(xml) (PPP_Instance_Private), which we
+   forward to the core's registered AS callback.  Direct mode uses shm->ei; broker mode forwards over M_EI_* messages. */
+enum { M_HELLO = 1, M_INPUT = 2, M_RESIZE = 3, M_FRAME = 10 };
+static void net_send(Inst *S, uint32_t type, const void *p, uint32_t n);
+static char *js_quote(const char *s) {
+  size_t n = strlen(s); char *o = malloc(n * 6 + 3), *w = o; *w++ = '"';
+  for (; *s; s++) { unsigned char c = (unsigned char)*s; if (c == '"' || c == '\\') { *w++ = '\\'; *w++ = (char)c; } else if (c < 32) w += sprintf(w, "\\u%04x", c); else *w++ = (char)c; }
+  *w++ = '"'; *w = 0; return o;
+}
+static char *ei_exec(Inst *S, const char *js) {
+  if (!ipriv || !var_if) return NULL;
+  struct PP_Var sv = var_if->VarFromUtf8(js, (uint32_t)strlen(js)), ex = PP_MakeUndefined();
+  struct PP_Var r = ipriv->ExecuteScript(S->inst, sv, &ex); var_if->Release(sv);
+  char *out = NULL;
+  if (ex.type != PP_VARTYPE_UNDEFINED) { LOG("ei exec exception"); var_if->Release(ex); }
+  else if (r.type == PP_VARTYPE_STRING) { uint32_t n; const char *c = var_if->VarToUtf8(r, &n); if (c) { out = malloc(n + 1); memcpy(out, c, n); out[n] = 0; } }
+  var_if->Release(r);
+  return out;
+}
+static const char *EI_HELPERS = "if(!window.__flash__addCallback){window.__flash__addCallback=function(i,n){i[n]=function(){return eval(i.CallFunction(\"<invoke name=\\\"\"+n+\"\\\" returntype=\\\"javascript\\\">\"+__flash__argumentsToXML(arguments,0)+\"</invoke>\"));};};window.__flash__removeCallback=function(i,n){i[n]=null;};}";
+static char *ei_handle(Inst *S, uint32_t kind, const char *data) {
+  if (kind == EIK_EVAL) { LOG("ei eval %.160s", data); char *r = ei_exec(S, data); LOG("ei eval -> %.160s", r ? r : "(null)"); return r; }
+  if (kind == EIK_ADDCB) {
+    char *qn = js_quote(data), *qi = js_quote(S->objid); char js[4096];
+    snprintf(js, sizeof js, "%s;(function(){var id=%s,e=id?(document.getElementById(id)||document.getElementsByName(id)[0]):null;if(!e||!e.CallFunction){var l=document.querySelectorAll('embed,object');for(var k=0;k<l.length;k++)if(l[k].CallFunction){e=l[k];break;}}if(e)__flash__addCallback(e,%s);return e?'ok':'noembed';})()", EI_HELPERS, qi, qn);
+    char *r = ei_exec(S, js); LOG("ei addcb %s -> %s", data, r ? r : "(null)"); free(qn); free(qi); free(r); return NULL;
+  }
+  LOG("ei kind %u unsupported: %.100s", kind, data);
+  return NULL;
+}
+/* direct mode: poll the shared mailbox */
+static void ei_poll_direct(Inst *S) {
+  if (!S->shm) return;
+  EiBox *e = &S->shm->ei; uint32_t q = atomic_load(&e->req_seq);
+  if (q == S->ei_handled) return;
+  S->ei_handled = q;
+  e->req[EI_BUF - 1] = 0; char *req = strdup(e->req); uint32_t kind = e->req_kind;
+  char *r = ei_handle(S, kind, req); free(req);
+  e->rsp_ok = 0; e->rsp_len = 0;
+  if (r) { size_t n = strlen(r); if (n >= EI_BUF) n = EI_BUF - 1; memcpy(e->rsp, r, n); e->rsp[n] = 0; e->rsp_len = (uint32_t)n; e->rsp_ok = 1; free(r); }
+  atomic_store(&e->rsp_seq, q);
+}
+/* broker mode: messages from the broker */
+static void ei_net_msg(Inst *S, uint32_t type, const uint8_t *d, size_t n) {
+  if (type == M_EI_REQ && n >= 8) {
+    uint32_t seq, kind; memcpy(&seq, d, 4); memcpy(&kind, d + 4, 4);
+    char *r = ei_handle(S, kind, (const char *)d + 8);
+    size_t rl = r ? strlen(r) : 0; uint8_t *m = malloc(8 + rl); uint32_t ok = r != NULL; memcpy(m, &seq, 4); memcpy(m + 4, &ok, 4); if (rl) memcpy(m + 8, r, rl);
+    net_send(S, M_EI_RSP, m, (uint32_t)(8 + rl)); free(m); free(r);
+  } else if (type == M_EI_INRSP && n >= 8) {
+    uint32_t seq, ok; memcpy(&seq, d, 4); memcpy(&ok, d + 4, 4);
+    if (seq == S->in_ctr) { free(S->in_rsp); S->in_rsp = ok ? strndup((const char *)d + 8, n - 8) : NULL; S->in_done = 1; if (S->ml_running) fml->Quit(S->ml); }
+  }
+}
+static void ml_timeout(void *u, int32_t r) { Inst *S = u; if (S->active && S->ml_running && !S->in_done) { LOG("ei in-call timeout"); S->in_done = 1; fml->Quit(S->ml); } }
+/* page -> core: returns malloc'd response string or NULL */
+static char *ei_in(Inst *S, const char *xml) {
+  size_t n = strlen(xml); if (n >= EI_BUF) return NULL;
+  uint32_t q = ++S->in_ctr; S->in_done = 0; free(S->in_rsp); S->in_rsp = NULL;
+  if (S->shm) {
+    EiBox *e = &S->shm->ei; memcpy(e->in_req, xml, n + 1); e->in_len = (uint32_t)n; e->in_ok = 0;
+    atomic_store(&e->in_seq, q);
+    for (int i = 0; i < 20000; i++) {
+      if (atomic_load(&e->in_rsp_seq) == q) { return e->in_ok ? strndup(e->in_rsp, e->in_rsp_len) : NULL; }
+      ei_poll_direct(S); usleep(500);
+    }
+    LOG("ei in-call timeout (direct)"); return NULL;
+  }
+  if (!S->net || !fml) return NULL;
+  uint8_t *m = malloc(4 + n); memcpy(m, &q, 4); memcpy(m + 4, xml, n); net_send(S, M_EI_IN, m, (uint32_t)(4 + n)); free(m);
+  S->ml = fml->Create(S->inst); S->ml_running = 1;
+  core->CallOnMainThread(10000, PP_MakeCompletionCallback(ml_timeout, S), 0);
+  if (!S->in_done) fml->Run(S->ml);
+  S->ml_running = 0; core->ReleaseResource(S->ml); S->ml = 0;
+  char *r = S->in_rsp; S->in_rsp = NULL; return r;
+}
+static bool c_has_method(void *o, struct PP_Var name, struct PP_Var *ex) {
+  if (name.type != PP_VARTYPE_STRING) return 0; uint32_t n; const char *c = var_if->VarToUtf8(name, &n);
+  return c && ((n == 12 && !memcmp(c, "CallFunction", 12)) || (n == 14 && !memcmp(c, "SetReturnValue", 14)));
+}
+static bool c_has_prop(void *o, struct PP_Var name, struct PP_Var *ex) { return 0; }
+static struct PP_Var c_get_prop(void *o, struct PP_Var name, struct PP_Var *ex) { return PP_MakeUndefined(); }
+static void c_names(void *o, uint32_t *n, struct PP_Var **p, struct PP_Var *ex) { *n = 0; *p = NULL; }
+static void c_set_prop(void *o, struct PP_Var name, struct PP_Var v, struct PP_Var *ex) {}
+static void c_rm_prop(void *o, struct PP_Var name, struct PP_Var *ex) {}
+static struct PP_Var c_call(void *o, struct PP_Var name, uint32_t argc, struct PP_Var *argv, struct PP_Var *ex) {
+  Inst *S = o; uint32_t n; const char *c = name.type == PP_VARTYPE_STRING ? var_if->VarToUtf8(name, &n) : NULL;
+  if (c && n == 12 && !memcmp(c, "CallFunction", 12) && argc >= 1 && argv[0].type == PP_VARTYPE_STRING && S && S->active) {
+    uint32_t xl; const char *x = var_if->VarToUtf8(argv[0], &xl); char *xml = strndup(x, xl);
+    LOG("ei CallFunction %.200s", xml); char *r = ei_in(S, xml); free(xml);
+    LOG("ei CallFunction -> %.200s", r ? r : "(null)");
+    if (!r) return PP_MakeUndefined();
+    struct PP_Var v = var_if->VarFromUtf8(r, (uint32_t)strlen(r)); free(r); return v;
+  }
+  return PP_MakeUndefined();
+}
+static struct PP_Var c_construct(void *o, uint32_t argc, struct PP_Var *argv, struct PP_Var *ex) { return PP_MakeUndefined(); }
+static void c_dealloc(void *o) {}
+static const struct PPP_Class_Deprecated ei_class = {c_has_prop, c_has_method, c_get_prop, c_names, c_set_prop, c_rm_prop, c_call, c_construct, c_dealloc};
+static struct PP_Var GetInstanceObject(PP_Instance i) {
+  Inst *S = find(i); LOG("GetInstanceObject inst=%d S=%p vdep=%p", (int)i, (void *)S, (void *)vdep);
+  if (!S || !vdep) return PP_MakeUndefined();
+  return vdep->CreateObject(i, &ei_class, S);
+}
+static struct PPP_Instance_Private_0_1 ppp_priv = {GetInstanceObject};
 
 static void tick(void *u, int32_t r);
 static void schedule(Inst *I, int ms) { core->CallOnMainThread(ms, PP_MakeCompletionCallback(tick, I), 0); }
@@ -120,6 +237,7 @@ static void tick(void *u, int32_t r) {
     int fd = open(S->shmpath, O_RDWR);
     if (fd >= 0) { S->shm = mmap(NULL, sizeof(FrameShm), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0); close(fd); if (S->shm == MAP_FAILED) S->shm = NULL; else { S->shm->want_w = S->size.width; S->shm->want_h = S->size.height; } }
   }
+  ei_poll_direct(S);
   pump(S);
   schedule(S, 4);
 }
@@ -138,7 +256,6 @@ static void bundle_path(char *out) {
 
 /* ---- broker mode: the Chromium plugin sandbox forbids exec/files/shm/unix sockets, so frames and input travel over loopback TCP
    (PPB_TCPSocket_Private) to flash-broker, which runs outside the sandbox and owns the host process. Messages: u32 type, u32 len, payload. */
-enum { M_HELLO = 1, M_INPUT = 2, M_RESIZE = 3, M_FRAME = 10 };
 static void net_flush(Inst *S);
 static void wrote(void *u, int32_t r) {
   Inst *S = u; if (!S->active) return;
@@ -166,11 +283,15 @@ static void got(void *u, int32_t r) {
   S->rgot += (size_t)r;
   if (S->rgot < S->rneed) { net_read(S); return; }
   if (S->rphase == 0) {
-    uint32_t type, len; memcpy(&type, S->hdr, 4); memcpy(&len, S->hdr + 4, 4);
+    uint32_t type, len; memcpy(&type, S->hdr, 4); memcpy(&len, S->hdr + 4, 4); S->rtype = type;
     if (len > 8 + FRAME_MAXW * FRAME_MAXH * 4) { LOG("bad frame len %u", len); S->connected = 0; return; }
     if (len == 0) { S->rgot = 0; S->rneed = 8; net_read(S); return; }
     if (S->rcap < len) { S->rcap = len; S->rbuf = realloc(S->rbuf, len); }
     S->rphase = 1; S->rgot = 0; S->rneed = len; net_read(S); return;
+  }
+  if (S->rtype != M_FRAME) {  /* ExternalInterface message: copy, reset the reader first (handler may run a nested message loop) */
+    size_t n = S->rneed; uint8_t *cp = malloc(n + 1); memcpy(cp, S->rbuf, n); cp[n] = 0; uint32_t t = S->rtype;
+    S->rphase = 0; S->rgot = 0; S->rneed = 8; net_read(S); ei_net_msg(S, t, cp, n); free(cp); return;
   }
   /* payload complete: a frame (w,h,pixels) */
   uint32_t w, h; memcpy(&w, S->rbuf, 4); memcpy(&h, S->rbuf + 4, 4);
@@ -229,8 +350,9 @@ static void start_instance(PP_Instance i, const char *url) {
 }
 
 static PP_Bool DidCreate(PP_Instance i, uint32_t argc, const char *argn[], const char *argv[]) {
-  const char *src = NULL, *fv = NULL;
+  const char *src = NULL, *fv = NULL; static char oid[128]; oid[0] = 0;
   for (uint32_t k = 0; k < argc; k++) {
+    if (!strcasecmp(argn[k], "id") || (!oid[0] && !strcasecmp(argn[k], "name"))) snprintf(oid, sizeof oid, "%s", argv[k]);
     if (!strcasecmp(argn[k], "src")) src = argv[k];
     if (!strcasecmp(argn[k], "flashvars")) fv = argv[k];
   }
@@ -246,6 +368,7 @@ static PP_Bool DidCreate(PP_Instance i, uint32_t argc, const char *argn[], const
   else append_q(url, sizeof url, fv);
   LOG("resolved url=%s", url);
   start_instance(i, url);
+  { Inst *S = find(i); if (S) snprintf(S->objid, sizeof S->objid, "%s", oid); }
   return PP_TRUE;
 }
 static void DidDestroy(PP_Instance i) {
@@ -340,6 +463,8 @@ __attribute__((visibility("default"))) int32_t PPP_InitializeModule(PP_Module m,
   core = g(PPB_CORE_INTERFACE_1_0); g2d = g(PPB_GRAPHICS_2D_INTERFACE_1_1); img = g(PPB_IMAGEDATA_INTERFACE_1_0);
   inst_if = g(PPB_INSTANCE_INTERFACE_1_0); view_if = g(PPB_VIEW_INTERFACE_1_2);
   tcp_if = g(PPB_TCPSOCKET_PRIVATE_INTERFACE_0_5);
+  ipriv = g(PPB_INSTANCE_PRIVATE_INTERFACE_0_1); vdep = g(PPB_VAR_DEPRECATED_INTERFACE_0_3); fml = g(PPB_FLASH_MESSAGELOOP_INTERFACE_0_1);
+  LOG("ei ifaces: instance_private=%p var_deprecated=%p flash_messageloop=%p", (void *)ipriv, (void *)vdep, (void *)fml);
   var_if = g(PPB_VAR_INTERFACE_1_2); url_if = g(PPB_URLUTIL_DEV_INTERFACE_0_7);
   in_if = g(PPB_INPUT_EVENT_INTERFACE_1_0); mouse_if = g(PPB_MOUSE_INPUT_EVENT_INTERFACE_1_1); key_if = g(PPB_KEYBOARD_INPUT_EVENT_INTERFACE_1_2); wheel_if = g(PPB_WHEEL_INPUT_EVENT_INTERFACE_1_0);
   LOG("url_util=%p var=%p", url_if, var_if); LOG("init core=%p g2d=%p img=%p inst=%p view=%p", core, g2d, img, inst_if, view_if);
@@ -351,5 +476,6 @@ __attribute__((visibility("default"))) const void *PPP_GetInterface(const char *
   LOG("GetInterface %s", n);
   if (!strcmp(n, PPP_INSTANCE_INTERFACE_1_1)) return &ppp_inst;
   if (!strcmp(n, PPP_INPUT_EVENT_INTERFACE_0_1)) return &ppp_input;
+  if (!strcmp(n, PPP_INSTANCE_PRIVATE_INTERFACE_0_1)) return &ppp_priv;
   return NULL;
 }

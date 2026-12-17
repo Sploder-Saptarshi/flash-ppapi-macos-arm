@@ -25,11 +25,12 @@ extern char **environ;
 static char g_dir[4096];
 static int g_ctr;
 enum { M_HELLO = 1, M_INPUT = 2, M_RESIZE = 3, M_FRAME = 10 };
+static int send_all(int fd, const void *b, size_t n) { size_t o = 0; while (o < n) { ssize_t r = send(fd, (const char *)b + o, n - o, 0); if (r < 0 && (errno == EAGAIN || errno == EINTR)) { usleep(200); continue; } if (r <= 0) return -1; o += (size_t)r; } return 0; }
 
 static int read_full(int fd, void *b, size_t n) { size_t o = 0; while (o < n) { ssize_t r = recv(fd, (char *)b + o, n - o, 0); if (r <= 0) return -1; o += (size_t)r; } return 0; }
 
 static void *client(void *arg) {
-  int fd = (int)(intptr_t)arg; pid_t child = 0; char shmpath[256] = ""; FrameShm *shm = NULL; uint8_t *sb = NULL;
+  int fd = (int)(intptr_t)arg; pid_t child = 0; char shmpath[256] = ""; FrameShm *shm = NULL; uint8_t *sb = NULL, *rb = NULL;
   int one = 1; setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
   uint32_t hd[2]; if (read_full(fd, hd, 8) || hd[0] != M_HELLO || hd[1] < 16 || hd[1] > 20000) goto done;
   uint8_t *hello = malloc(hd[1] + 1); if (read_full(fd, hello, hd[1])) { free(hello); goto done; }
@@ -52,18 +53,20 @@ static void *client(void *arg) {
   if (!shm) goto done;
   shm->want_w = w; shm->want_h = h;
   size_t scap = 8 + 8 + (size_t)FRAME_MAXW * FRAME_MAXH * 4; sb = malloc(scap); size_t slen = 0, soff = 0; uint32_t last = 0;
-  uint8_t rb[8192]; size_t rl = 0;
+  size_t rcap = EI_BUF + 64; rb = malloc(rcap); size_t rl = 0; uint32_t ei_handled = 0, in_pend_shim = 0, in_pend_core = 0, in_ctr = 0; int in_pend = 0;
   for (;;) {
     struct pollfd p = {fd, POLLIN | (soff < slen ? POLLOUT : 0), 0};
     int pr = poll(&p, 1, 3);
     if (pr > 0 && (p.revents & (POLLERR | POLLHUP | POLLNVAL))) break;
     if (pr > 0 && (p.revents & POLLIN)) {
-      ssize_t r = recv(fd, rb + rl, sizeof rb - rl, 0); if (r <= 0) break; rl += (size_t)r;
+      ssize_t r = recv(fd, rb + rl, rcap - rl, 0); if (r <= 0) break; rl += (size_t)r;
       for (;;) {
-        if (rl < 8) break; uint32_t t, n; memcpy(&t, rb, 4); memcpy(&n, rb + 4, 4); if (n > sizeof rb - 8) goto done;
+        if (rl < 8) break; uint32_t t, n; memcpy(&t, rb, 4); memcpy(&n, rb + 4, 4); if (n > rcap - 8) goto done;
         if (rl < 8 + n) break;
         if (t == M_INPUT && n == sizeof(InEv)) { uint32_t hh = atomic_load(&shm->in_head); if (hh - atomic_load(&shm->in_tail) < RING_N) { memcpy(&shm->ring[hh % RING_N], rb + 8, n); atomic_store(&shm->in_head, hh + 1); } }
         else if (t == M_RESIZE && n == 8) { uint32_t v[2]; memcpy(v, rb + 8, 8); shm->want_w = v[0]; shm->want_h = v[1]; }
+        else if (t == M_EI_RSP && n >= 8) { uint32_t seq, ok; memcpy(&seq, rb + 8, 4); memcpy(&ok, rb + 12, 4); size_t dl = n - 8; if (dl >= EI_BUF) dl = EI_BUF - 1; memcpy(shm->ei.rsp, rb + 16, dl); shm->ei.rsp[dl] = 0; shm->ei.rsp_len = (uint32_t)dl; shm->ei.rsp_ok = ok; atomic_store(&shm->ei.rsp_seq, seq); }
+        else if (t == M_EI_IN && n >= 4) { memcpy(&in_pend_shim, rb + 8, 4); size_t dl = n - 4; if (dl >= EI_BUF) dl = EI_BUF - 1; memcpy(shm->ei.in_req, rb + 12, dl); shm->ei.in_req[dl] = 0; shm->ei.in_len = (uint32_t)dl; shm->ei.in_ok = 0; in_pend_core = ++in_ctr + 0x40000000u; in_pend = 1; atomic_store(&shm->ei.in_seq, in_pend_core); }
         memmove(rb, rb + 8 + n, rl - 8 - n); rl -= 8 + n;
       }
     }
@@ -78,12 +81,25 @@ static void *client(void *arg) {
         ssize_t r = send(fd, sb, slen, 0); if (r < 0 && errno != EAGAIN) break; if (r > 0) soff = (size_t)r;
       }
     }
+    if (soff >= slen) {  /* ExternalInterface forwarding (only between frames so the stream stays intact) */
+      uint32_t rq = atomic_load(&shm->ei.req_seq);
+      if (rq != ei_handled) {
+        ei_handled = rq; size_t dl = strnlen(shm->ei.req, EI_BUF - 1); uint32_t kind = shm->ei.req_kind, hdr[4] = {M_EI_REQ, (uint32_t)(8 + dl + 1), rq, kind};
+        uint8_t *m = malloc(16 + dl + 1); memcpy(m, hdr, 16); memcpy(m + 16, shm->ei.req, dl); m[16 + dl] = 0;
+        int e = send_all(fd, m, 16 + dl + 1); free(m); if (e) break;
+      }
+      if (in_pend && atomic_load(&shm->ei.in_rsp_seq) == in_pend_core) {
+        in_pend = 0; size_t dl = shm->ei.in_ok ? strnlen(shm->ei.in_rsp, EI_BUF - 1) : 0; uint32_t hdr[4] = {M_EI_INRSP, (uint32_t)(8 + dl), in_pend_shim, shm->ei.in_ok};
+        uint8_t *m = malloc(16 + dl); memcpy(m, hdr, 16); if (dl) memcpy(m + 16, shm->ei.in_rsp, dl);
+        int e = send_all(fd, m, 16 + dl); free(m); if (e) break;
+      }
+    }
     if (waitpid(child, NULL, WNOHANG) == child) { child = 0; break; }
   }
 done:
   fprintf(stderr, "[broker] client done\n");
   if (child > 0) { kill(child, SIGTERM); waitpid(child, NULL, 0); }
-  if (shm) munmap(shm, sizeof(FrameShm)); if (*shmpath) unlink(shmpath); free(sb); close(fd); return NULL;
+  if (shm) munmap(shm, sizeof(FrameShm)); if (*shmpath) unlink(shmpath); free(sb); free(rb); close(fd); return NULL;
 }
 
 int main(int argc, char **argv) {

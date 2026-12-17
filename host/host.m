@@ -27,7 +27,9 @@ static char *ei_in_invoke(const char *xml);
 static void ei_service_in(void) {
   EiBox *e = &g_shm->ei;
   uint32_t q = atomic_load(&e->in_seq);
-  if (q == atomic_load(&e->in_rsp_seq)) return;
+  static uint32_t handled;
+  if (q == handled) return;
+  handled = q;
   e->in_rsp_len = 0; e->in_ok = 0;
   char *r = ei_in_invoke(e->in_req);
   if (r) { size_t n = strlen(r); if (n >= EI_BUF) n = EI_BUF - 1; memcpy(e->in_rsp, r, n); e->in_rsp[n] = 0; e->in_rsp_len = (uint32_t)n; e->in_ok = 1; }
