@@ -23,7 +23,7 @@
 #include "../shared/frame.h"
 
 extern char **environ;
-static struct PPB_GetInterface g_get;
+static PPB_GetInterface g_get;
 static const struct PPB_Core_1_0 *core;
 static const struct PPB_Graphics2D_1_1 *g2d;
 static const struct PPB_ImageData_1_0 *img;
