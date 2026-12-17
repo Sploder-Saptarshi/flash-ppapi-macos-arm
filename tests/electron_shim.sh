@@ -1,5 +1,5 @@
 # Build full plugin and run in Electron 11.5.0 arm64 with a SWF.
-python3 tools/mkswf.py work/red.swf 255 0 0
+python3 tools/mkswf.py work/red.swf 255 0 0; python3 tools/mkswf_anim.py work/anim.swf
 P=work/plug/Flash.plugin; rm -rf work/plug; mkdir -p $P/Contents/MacOS $P/Contents/Resources/host
 clang -arch arm64 -Ithird_party/ppapi -bundle -o $P/Contents/MacOS/FlashShim plugin/shim.c || exit 1
 cp -R "work/sa/Flash Player.app" $P/Contents/Resources/host/; xattr -cr $P
@@ -14,7 +14,7 @@ X
 codesign --force --deep -s - $P
 [ -d work/el/node_modules/electron ] || { mkdir -p work/el && cp tests/electron/package.json work/el/ && (cd work/el && npm install --no-audit --no-fund 2>&1 | tail -3); }
 cp tests/electron/main.js work/el/main.js
-echo "<html><body style='margin:0'><embed type='application/x-shockwave-flash' src='file://$PWD/work/red.swf' width=400 height=300></body></html>" > work/el/page.html
+echo "<html><body style='margin:0'><embed type='application/x-shockwave-flash' src='file://$PWD/work/anim.swf' width=400 height=300></body></html>" > work/el/page.html
 pkill -f "Flash Player.app" ; rm -f /tmp/shim.log
 (cd work/el && PAGE="$PWD/page.html" PLUGIN="$OLDPWD/$P" SHIM_LOG=/tmp/shim.log WAIT_MS=14000 ./node_modules/.bin/electron . > $OUT/el.log 2>&1 &)
 sleep 9; screencapture -x $OUT/el.png; sleep 6
