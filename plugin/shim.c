@@ -23,12 +23,12 @@
 #include "../shared/frame.h"
 
 extern char **environ;
-static PPB_GetInterface g_get;
-static const PPB_Core_1_0 *core;
-static const PPB_Graphics2D_1_1 *g2d;
-static const PPB_ImageData_1_0 *img;
-static const PPB_Instance_1_0 *inst_if;
-static const PPB_View_1_2 *view_if;
+static struct PPB_GetInterface g_get;
+static const struct PPB_Core_1_0 *core;
+static const struct PPB_Graphics2D_1_1 *g2d;
+static const struct PPB_ImageData_1_0 *img;
+static const struct PPB_Instance_1_0 *inst_if;
+static const struct PPB_View_1_2 *view_if;
 static FILE *logf_;
 #define LOG(...) do { if (!logf_) logf_ = fopen(getenv("SHIM_LOG") ? getenv("SHIM_LOG") : "/tmp/shim.log", "a"); if (logf_) { fprintf(logf_, __VA_ARGS__); fputc('\n', logf_); fflush(logf_); } } while (0)
 
@@ -112,7 +112,7 @@ static void DidChangeView(PP_Instance i, PP_Resource view) {
 }
 static void DidChangeFocus(PP_Instance i, PP_Bool f) {}
 static PP_Bool HandleDocumentLoad(PP_Instance i, PP_Resource l) { return PP_FALSE; }
-static PPP_Instance_1_1 ppp_inst = {DidCreate, DidDestroy, DidChangeView, DidChangeFocus, HandleDocumentLoad};
+static struct PPP_Instance_1_1 ppp_inst = {DidCreate, DidDestroy, DidChangeView, DidChangeFocus, HandleDocumentLoad};
 
 __attribute__((visibility("default"))) int32_t PPP_InitializeModule(PP_Module m, PPB_GetInterface g) {
   g_get = g;
