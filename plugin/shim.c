@@ -239,6 +239,8 @@ static struct PPP_Instance_1_1 ppp_inst = {DidCreate, DidDestroy, DidChangeView,
 
 
 static void sandbox_probe(void) {
+  const char *ifs[] = {"PPB_TCPSocket_Private;0.5", "PPB_TCPSocket_Private;0.4", "PPB_TCPSocket;1.1", "PPB_TCPSocket;1.0", "PPB_UDPSocket;1.2", "PPB_Flash;13.0", "PPB_Flash;12.0", "PPB_Flash_File_ModuleLocal;3", "PPB_FlashFile_ModuleLocal;3", "PPB_Flash_File_FileRef;2", "PPB_Flash_Clipboard;5.0", "PPB_Flash_Menu;0.2", "PPB_Flash_Fullscreen;1.0", "PPB_Instance_Private;0.1", "PPB_HostResolver_Private;0.1", "PPB_NetAddress_Private;1.1", "PPB_Flash_DRM;1.1", "PPB_Flash_MessageLoop;0.1", "PPB_URLLoader;1.0", "PPB_FileIO;1.2", "PPB_FileSystem;1.0", NULL};
+  for (int i = 0; ifs[i]; i++) LOG("PROBE iface %s = %p", ifs[i], g_get(ifs[i]));
   int fd = open("/tmp/shimprobe-w", O_CREAT | O_WRONLY, 0600); LOG("PROBE tmp-write fd=%d errno=%d", fd, fd < 0 ? errno : 0); if (fd >= 0) close(fd);
   fd = open("/etc/hosts", O_RDONLY); LOG("PROBE read /etc/hosts fd=%d", fd);
   fd = shm_open("/shimprobe", O_CREAT | O_RDWR, 0600); LOG("PROBE shm_open create fd=%d errno=%d", fd, fd < 0 ? errno : 0);
