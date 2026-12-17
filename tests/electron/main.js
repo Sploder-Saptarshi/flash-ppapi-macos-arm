@@ -3,7 +3,7 @@ const fs = require('fs');
 let cookies = null;
 app.commandLine.appendSwitch('ppapi-flash-path', process.env.PLUGIN);
 app.commandLine.appendSwitch('ppapi-flash-version', '32.0.0.465');
-app.commandLine.appendSwitch('no-sandbox');
+if (process.env.SANDBOX !== '1') app.commandLine.appendSwitch('no-sandbox');
 for (const f of (process.env.EL_FLAGS || '').split(/\s+/).filter(Boolean)) { const [k, v] = f.replace(/^--/, '').split('='); app.commandLine.appendSwitch(k, v); }
 app.whenReady().then(() => {
   if (process.env.FLASH_COOKIES) cookies = require('./flash-cookies').attach(require('electron').session.defaultSession);
