@@ -14,7 +14,7 @@ app.whenReady().then(() => {
     const key = (t, k) => wc.sendInputEvent({ type: t, keyCode: k });
     at(9000, () => { wc.sendInputEvent({ type: 'mouseMove', x: 250, y: 200 }); wc.sendInputEvent({ type: 'mouseDown', x: 250, y: 200, button: 'left', clickCount: 1 }); });
     at(11000, () => wc.sendInputEvent({ type: 'mouseUp', x: 250, y: 200, button: 'left', clickCount: 1 }));
-    at(12000, () => key('keyDown', 'Right'));
+    at(12000, () => { key('keyDown', 'Right'); const iv = setInterval(() => key('keyDown', 'Right'), 33); at(2900, () => clearInterval(iv)); }); /* autorepeat like a real keyboard */
     at(13000, () => key('keyDown', 'Space'));
     at(15000, () => { key('keyUp', 'Right'); key('keyUp', 'Space'); });
   }
