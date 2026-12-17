@@ -1,3 +1,4 @@
+defaults write com.apple.CrashReporter DialogType none 2>/dev/null; killall UserNotificationCenter 2>/dev/null
 # Build full plugin and run in Electron 11.5.0 arm64 with a SWF.
 python3 tools/mkswf.py work/red.swf 255 0 0; python3 tools/mkswf_anim.py work/anim.swf
 P=work/plug/Flash.plugin; rm -rf work/plug; mkdir -p $P/Contents/MacOS $P/Contents/Resources/host
