@@ -1,0 +1,1 @@
+(HeadlessAnalyzer)   ERROR Invalid PNG data at 1009616d8 (PngDataType)   ERROR Failed to create function at 100744c54 since its body contains referring thunk at 100744d18 (CreateFunctionCmd)   INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)   RUNNING
