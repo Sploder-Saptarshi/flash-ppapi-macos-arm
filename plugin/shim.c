@@ -34,6 +34,7 @@
 #include "ppapi/c/ppb_var.h"
 #include "ppapi/c/dev/ppb_url_util_dev.h"
 #include "ppapi/c/ppp.h"
+#include "ppapi/c/private/ppb_tcp_socket_private.h"
 #include "ppapi/c/ppp_instance.h"
 #include "../shared/frame.h"
 
@@ -51,6 +52,9 @@ typedef struct Inst {
   PP_Instance inst; PP_Resource g; struct PP_Size size; pid_t child; FrameShm *shm;
   uint32_t last_seq; int flushing; char shmpath[PATH_MAX]; int active;
   double t0; uint32_t seq0, delivered;
+  /* broker (sandbox) mode: frames/input over loopback TCP via PPB_TCPSocket_Private */
+  char url[8192]; int net, connected; PP_Resource sock; uint8_t hdr[8]; uint8_t *rbuf, *pbuf; size_t rcap, pcap, rgot, rneed; int rphase; uint32_t pw, ph; int have_frame;
+  uint8_t *wa, *wp; size_t wa_len, wa_off, wp_len, wp_cap, wa_cap; int wbusy;
   PP_Resource reuse; struct PP_Size reuse_sz; double ft0, a_create, a_copy, a_flush; uint32_t n_stat;
 } Inst;
 static int mode_ = -1;  // SHIM_MODE: 0 ReplaceContents(new image), 1 PaintImageData(reused image)
@@ -63,6 +67,7 @@ static const struct PPB_MouseInputEvent_1_1 *mouse_if;
 static const struct PPB_KeyboardInputEvent_1_2 *key_if;
 static const struct PPB_WheelInputEvent_1_0 *wheel_if;
 static const struct PPB_URLUtil_Dev_0_7 *url_if;
+static const struct PPB_TCPSocket_Private_0_5 *tcp_if;
 
 static void tick(void *u, int32_t r);
 static void schedule(Inst *I, int ms) { core->CallOnMainThread(ms, PP_MakeCompletionCallback(tick, I), 0); }
@@ -71,12 +76,14 @@ static void pump(Inst *S);
 static void flushed(void *u, int32_t r) { Inst *S = u; S->a_flush += now_s() - S->ft0; S->n_stat++; S->flushing = 0; if (S->active) pump(S); /* deliver pending frame immediately */ }
 
 static void pump(Inst *S) {
-  if (S->shm && S->g && !S->flushing) {
-    uint32_t seq = atomic_load(&S->shm->seq);
-    if (seq != S->last_seq && S->shm->w && S->shm->h) {
-      S->last_seq = seq;
-      uint32_t w = S->shm->w, h = S->shm->h, stride = S->shm->stride;
-      const uint8_t *src = S->shm->pixels[seq & 1];
+  int have = 0; uint32_t w = 0, h = 0, stride = 0; const uint8_t *src = NULL; int flip = 1;
+  if (S->g && !S->flushing) {
+    if (S->net) { if (S->have_frame) { have = 1; w = S->pw; h = S->ph; stride = w * 4; src = S->pbuf + 8; flip = 0; S->have_frame = 0; } }
+    else if (S->shm) { uint32_t seq = atomic_load(&S->shm->seq);
+      if (seq != S->last_seq && S->shm->w && S->shm->h) { S->last_seq = seq; have = 1; w = S->shm->w; h = S->shm->h; stride = S->shm->stride; src = S->shm->pixels[seq & 1]; } }
+  }
+  if (have) {
+    {
       struct PP_Size sz = S->size;
       if (mode_ < 0) { const char *m = getenv("SHIM_MODE"); mode_ = m ? atoi(m) : 1; }
       double ta = now_s();
@@ -93,7 +100,7 @@ static void pump(Inst *S) {
         uint8_t *dst = img->Map(im);
         uint32_t cw = w < (uint32_t)sz.width ? w : (uint32_t)sz.width, ch = h < (uint32_t)sz.height ? h : (uint32_t)sz.height;
         for (uint32_t y = 0; y < ch; y++)  // GL is bottom-up
-          memcpy(dst + (size_t)y * d.stride, src + (size_t)(h - 1 - y) * stride, (size_t)cw * 4);
+          memcpy(dst + (size_t)y * d.stride, src + (size_t)(flip ? h - 1 - y : y) * stride, (size_t)cw * 4);
         double tc = now_s(); S->a_create += tb - ta; S->a_copy += tc - tb;
         if (mode_ == 1) { struct PP_Point pt = {0, 0}; g2d->PaintImageData(S->g, im, &pt, NULL); }
         else g2d->ReplaceContents(S->g, im);
@@ -107,9 +114,9 @@ static void pump(Inst *S) {
 
 static void tick(void *u, int32_t r) {
   Inst *S = u;
-  if (!S->active) { free(S); return; }
-  if (S->shm) { double t=now_s(); if (!S->t0) { S->t0=t; S->seq0=atomic_load(&S->shm->seq);} else if (t-S->t0>=2) { uint32_t q=atomic_load(&S->shm->seq); double n = S->n_stat ? S->n_stat : 1; LOG("FPS inst=%d mode=%d core=%.1f delivered=%.1f create=%.2fms copy=%.2fms flushlat=%.1fms", (int)S->inst, mode_, (q-S->seq0)/(t-S->t0), S->delivered/(t-S->t0), S->a_create*1e3/n, S->a_copy*1e3/n, S->a_flush*1e3/n); S->a_create = S->a_copy = S->a_flush = 0; S->n_stat = 0; S->t0=t; S->seq0=q; S->delivered=0; } }
-  if (!S->shm) {
+  if (!S->active) { if (!S->net) free(S); return; }  /* net-mode S outlives pending PPAPI callbacks (small leak) */
+  if (S->shm || S->net) { double t=now_s(); if (!S->t0) { S->t0=t; S->seq0=S->net?S->delivered:atomic_load(&S->shm->seq);} else if (t-S->t0>=2) { uint32_t q=S->net?S->delivered:atomic_load(&S->shm->seq); double n = S->n_stat ? S->n_stat : 1; LOG("FPS inst=%d mode=%d core=%.1f delivered=%.1f create=%.2fms copy=%.2fms flushlat=%.1fms", (int)S->inst, mode_, (q-S->seq0)/(t-S->t0), S->delivered/(t-S->t0), S->a_create*1e3/n, S->a_copy*1e3/n, S->a_flush*1e3/n); S->a_create = S->a_copy = S->a_flush = 0; S->n_stat = 0; S->t0=t; S->seq0=q; S->delivered=0; } }
+  if (!S->shm && !S->net) {
     int fd = open(S->shmpath, O_RDWR);
     if (fd >= 0) { S->shm = mmap(NULL, sizeof(FrameShm), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0); close(fd); if (S->shm == MAP_FAILED) S->shm = NULL; else { S->shm->want_w = S->size.width; S->shm->want_h = S->size.height; } }
   }
@@ -128,6 +135,76 @@ static void bundle_path(char *out) {
   snprintf(out, PATH_MAX, "%s/../Resources/host/Flash Player.app/Contents/MacOS", dirname(p));
 }
 
+
+/* ---- broker mode: the Chromium plugin sandbox forbids exec/files/shm/unix sockets, so frames and input travel over loopback TCP
+   (PPB_TCPSocket_Private) to flash-broker, which runs outside the sandbox and owns the host process. Messages: u32 type, u32 len, payload. */
+enum { M_HELLO = 1, M_INPUT = 2, M_RESIZE = 3, M_FRAME = 10 };
+static void net_flush(Inst *S);
+static void wrote(void *u, int32_t r) {
+  Inst *S = u; if (!S->active) return;
+  if (r <= 0) { LOG("net write failed %d", (int)r); S->wbusy = 0; return; }
+  S->wa_off += (size_t)r; S->wbusy = 0; net_flush(S);
+}
+static void net_flush(Inst *S) {
+  if (S->wbusy || !S->connected) return;
+  if (S->wa_off >= S->wa_len) { if (!S->wp_len) return; uint8_t *t = S->wa; S->wa = S->wp; S->wp = t; size_t c = S->wa_cap; S->wa_cap = S->wp_cap; S->wp_cap = c; S->wa_len = S->wp_len; S->wa_off = 0; S->wp_len = 0; }
+  S->wbusy = 1;
+  int32_t rc = tcp_if->Write(S->sock, (const char *)S->wa + S->wa_off, (int32_t)(S->wa_len - S->wa_off), PP_MakeCompletionCallback(wrote, S));
+  if (rc != PP_OK_COMPLETIONPENDING) { if (rc > 0) { S->wa_off += (size_t)rc; S->wbusy = 0; net_flush(S); } else { S->wbusy = 0; LOG("net write rc=%d", (int)rc); } }
+}
+static void net_send(Inst *S, uint32_t type, const void *p, uint32_t n) {
+  size_t need = S->wp_len + 8 + n;
+  if (need > S->wp_cap) { S->wp_cap = need * 2 + 4096; S->wp = realloc(S->wp, S->wp_cap); }
+  /* swap-by-pointer needs equal capacity semantics: keep both buffers independently sized */
+  memcpy(S->wp + S->wp_len, &type, 4); memcpy(S->wp + S->wp_len + 4, &n, 4); if (n) memcpy(S->wp + S->wp_len + 8, p, n);
+  S->wp_len += 8 + n; net_flush(S);
+}
+static void net_read(Inst *S);
+static void got(void *u, int32_t r) {
+  Inst *S = u; if (!S->active) return;
+  if (r <= 0) { LOG("net read ended %d", (int)r); S->connected = 0; return; }
+  S->rgot += (size_t)r;
+  if (S->rgot < S->rneed) { net_read(S); return; }
+  if (S->rphase == 0) {
+    uint32_t type, len; memcpy(&type, S->hdr, 4); memcpy(&len, S->hdr + 4, 4);
+    if (len > 8 + FRAME_MAXW * FRAME_MAXH * 4) { LOG("bad frame len %u", len); S->connected = 0; return; }
+    if (len == 0) { S->rgot = 0; S->rneed = 8; net_read(S); return; }
+    if (S->rcap < len) { S->rcap = len; S->rbuf = realloc(S->rbuf, len); }
+    S->rphase = 1; S->rgot = 0; S->rneed = len; net_read(S); return;
+  }
+  /* payload complete: a frame (w,h,pixels) */
+  uint32_t w, h; memcpy(&w, S->rbuf, 4); memcpy(&h, S->rbuf + 4, 4);
+  if (S->rneed >= 8 + (size_t)w * h * 4) { uint8_t *t = S->pbuf; S->pbuf = S->rbuf; S->rbuf = t; size_t c = S->pcap; S->pcap = S->rcap; S->rcap = c; S->pw = w; S->ph = h; S->have_frame = 1; pump(S); }
+  S->rphase = 0; S->rgot = 0; S->rneed = 8; net_read(S);
+}
+static void net_read(Inst *S) {
+  uint8_t *dst = S->rphase == 0 ? S->hdr : S->rbuf; size_t off = S->rgot, want = S->rneed - S->rgot;
+  int32_t rc = tcp_if->Read(S->sock, (char *)dst + off, (int32_t)want, PP_MakeCompletionCallback(got, S));
+  if (rc != PP_OK_COMPLETIONPENDING) { if (rc > 0) got(S, rc); else { LOG("net read rc=%d", (int)rc); S->connected = 0; } }
+}
+static void connected_cb(void *u, int32_t r) {
+  Inst *S = u; if (!S->active) return;
+  LOG("broker connect result=%d", (int)r);
+  if (r != PP_OK) return;
+  S->connected = 1;
+  const char *ck = getenv("FLASH_COOKIE_DIR"); if (!ck) ck = "";
+  uint32_t ul = (uint32_t)strlen(S->url), cl = (uint32_t)strlen(ck), hdr[4] = {(uint32_t)S->size.width, (uint32_t)S->size.height, ul, cl};
+  uint8_t *m = malloc(16 + ul + cl); memcpy(m, hdr, 16); memcpy(m + 16, S->url, ul); memcpy(m + 16 + ul, ck, cl);
+  net_send(S, M_HELLO, m, 16 + ul + cl); free(m);
+  S->rphase = 0; S->rgot = 0; S->rneed = 8; net_read(S);
+}
+static void net_start(Inst *S) {
+  const char *pe = getenv("FLASH_BROKER_PORT"); int port = pe ? atoi(pe) : 47625;
+  S->net = 1; S->sock = tcp_if->Create(S->inst);
+  int32_t rc = tcp_if->Connect(S->sock, "127.0.0.1", (uint16_t)port, PP_MakeCompletionCallback(connected_cb, S));
+  LOG("broker mode: connect 127.0.0.1:%d rc=%d", port, (int)rc);
+  if (rc != PP_OK_COMPLETIONPENDING) { if (rc == PP_OK) connected_cb(S, PP_OK); else LOG("broker connect failed"); }
+}
+static void set_want(Inst *S, int w, int h) {
+  if (S->shm) { S->shm->want_w = w; S->shm->want_h = h; }
+  if (S->net && S->connected) { uint32_t v[2] = {(uint32_t)w, (uint32_t)h}; net_send(S, M_RESIZE, v, 8); }
+}
+
 static void start_instance(PP_Instance i, const char *url) {
   if (find(i)) return;
   Inst *S = calloc(1, sizeof *S); S->inst = i; S->active = 1;
@@ -143,8 +220,10 @@ static void start_instance(PP_Instance i, const char *url) {
   char **env = calloc(ne + 3, sizeof *env); memcpy(env, environ, ne * sizeof *env);
   char e1[PATH_MAX + 16], e2[PATH_MAX + 16]; snprintf(e1, sizeof e1, "FLASH_CORE=%s", coreb); snprintf(e2, sizeof e2, "FLASH_SHM=%s", S->shmpath);
   env[ne] = e1; env[ne + 1] = e2;
-  int rc = posix_spawn(&S->child, exe, NULL, NULL, args, env); free(env);
+  snprintf(S->url, sizeof S->url, "%s", url);
+  int rc = getenv("FLASH_FORCE_BROKER") ? 1 : posix_spawn(&S->child, exe, NULL, NULL, args, env); free(env);
   LOG("spawn rc=%d pid=%d", rc, (int)S->child);
+  if (rc != 0 && tcp_if) { S->child = 0; net_start(S); }
   in_if->RequestInputEvents(i, PP_INPUTEVENT_CLASS_MOUSE | PP_INPUTEVENT_CLASS_WHEEL | PP_INPUTEVENT_CLASS_KEYBOARD);
   schedule(S, 4);
 }
@@ -173,6 +252,7 @@ static void DidDestroy(PP_Instance i) {
   Inst *S = find(i); if (!S) return;
   for (int k = 0; k < MAXI; k++) if (insts[k] == S) insts[k] = NULL;
   S->active = 0; if (S->child > 0) kill(S->child, SIGTERM);
+  if (S->net && S->sock) { tcp_if->Disconnect(S->sock); free(S->rbuf); free(S->pbuf); S->rbuf = S->pbuf = NULL; S->rcap = S->pcap = 0; }
   if (S->shm) munmap(S->shm, sizeof(FrameShm));
   unlink(S->shmpath);  // S freed by its next tick
 }
@@ -180,15 +260,16 @@ static void DidChangeView(PP_Instance i, PP_Resource view) {
   Inst *S = find(i); if (!S) return;
   struct PP_Rect r; if (!view_if->GetRect(view, &r)) return;
   LOG("view inst=%d %dx%d", (int)i, r.size.width, r.size.height);
-  if (S->shm) { S->shm->want_w = r.size.width; S->shm->want_h = r.size.height; }
+  set_want(S, r.size.width, r.size.height);
   if (S->g && r.size.width == S->size.width && r.size.height == S->size.height) return;
   if (S->g) core->ReleaseResource(S->g);
   S->size = r.size;
-  if (S->shm) { S->shm->want_w = r.size.width; S->shm->want_h = r.size.height; }
+  set_want(S, r.size.width, r.size.height);
   S->g = g2d->Create(i, &S->size, PP_TRUE);
   inst_if->BindGraphics(i, S->g);
 }
 static void push_ev(Inst *S, int type, int a, int b, int c, int d) {
+  if (S->net) { InEv e = {type, a, b, c, d}; net_send(S, M_INPUT, &e, sizeof e); return; }
   if (!S->shm) return;
   uint32_t h = atomic_load(&S->shm->in_head);
   if (h - atomic_load(&S->shm->in_tail) >= RING_N) return;
@@ -196,8 +277,8 @@ static void push_ev(Inst *S, int type, int a, int b, int c, int d) {
   atomic_store(&S->shm->in_head, h + 1);
 }
 static PP_Bool HandleInputEvent(PP_Instance i, PP_Resource ev) {
-  Inst *S = find(i); LOG("input inst=%d type=%d S=%p shm=%p", (int)i, (int)in_if->GetType(ev), (void*)S, S ? (void*)S->shm : NULL); if (!S || !S->shm) return PP_FALSE;
-  S->shm->view_w = S->size.width; S->shm->view_h = S->size.height;
+  Inst *S = find(i); LOG("input inst=%d type=%d S=%p shm=%p", (int)i, (int)in_if->GetType(ev), (void*)S, S ? (void*)S->shm : NULL); if (!S || (!S->shm && !S->net)) return PP_FALSE;
+  if (S->shm) { S->shm->view_w = S->size.width; S->shm->view_h = S->size.height; }
   uint32_t m = in_if->GetModifiers(ev);
   switch (in_if->GetType(ev)) {
     case PP_INPUTEVENT_TYPE_MOUSEDOWN: case PP_INPUTEVENT_TYPE_MOUSEUP: case PP_INPUTEVENT_TYPE_MOUSEMOVE: case PP_INPUTEVENT_TYPE_MOUSEENTER: {
@@ -258,6 +339,7 @@ __attribute__((visibility("default"))) int32_t PPP_InitializeModule(PP_Module m,
   g_get = g;
   core = g(PPB_CORE_INTERFACE_1_0); g2d = g(PPB_GRAPHICS_2D_INTERFACE_1_1); img = g(PPB_IMAGEDATA_INTERFACE_1_0);
   inst_if = g(PPB_INSTANCE_INTERFACE_1_0); view_if = g(PPB_VIEW_INTERFACE_1_2);
+  tcp_if = g(PPB_TCPSOCKET_PRIVATE_INTERFACE_0_5);
   var_if = g(PPB_VAR_INTERFACE_1_2); url_if = g(PPB_URLUTIL_DEV_INTERFACE_0_7);
   in_if = g(PPB_INPUT_EVENT_INTERFACE_1_0); mouse_if = g(PPB_MOUSE_INPUT_EVENT_INTERFACE_1_1); key_if = g(PPB_KEYBOARD_INPUT_EVENT_INTERFACE_1_2); wheel_if = g(PPB_WHEEL_INPUT_EVENT_INTERFACE_1_0);
   LOG("url_util=%p var=%p", url_if, var_if); LOG("init core=%p g2d=%p img=%p inst=%p view=%p", core, g2d, img, inst_if, view_if);
