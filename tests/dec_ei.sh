@@ -1,1 +1,1 @@
-~/venv/bin/python tools/caves.py "work/sa/Flash Player.app/Contents/MacOS/Flash Player" 2>&1 | head -12
+export AT=1000acbc0 B=0 A=48; bash tools/ghidra_run.sh Disasm.java | grep -a "Disasm" | cut -c1-160
