@@ -1,0 +1,8 @@
+wrote work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS/core.bundle
+work/plug/Flash.plugin: replacing existing signature
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+[shim] ei ifaces: instance_private=0x10f89b870 var_deprecated=0x10fdc3828 flash_messageloop=0x10f89caf8
+[shim] GetInstanceObject inst=-415463635 S=0x12e838600 vdep=0x10fdc3828
+[page] FROMJS typeof=undefined
+[page] FROMJS err TypeError: e.fromJS is not a function
+ei ifaces: instance_private=0x10f89b870 var_deprecated=0x10fdc3828 flash_messageloop=0x10f89caf8
