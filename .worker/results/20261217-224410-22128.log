@@ -1,0 +1,21 @@
+Thu Dec 17 22:44:16 UTC 2026
+total 80
+-rw-------@ 1 runner  _analyticsusers  26232 Dec 17 22:41 Flash Player-2026-12-17-224120.ips
+-rw-------@ 1 runner  _analyticsusers  10196 Dec 17 21:42 Flash Player-2026-12-17-214228.ips
+drwxrwx---  2 runner  _analyticsusers     64 Dec  7 04:22 Retired
+== /Users/runner/Library/Logs/DiagnosticReports/Flash Player-2026-12-17-224120.ips
+2026-12-17 22:41:20.00 +0000 {'codes': '0x0000000000000001, 0x0000000000000000', 'rawCodes': [1, 0], 'type': 'EXC_BAD_ACCESS', 'signal': 'SIGSEGV', 'subtype': 'KERN_INVALID_ADDRESS at 0x0000000000000000'} {'flags': 0, 'code': 11, 'namespace': 'SIGNAL', 'indicator': 'Segmentation fault: 11', 'byProc': 'exc handler', 'byPid': 88636}
+  libsystem_platform.dylib 0xac4 _platform_strlen
+  core.bundle 0x6c0614 None
+  None 0x70070159fc None
+  None 0x7007017258 None
+  None 0x7007017c5c None
+  None 0x7007017f98 None
+  core.bundle 0x718248 None
+  core.bundle 0x719034 None
+  core.bundle 0x69a418 None
+  core.bundle 0x69a348 None
+  core.bundle 0x223524 None
+  core.bundle 0x224450 None
+  core.bundle 0x2242cc None
+  core.bundle 0x223930 None
