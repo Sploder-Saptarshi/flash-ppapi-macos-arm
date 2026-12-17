@@ -16,7 +16,7 @@ codesign --force --deep -s - $P
 cp tests/electron/main.js work/el/main.js
 echo "<html><body style='margin:0'><embed type='application/x-shockwave-flash' src='file://$PWD/work/anim.swf' width=400 height=300></body></html>" > work/el/page.html
 pkill -f "Flash Player.app" ; pkill -f flash-broker; rm -f /tmp/shim.log
-if [ -n "$BROKER" ]; then clang -O2 -o work/flash-broker broker/broker.c -lpthread || exit 1; (nohup work/flash-broker "$PWD/$H" 47625 > $OUT/broker.log 2>&1 &); sleep 1; fi
+if [ -n "$BROKER" ]; then clang -O2 -o work/flash-broker broker/broker.c -lpthread || exit 1; (FLASH_HOST_DIR="$PWD/$H" nohup work/flash-broker 47625 > $OUT/broker.log 2>&1 &); sleep 1; fi
 (cd work/el && PAGE="$PWD/page.html" PLUGIN="$OLDPWD/$P" SHIM_LOG=/tmp/shim.log WAIT_MS=14000 ./node_modules/.bin/electron . > $OUT/el.log 2>&1 &)
 sleep 9; screencapture -x $OUT/el.png; sleep 6
 echo "--- shim.log"; cat /tmp/shim.log; ps aux | grep -c "[F]lash Player"

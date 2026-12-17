@@ -87,8 +87,9 @@ done:
 }
 
 int main(int argc, char **argv) {
-  if (argc < 2) { fprintf(stderr, "usage: flash-broker <MacOS-dir of Flash Player.app> [port]\n"); return 2; }
-  snprintf(g_dir, sizeof g_dir, "%s", argv[1]); int port = argc > 2 ? atoi(argv[2]) : 47625;
+  const char *dir = getenv("FLASH_HOST_DIR"); int ai = 1;
+  if (!dir) { if (argc < 2) { fprintf(stderr, "usage: flash-broker <MacOS-dir of Flash Player.app> [port]   (or FLASH_HOST_DIR=... flash-broker [port])\n"); return 2; } dir = argv[1]; ai = 2; }
+  snprintf(g_dir, sizeof g_dir, "%s", dir); int port = argc > ai ? atoi(argv[ai]) : 47625;
   signal(SIGPIPE, SIG_IGN);
   int ls = socket(AF_INET, SOCK_STREAM, 0), one = 1; setsockopt(ls, SOL_SOCKET, SO_REUSEADDR, &one, sizeof one);
   struct sockaddr_in a = {0}; a.sin_family = AF_INET; a.sin_port = htons((uint16_t)port); a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
