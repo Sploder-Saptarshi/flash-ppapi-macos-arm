@@ -1,0 +1,35 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:96837) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[96837:1217/203908.761912:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] url_util=0x110b3ce60 var=0x110cf4748
+[shim] init core=0x110ec5fe0 g2d=0x110b3b430 img=0x110b3b5e8 inst=0x110b3b888 view=0x110b3c4f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=-1756781751 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] view inst=-1756781751 400x300
+[shim] broker connect result=0
+[shim] FPS inst=-1756781751 mode=1 core=9.0 delivered=9.0 create=0.02ms copy=0.07ms flushlat=41.5ms
+[shim] FPS inst=-1756781751 mode=1 core=5.9 delivered=14.8 create=0.00ms copy=0.05ms flushlat=35.3ms
+[shim] FPS inst=-1756781751 mode=1 core=2133652246.8 delivered=14.4 create=0.00ms copy=0.06ms flushlat=58.1ms
+[shim] FPS inst=-1756781751 mode=1 core=2142859356.5 delivered=13.5 create=0.00ms copy=0.06ms flushlat=67.6ms
+[shim] FPS inst=-1756781751 mode=1 core=0.5 delivered=14.0 create=0.00ms copy=0.05ms flushlat=67.8ms
+[shim] FPS inst=-1756781751 mode=1 core=2144440682.7 delivered=10.0 create=0.00ms copy=0.06ms flushlat=83.6ms
+[shim] view inst=-1756781751 400x300

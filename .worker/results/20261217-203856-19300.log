@@ -1,0 +1,13 @@
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] broker connect result=0
+[shim] FPS inst=-1756781751 mode=1 core=9.0 delivered=9.0 create=0.02ms copy=0.07ms flushlat=41.5ms
+[shim] FPS inst=-1756781751 mode=1 core=5.9 delivered=14.8 create=0.00ms copy=0.05ms flushlat=35.3ms
+[shim] FPS inst=-1756781751 mode=1 core=2133652246.8 delivered=14.4 create=0.00ms copy=0.06ms flushlat=58.1ms
+[shim] FPS inst=-1756781751 mode=1 core=2142859356.5 delivered=13.5 create=0.00ms copy=0.06ms flushlat=67.6ms
+[shim] FPS inst=-1756781751 mode=1 core=0.5 delivered=14.0 create=0.00ms copy=0.05ms flushlat=67.8ms
+[shim] FPS inst=-1756781751 mode=1 core=2144440682.7 delivered=10.0 create=0.00ms copy=0.06ms flushlat=83.6ms
+--- broker
+[broker] listening on 127.0.0.1:47625 host dir /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS
+[broker] client 0 spawn rc=0 pid=96844 url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf 400x300
+[broker] client done
