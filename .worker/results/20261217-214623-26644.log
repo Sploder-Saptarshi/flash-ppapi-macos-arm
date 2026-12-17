@@ -1,0 +1,8 @@
+fp.gpr
+fp.lock
+fp.lock~
+fp.rep
+import.log
+      43 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-214623-26644.files/dec_raw.txt
+    /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/ghidra
+ERROR Abort due to error: Requested project program file(s) not found: core.bundle (HeadlessAnalyzer)  
