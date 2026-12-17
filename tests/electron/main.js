@@ -1,6 +1,7 @@
 const { app, BrowserWindow } = require('electron');
 const fs = require('fs');
 let cookies = null;
+if (process.env.AUTOBROKER) require('./flash-broker').start(process.env.PLUGIN, { log: process.env.BROKER_LOG });
 app.commandLine.appendSwitch('ppapi-flash-path', process.env.PLUGIN);
 app.commandLine.appendSwitch('ppapi-flash-version', '32.0.0.465');
 if (process.env.SANDBOX !== '1') app.commandLine.appendSwitch('no-sandbox');

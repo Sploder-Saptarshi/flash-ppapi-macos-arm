@@ -11,9 +11,11 @@ cat > $P/Contents/Info.plist <<'X'
 <key>CFBundleExecutable</key><string>FlashShim</string><key>CFBundleIdentifier</key><string>unofficial.flash.arm64</string>
 <key>CFBundlePackageType</key><string>BNDL</string><key>CFBundleName</key><string>Flash</string><key>CFBundleVersion</key><string>1</string></dict></plist>
 X
+clang -O2 -o $P/Contents/Resources/flash-broker broker/broker.c -lpthread || exit 1
+cp electron/flash-broker.js work/el/ 2>/dev/null
 codesign --force --deep -s - $P
 [ -d work/el/node_modules/electron ] || { mkdir -p work/el && cp tests/electron/package.json work/el/ && (cd work/el && npm install --no-audit --no-fund 2>&1 | tail -3); }
-cp tests/electron/main.js work/el/main.js
+cp tests/electron/main.js work/el/main.js; cp electron/flash-broker.js electron/flash-cookies.js work/el/
 echo "<html><body style='margin:0'><embed type='application/x-shockwave-flash' src='file://$PWD/work/anim.swf' width=400 height=300></body></html>" > work/el/page.html
 pkill -f "Flash Player.app" ; pkill -f flash-broker; rm -f /tmp/shim.log
 if [ -n "$BROKER" ]; then clang -O2 -o work/flash-broker broker/broker.c -lpthread || exit 1; (FLASH_HOST_DIR="$PWD/$H" nohup work/flash-broker 47625 > $OUT/broker.log 2>&1 &); sleep 1; fi
