@@ -1,0 +1,1 @@
+c=$(find . -name core.bundle -type f | head -1); strings -a "$c" | grep -E "^[A-Za-z_:]*(JavaScript|JSCall|callOut|evalJS|ExternalInterface|ScriptCall|InvokeJS|ToBrowser|FromBrowser)[A-Za-z_:]*$" | sort -u | head -40; nm -m "$c" 2>/dev/null | grep -i -E "callout|evaljs|externalinterface" | head -30
