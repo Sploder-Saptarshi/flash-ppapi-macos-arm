@@ -1,0 +1,16 @@
+[broker] listening on 127.0.0.1:47625 host dir /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS
+[broker] client 0 spawn rc=0 pid=47309 url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ei.swf 0x0
+[host] ei hooks installed slide=0xb374000
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei evalJS(try { __flash__toXML(hello(42)) ; } catch (e) { "<undefined/>"; })
+[host] ei objectID
+[host] ei evalJS(try { __flash__toXML(objid("flashobj")) ; } catch (e) { "<undefined/>"; })
+[host] ei addCallback(fromJS) player=0x700102f000 node=0x700103e040 vt=0x10bde11b0
+[host] ei invoke fromJS node=0x700103e040 vt[3]=0x10b421b1c
