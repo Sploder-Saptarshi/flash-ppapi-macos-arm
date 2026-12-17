@@ -35,5 +35,12 @@ b.patch_address(0x10043aff4, u32(bimm(0x14000000, 0x10043aff4, CAVE)) + u32(0xD5
 b.patch_address(0x1000accf0, u32(bimm(0x94000000, 0x1000accf0, CAVE + 32)))                      # blr host->callOut(xml) -> bl hook
 b.patch_address(0x1000ad618, u32(bimm(0x94000000, 0x1000ad618, CAVE + 64)))                      # blr host->addCallback(name) -> bl hook
 b.patch_address(0x1000acc8c, u32(0x52800021))                                                   # ExternalInterface.available: mov w1,#0 -> #1
+
+# ExternalInterface script-access gate (FUN_100377820: page-domain/sandbox check that always fails for the standalone core): every call site in the
+# EI natives -> "mov x0,#1".  Each site is verified to be a bl to the gate before patching.
+for site in (0x1000ac44c, 0x1000acc38, 0x1000acccc, 0x1000acd08, 0x1000ace5c, 0x1000ad594):
+    ins = struct.unpack('<I', bytes(b.get_content_from_virtual_address(site, 4)))[0]
+    assert (ins & 0xFC000000) == 0x94000000 and (site + (((ins & 0x3ffffff) ^ 0x2000000) - 0x2000000) * 4) == 0x100377820, hex(site)
+    b.patch_address(site, u32(0xD2800020))
 b.write(sys.argv[2])
 print("wrote", sys.argv[2])
