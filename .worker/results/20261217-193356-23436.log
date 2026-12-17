@@ -1,0 +1,7 @@
+view inst=-1507237047 400x300
+0
+spawn rc=0 pid=27665
+view inst=-1003471315 400x300
+GetInterface PPP_InputEvent;0.1
+GetInterface PPP_InputEvent;0.1
+GetInterface PPP_Pdf;1
