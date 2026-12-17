@@ -1,0 +1,42 @@
+# Baseline: the original x86_64 Pepper Flash (shockpkg ppapi 32.0.0.465) in x86_64 Electron 11.5.0 under Rosetta (TEST ONLY, not part of the product),
+# vs. our arm64 plugin in arm64 Electron, same page: Flash timeline rate (getCount) + page rAF rate + screenshot.
+(softwareupdate --install-rosetta --agree-to-license 2>&1 | tail -2); arch -x86_64 /usr/bin/true && echo rosetta-ok
+mkdir -p work/x86 && cd work/x86
+[ -f ../ppapi_cn.dmg ] || curl -fsSL --retry 3 -o ../ppapi_cn.dmg "https://archive.org/download/flash-player-34.0.0.388-20261209/9a570b20eb61fffac1a0c46f05afa1a0020e91aa8141037a50bd5ec1ac35c6af/install_flash_player_osx_ppapi.dmg"
+echo "9a570b20eb61fffac1a0c46f05afa1a0020e91aa8141037a50bd5ec1ac35c6af  ../ppapi_cn.dmg" | shasum -a 256 -c -
+hdiutil attach ../ppapi_cn.dmg -mountpoint /tmp/ppdmg2 -nobrowse -quiet 2>/dev/null
+find /tmp/ppdmg2 -maxdepth 5 | head -30
+PK=$(find /tmp/ppdmg2 -name "*.pkg" | head -1); echo "pkg=$PK"
+pkgutil --expand-full "$PK" pkgx 2>&1 | tail -2; find pkgx -iname "*Pepper*" | head
+L=$(find pkgx /tmp/ppdmg2 -name "PepperFlashPlayer.plugin.lzma" | head -1); echo "lzma=$L"
+python3 ../../tools/extract_ppapi.py "$L" pp.macho; file pp.macho
+P=$PWD/PepperFlashPlayer.plugin; mkdir -p $P/Contents/MacOS; cp pp.macho $P/Contents/MacOS/PepperFlashPlayer; chmod +x $P/Contents/MacOS/PepperFlashPlayer
+cat > $P/Contents/Info.plist <<'X'
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>PepperFlashPlayer</string><key>CFBundleIdentifier</key><string>com.adobe.PepperFlashPlayer</string>
+<key>CFBundlePackageType</key><string>BNDL</string><key>CFBundleName</key><string>Pepper Flash</string><key>CFBundleVersion</key><string>34.0.0.388</string></dict></plist>
+X
+codesign --force --deep -s - $P 2>&1 | tail -1
+mkdir -p el && cp ../../tests/electron/package.json ../../tests/electron/main.js el/ && cd el
+npm_config_arch=x64 npm_config_platform=darwin npm install --no-audit --no-fund 2>&1 | tail -2
+file node_modules/electron/dist/Electron.app/Contents/MacOS/Electron
+cd ../../..
+cp tests/swf/fps3.swf work/fps3.swf
+cat > work/fps.html <<X
+<html><body style='margin:0'><script>
+console.log('PLUGINS='+Array.from(navigator.plugins).map(function(p){return p.name+':'+p.description}).join('|')); var raf=0; (function f(){raf++; requestAnimationFrame(f);})();
+setTimeout(function(){ var e=document.querySelector('embed'), c0=e.getCount(), r0=raf, t0=performance.now();
+  setTimeout(function(){ var c1=e.getCount(), r1=raf, dt=(performance.now()-t0)/1000;
+    console.log('FPS flash='+((c1-c0)/dt).toFixed(1)+' pageRAF='+((r1-r0)/dt).toFixed(1)); }, 5000); }, 5000);
+</script><embed type='application/x-shockwave-flash' src='file://$PWD/work/fps3.swf' width=400 height=300></body></html>
+X
+cp work/fps.html work/x86/el/fps.html; cp work/fps.html work/el/fps.html
+pkill -f Electron; pkill -f "Flash Player.app"
+echo "== x86 Pepper under Rosetta"
+(cd work/x86/el && arch -x86_64 env FLASH_VER=34.0.0.388 ELECTRON_ENABLE_LOGGING=1 PAGE="$PWD/fps.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=30000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
+sleep 14; screencapture -x $OUT/x86.png; sleep 20; pgrep -fl "Electron" | head -3; grep -a -i "PLUGINS\|FPS\|arch\|rror\|ppapi\|plugin\|pepper" $OUT/x86.log | head -20
+pkill -f Electron; sleep 2
+echo "== our arm64"
+BUILD_ONLY=1 bash tests/electron_shim.sh > $OUT/build.log 2>&1
+(cd work/el && PAGE="$PWD/fps.html" PLUGIN="$OLDPWD/work/plug/Flash.plugin" WAIT_MS=14000 FLASH_TRACE=1 ./node_modules/.bin/electron . > $OUT/arm.log 2>&1 &)
+sleep 8; screencapture -x $OUT/arm.png; sleep 8; grep -a "FPS\|arch\|rror" $OUT/arm.log | grep -av "\[shim\] FPS" | head
