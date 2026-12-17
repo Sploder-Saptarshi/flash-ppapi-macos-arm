@@ -1,9 +1,9 @@
 import base64,struct,sys
-d=base64.b64decode(open(sys.argv[1]).read()); base=0x955000
+d=base64.b64decode(open(sys.argv[1]).read()); base=0x94c000
 # find pool header: scan back from ExternalInterface for 0x88 with len/count consistent
 i=d.find(b'ExternalInterface\x008_initJS')
 print("EI at",hex(base+i))
-for s in range(i-1,max(0,i-6000),-1):
+for s in range(i-1,max(0,i-0x6000),-1):
     if d[s]==0x88:
         ln,cnt=struct.unpack_from('<HH',d,s+1)
         body=d[s+5:s+3+ln]
