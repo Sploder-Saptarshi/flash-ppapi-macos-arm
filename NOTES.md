@@ -48,3 +48,12 @@ find the hook points (window/NSView creation, GL context, audio, networking, SWF
 bundle. The log shows PPP_InitializeModule, the browser offering PPB_Core/Instance/Var/Graphics2D/URLLoader, and
 PPP_GetInterface("PPP_Instance;1.1") being queried. `--no-sandbox` was used for the test.
 Remaining: replace the stub with the real shim hosting the converted standalone core (milestone 1).
+
+## Milestone 3: hosted core renders (verified on macos-26 arm64)
+The converted core.bundle, called via `main()` from a host executable placed at
+`Flash Player.app/Contents/MacOS/Flash Player` (original Info.plist/nib/resources kept),
+opens the window and renders the SWF (red 400x300) exactly like the shipped app
+(`tests/inapp.sh`, screenshot in .worker/results/20261217-192318-27686.files/hosted.png).
+Outside a bundle (plain `runcore`) no window appears: mainBundle context is required.
+Next: PPAPI shim that is the .plugin's executable, hosts the core in-process, redirects the
+FP_FPContentView GL surface to a shared IOSurface/PBO readback feeding PPB_Graphics2D/3D.
