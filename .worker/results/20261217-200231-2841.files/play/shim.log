@@ -1,0 +1,63 @@
+url_util=0x10eb18e60 var=0x10ecd0748
+init core=0x10eea1fe0 g2d=0x10eb17430 img=0x10eb175e8 inst=0x10eb17888 view=0x10eb184f0
+GetInterface PPP_Instance;1.1
+GetInterface PPP_Instance;1.1
+DidCreate inst=-1132625191 src=(null) flashvars=(null)
+GetInterface PPP_Instance_Private;0.1
+DidCreate inst=1512318401 src=/swf/contest.swf flashvars=g=1645
+resolved url=https://www.sploder.net/swf/contest.swf?g=1645
+spawn rc=0 pid=85125
+DidCreate inst=-550145235 src=/swf/game2.swf flashvars=s=113_1645&nu=1&beta_version=20&onsplodercom=true&modified=1787009677
+resolved url=https://www.sploder.net/swf/game2.swf?s=113_1645&nu=1&beta_version=20&onsplodercom=true&modified=1787009677
+spawn rc=0 pid=85126
+DidCreate inst=1400689277 src=/swf/events7.swf flashvars=PHPSESSID=
+resolved url=https://www.sploder.net/swf/events7.swf?PHPSESSID=
+spawn rc=0 pid=85127
+view inst=1512318401 150x30
+view inst=-550145235 640x480
+view inst=1400689277 260x480
+FPS inst=1512318401 core=4.5 delivered=1.5
+FPS inst=-550145235 core=7.9 delivered=4.5
+FPS inst=1400689277 core=4.5 delivered=2.0
+FPS inst=1512318401 core=0.0 delivered=0.0
+FPS inst=-550145235 core=5.5 delivered=5.5
+FPS inst=1400689277 core=5.5 delivered=6.0
+FPS inst=-550145235 core=16.2 delivered=10.8
+FPS inst=1400689277 core=0.0 delivered=0.0
+FPS inst=1512318401 core=0.0 delivered=0.0
+FPS inst=-550145235 core=17.9 delivered=11.9
+FPS inst=1400689277 core=0.0 delivered=0.0
+FPS inst=1512318401 core=0.0 delivered=0.0
+FPS inst=-550145235 core=22.2 delivered=11.3
+FPS inst=1400689277 core=0.0 delivered=0.0
+FPS inst=1512318401 core=0.0 delivered=0.0
+FPS inst=-550145235 core=26.4 delivered=13.9
+FPS inst=1400689277 core=0.0 delivered=0.0
+FPS inst=1512318401 core=0.0 delivered=0.0
+FPS inst=-550145235 core=19.4 delivered=11.0
+FPS inst=1400689277 core=0.0 delivered=0.0
+FPS inst=1512318401 core=0.0 delivered=0.0
+FPS inst=-550145235 core=25.6 delivered=15.8
+FPS inst=1400689277 core=0.0 delivered=0.0
+FPS inst=1512318401 core=0.0 delivered=0.0
+FPS inst=-550145235 core=23.5 delivered=11.0
+FPS inst=1400689277 core=0.0 delivered=0.0
+FPS inst=1512318401 core=0.0 delivered=0.0
+FPS inst=-550145235 core=26.5 delivered=13.5
+FPS inst=1400689277 core=0.0 delivered=0.0
+FPS inst=1512318401 core=0.0 delivered=0.0
+FPS inst=-550145235 core=27.3 delivered=10.9
+FPS inst=1400689277 core=0.0 delivered=0.0
+FPS inst=1512318401 core=0.0 delivered=0.0
+FPS inst=-550145235 core=21.5 delivered=11.0
+FPS inst=1400689277 core=0.0 delivered=0.0
+FPS inst=1512318401 core=0.0 delivered=0.0
+FPS inst=-550145235 core=19.0 delivered=10.5
+FPS inst=1400689277 core=0.0 delivered=0.0
+FPS inst=1512318401 core=0.0 delivered=0.0
+FPS inst=-550145235 core=20.0 delivered=11.0
+FPS inst=1400689277 core=0.0 delivered=0.0
+FPS inst=1512318401 core=0.0 delivered=0.0
+view inst=-550145235 640x480
+view inst=1400689277 260x480
+view inst=1512318401 150x30

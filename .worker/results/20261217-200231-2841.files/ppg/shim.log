@@ -1,0 +1,42 @@
+url_util=0x113310e60 var=0x1134c8748
+init core=0x113699fe0 g2d=0x11330f430 img=0x11330f5e8 inst=0x11330f888 view=0x1133104f0
+GetInterface PPP_Instance;1.1
+GetInterface PPP_Instance;1.1
+DidCreate inst=341761905 src=(null) flashvars=(null)
+GetInterface PPP_Instance_Private;0.1
+DidCreate inst=1849466577 src=../swf/creator5_b22.swf flashvars=v=15&copyaction=false&PHPSESSID=demo&userid=demo&username=demo&creationdate=20070102003743
+resolved url=https://www.sploder.net/swf/creator5_b22.swf?v=15&copyaction=false&PHPSESSID=demo&userid=demo&username=demo&creationdate=20070102003743
+spawn rc=0 pid=86099
+view inst=1849466577 860x600
+DidCreate inst=1240242089 src=/swf/TextureGenBridge.swf flashvars=(null)
+resolved url=https://www.sploder.net/swf/TextureGenBridge.swf
+spawn rc=0 pid=86100
+view inst=1240242089 1x1
+FPS inst=1849466577 core=7.4 delivered=0.0
+FPS inst=1240242089 core=1.9 delivered=0.2
+FPS inst=1849466577 core=38.1 delivered=13.8
+FPS inst=1240242089 core=0.0 delivered=0.5
+FPS inst=1849466577 core=37.8 delivered=12.9
+FPS inst=1240242089 core=0.0 delivered=0.0
+FPS inst=1849466577 core=41.8 delivered=12.9
+FPS inst=1240242089 core=0.0 delivered=0.0
+FPS inst=1849466577 core=38.8 delivered=13.8
+FPS inst=1240242089 core=0.0 delivered=0.0
+FPS inst=1849466577 core=46.1 delivered=13.9
+FPS inst=1240242089 core=0.0 delivered=0.0
+FPS inst=1849466577 core=46.2 delivered=11.9
+FPS inst=1240242089 core=0.0 delivered=0.0
+FPS inst=1849466577 core=46.8 delivered=13.3
+FPS inst=1240242089 core=0.0 delivered=0.0
+FPS inst=1849466577 core=35.9 delivered=12.3
+FPS inst=1240242089 core=0.0 delivered=0.0
+FPS inst=1849466577 core=38.6 delivered=11.4
+FPS inst=1240242089 core=0.0 delivered=0.0
+FPS inst=1849466577 core=36.3 delivered=12.4
+FPS inst=1240242089 core=0.0 delivered=0.0
+FPS inst=1849466577 core=45.3 delivered=10.0
+FPS inst=1240242089 core=0.0 delivered=0.0
+FPS inst=1849466577 core=38.3 delivered=11.9
+FPS inst=1240242089 core=0.0 delivered=0.0
+view inst=1849466577 860x600
+view inst=1240242089 1x1
