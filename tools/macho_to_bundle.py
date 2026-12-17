@@ -15,5 +15,23 @@ for cmd in list(b.commands):
     if cmd.command in (M.LoadCommand.TYPE.MAIN, M.LoadCommand.TYPE.LOAD_DYLINKER,
                        M.LoadCommand.TYPE.CODE_SIGNATURE):
         b.remove(cmd)
+
+# ---- ExternalInterface patches (see NOTES.md) ----
+import struct
+CAVE = 0x100002000     # zero slack between load commands and __text (inside executable __TEXT)
+SLOT = 0x100b76000     # unused zero-fill tail of __DATA; host stores hook function pointers here after dlopen
+def u32(v): return list(struct.pack('<I', v & 0xffffffff))
+def adrp(rd, pc, tgt): imm = ((tgt >> 12) - (pc >> 12)) & 0x1fffff; return 0x90000000 | ((imm & 3) << 29) | ((imm >> 2) << 5) | rd
+def ldrx(rt, rn, off): return 0xF9400000 | ((off // 8) << 10) | (rn << 5) | rt
+def br(r): return 0xD61F0000 | (r << 5)
+def bimm(op, pc, tgt): return op | (((tgt - pc) >> 2) & 0x3ffffff)
+HOOKS = ["eval", "callout", "addcb"]
+for i, _ in enumerate(HOOKS):
+    pc = CAVE + 16 * i; slot = SLOT + 8 * i
+    b.patch_address(pc, u32(adrp(16, pc, slot)) + u32(ldrx(16, 16, slot & 0xfff)) + u32(br(16)) + u32(0xD503201F))
+b.patch_address(0x10043aff4, u32(bimm(0x14000000, 0x10043aff4, CAVE)) + u32(0xD503201F))        # _evalJS stub (mov x0,#0; ret) -> hook
+b.patch_address(0x1000accf0, u32(bimm(0x94000000, 0x1000accf0, CAVE + 16)))                      # blr host->callOut(xml) -> bl hook
+b.patch_address(0x1000ad618, u32(bimm(0x94000000, 0x1000ad618, CAVE + 32)))                      # blr host->addCallback(name) -> bl hook
+b.patch_address(0x1000acc8c, u32(0x52800021))                                                   # ExternalInterface.available: mov w1,#0 -> #1
 b.write(sys.argv[2])
 print("wrote", sys.argv[2])
