@@ -3,8 +3,10 @@
 (softwareupdate --install-rosetta --agree-to-license 2>&1 | tail -2); arch -x86_64 /usr/bin/true && echo rosetta-ok
 mkdir -p work/x86 && cd work/x86
 hdiutil attach ../ppapi.dmg -mountpoint /tmp/ppdmg2 -nobrowse -quiet 2>/dev/null
-pkgutil --expand-full /tmp/ppdmg2/*.pkg pkgx >/dev/null 2>&1; find pkgx -iname "*PepperFlash*" | head
-L=$(find pkgx -name "PepperFlashPlayer.plugin.lzma" | head -1)
+find /tmp/ppdmg2 -maxdepth 5 | head -30
+PK=$(find /tmp/ppdmg2 -name "*.pkg" | head -1); echo "pkg=$PK"
+pkgutil --expand-full "$PK" pkgx 2>&1 | tail -2; find pkgx -iname "*Pepper*" | head
+L=$(find pkgx /tmp/ppdmg2 -name "PepperFlashPlayer.plugin.lzma" | head -1); echo "lzma=$L"
 python3 ../../tools/extract_ppapi.py "$L" pp.macho; file pp.macho
 P=$PWD/PepperFlashPlayer.plugin; mkdir -p $P/Contents/MacOS; cp pp.macho $P/Contents/MacOS/PepperFlashPlayer; chmod +x $P/Contents/MacOS/PepperFlashPlayer
 cat > $P/Contents/Info.plist <<'X'
