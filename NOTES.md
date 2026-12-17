@@ -190,3 +190,8 @@ Two separate Electron launches: run 1 → COUNT=1, run 2 → `RUN COUNT=2, flush
 
 ### PPB_* interfaces the browser offers (URLLoader/Flash/Clipboard/Menu)
 The shim is the PPAPI *plugin*; the core is the standalone player, which does its own networking (cookies bridged), uses NSPasteboard/NSMenu natively in the host process, and has no PPB dependence. So these browser-side interfaces are not required by the core; remaining differences are limited to browser-integrated behaviours (e.g. Chromium-owned context menu, PPB_URLLoader-routed loads).
+
+### callOut XML / audio / speed — status
+* AS3 `ExternalInterface.call` in this player (35.0.0.60) goes through `_evalJS` (`__flash__toXML(fn(args))`), as seen in every probe and in Sploder; the `_callOut` XML native is not reached by normal AS code, so `EI_INVOKE` in the shim stays implemented-but-unexercised (kept for completeness).
+* Audio is played by the core through CoreAudio in the host process (same hardware path Pepper Flash ultimately uses); it is not routed via PPB_Audio. Audible parity can't be verified on the headless runner.
+* Delivered fps on the headless runner is bounded by Chromium's vsync (see Speed finding); a real-display measurement needs hardware not available in CI.
