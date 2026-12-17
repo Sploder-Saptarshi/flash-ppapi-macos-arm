@@ -67,15 +67,6 @@ static void pump_input(void) {
     [NSApp activateIgnoringOtherApps:YES];
     for (NSWindow *x in NSApp.windows) fprintf(stderr, "[host] window %s title=%s %s\n", object_getClassName(x), x.title.UTF8String, NSStringFromRect(x.frame).UTF8String);
     NSView *fv = g_fpview; if (fv) [w makeFirstResponder:fv];
-    { unsigned nc; Class *cl = objc_copyClassList(&nc); for (unsigned i = 0; i < nc; i++) { const char *cn = class_getName(cl[i]); if (strncmp(cn, "FP_", 3)) continue; unsigned nm; Method *ms = class_copyMethodList(cl[i], &nm);
-      for (unsigned j = 0; j < nm; j++) { const char *sn = sel_getName(method_getName(ms[j])); if (strcasestr(sn, "key") || strcasestr(sn, "mouse") || strcasestr(sn, "event") || strcasestr(sn, "button") || strcasestr(sn, "scroll")) fprintf(stderr, "[host] ALL %s %s\n", cn, sn); } free(ms); } free(cl); }
-    { struct { const char *cls, *sel; } tr[] = {{"FP_FPWindow","mouseDown:"},{"FP_FPWindow","mouseUp:"},{"FP_FPWindow","mouseMoved:"},{"FP_FPContentView","keyDown:"},{"FP_FPContentView","keyUp:"},{"FP_FPContentView","performKeyEquivalent:"},{"FP_FPWindow","sendEvent:"},{"FP_FPContentView","_sendFlashKey:doHandle:"}};
-      for (int i = 0; i < 8; i++) { Class c = objc_getClass(tr[i].cls); SEL sl = sel_registerName(tr[i].sel); Method m = class_getInstanceMethod(c, sl); if (!m) continue;
-        IMP o = method_getImplementation(m); { Dl_info di; dladdr((void*)o, &di); fprintf(stderr, "[host] IMP %s %s off=0x%lx\n", tr[i].cls, tr[i].sel, (unsigned long)((char*)o - (char*)di.dli_fbase)); } const char *nm = tr[i].sel; const char *cn = tr[i].cls;
-        method_setImplementation(m, imp_implementationWithBlock(^(id self_, id arg) { fprintf(stderr, "[host] TRACE %s %s\n", cn, nm); return ((BOOL(*)(id, SEL, id))o)(self_, sl, arg); })); } }
-    { Method m = class_getInstanceMethod(object_getClass(fv), sel_registerName("sendFlashKey:keyCode:modifiers:")); Dl_info di; void *o = (void*)method_getImplementation(m); dladdr(o, &di); fprintf(stderr, "[host] IMP sendFlashKey off=0x%lx enc=%s\n", (unsigned long)((char*)o - (char*)di.dli_fbase), method_getTypeEncoding(m)); }
-    for (Class c = object_getClass(fv); c && c != [NSObject class]; c = class_getSuperclass(c)) { unsigned nm; Method *ms = class_copyMethodList(c, &nm);
-      for (unsigned i = 0; i < nm; i++) { const char *sn = sel_getName(method_getName(ms[i])); if (strcasestr(sn, "key") || strcasestr(sn, "mouse") || strcasestr(sn, "flags") || strcasestr(sn, "first")) fprintf(stderr, "[host] %s %s\n", class_getName(c), sn); } free(ms); }
     fprintf(stderr, "[host] fv=%p active=%d key=%d fr=%s\n", fv, NSApp.isActive, w.isKeyWindow, object_getClassName(w.firstResponder)); }
   { static int keyed; if (!keyed) { keyed = 1; /* headless: no real activation happens, tell the core its window is key/focused */
       NSNotification *kn = [NSNotification notificationWithName:NSWindowDidBecomeKeyNotification object:w];
