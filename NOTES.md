@@ -169,3 +169,6 @@ Test hygiene: `tests/electron_shim.sh` now disables the macOS crash dialog (stal
 
 ### Speed finding (tests/speed2.sh, runner)
 Delivered fps is limited by Chromium's vsync/BeginFrame pacing in the headless runner VM, not by the shim: default Electron gives core≈50 / delivered≈12 fps with Graphics2D::Flush latency ≈65 ms; with `--disable-frame-rate-limit --disable-gpu-vsync` flush latency drops to ≈2 ms and delivered rises to ≈40 fps (core ≈55). Copy cost is ≈0.1 ms/frame. On a real display with a real vsync the default pacing is 60 Hz, so the shim adds no measurable overhead.
+
+### ExternalInterface `_objectID` (native idx 1) — implemented
+Dispatcher `FUN_1000acbc0` index 1 used to return undefined (`0x1000ad2f4`). Patched to a conditional cave (CAVE+128, `tools/macho_to_bundle.py`): if `ctx[7]==1` it calls host hook slot 3 (`hk_objid` → `EIK_OBJID` round-trip to the shim, which returns the embed `id`/`name` captured at DidCreate), then stores the string with `FUN_1002a5ff0` like the evalJS path; otherwise falls through to the original "undefined" return. Verified (direct mode): `ASnative(14,1)()` → page receives `flashobj`.
