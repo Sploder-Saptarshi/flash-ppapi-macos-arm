@@ -1,0 +1,13 @@
+FPS inst=496003573 mode=1 core=55.4 delivered=11.4 create=0.00ms copy=0.11ms flushlat=86.8ms
+view inst=496003573 400x300
+0
+DidCreate inst=496003573 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf flashvars=(null)
+resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf
+spawn rc=0 pid=99093
+view inst=496003573 400x300
+view inst=496003573 400x300
+DidCreate inst=-297459751 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ctrl.swf flashvars=(null)
+resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ctrl.swf
+spawn rc=0 pid=99743
+view inst=-297459751 1000x150
+grep: maximum repetition exceeds 255
