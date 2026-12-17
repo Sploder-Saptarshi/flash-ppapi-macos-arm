@@ -166,3 +166,6 @@ Core (Ghidra vmaddrs, base 0x100000000) is patched by `tools/macho_to_bundle.py`
 ### Top-level .swf document (checked)
 Opening a .swf directly in Electron 11 creates the instance via DidCreate (src = the file) and the shim plays it, but Chromium's plugin-document embed is laid out 1000x150 (window width × default 150px height) — the same layout the original x86 PPAPI Flash gets in this Chromium, so it is host-page CSS, not a shim gap. Embedders that want full-window: `webContents.insertCSS('embed{height:100vh!important}')`.
 Test hygiene: `tests/electron_shim.sh` now disables the macOS crash dialog (stale "Flash Player quit unexpectedly" dialogs from earlier crashes covered screenshots).
+
+### Speed finding (tests/speed2.sh, runner)
+Delivered fps is limited by Chromium's vsync/BeginFrame pacing in the headless runner VM, not by the shim: default Electron gives core≈50 / delivered≈12 fps with Graphics2D::Flush latency ≈65 ms; with `--disable-frame-rate-limit --disable-gpu-vsync` flush latency drops to ≈2 ms and delivered rises to ≈40 fps (core ≈55). Copy cost is ≈0.1 ms/frame. On a real display with a real vsync the default pacing is 60 Hz, so the shim adds no measurable overhead.
