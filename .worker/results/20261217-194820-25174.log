@@ -1,0 +1,157 @@
+00000001004ff7d0	sub	sp, sp, #0x30
+00000001004ff7d4	stp	x20, x19, [sp, #0x10]
+00000001004ff7d8	stp	x29, x30, [sp, #0x20]
+00000001004ff7dc	add	x29, sp, #0x20
+00000001004ff7e0	mov	x19, x2
+start=1306432
+00000001004ff7d0	sub	sp, sp, #0x30
+00000001004ff7d4	stp	x20, x19, [sp, #0x10]
+00000001004ff7d8	stp	x29, x30, [sp, #0x20]
+00000001004ff7dc	add	x29, sp, #0x20
+00000001004ff7e0	mov	x19, x2
+00000001004ff7e4	mov	x20, x0
+00000001004ff7e8	bl	0x10088dcc8 ; symbol stub for: _objc_retain
+00000001004ff7ec	bl	0x10088dc44 ; symbol stub for: _objc_autorelease
+00000001004ff7f0	adrp	x8, 1577 ; 0x100b28000
+00000001004ff7f4	ldr	x1, [x8, #0xa88] ; Objc selector ref: type
+00000001004ff7f8	mov	x0, x19
+00000001004ff7fc	bl	0x10088dc80 ; Objc message: -[x0 type]
+00000001004ff800	sub	x8, x0, #0x3
+00000001004ff804	cmp	x8, #0x17
+00000001004ff808	b.hi	0x1004ff83c
+00000001004ff80c	adrp	x9, 1124 ; 0x100963000
+00000001004ff810	add	x9, x9, #0x258
+00000001004ff814	adr	x10, #16
+00000001004ff818	ldrb	w11, [x9, x8]
+00000001004ff81c	add	x10, x10, x11, lsl #2
+00000001004ff820	br	x10
+00000001004ff824	adrp	x8, 1578 ; 0x100b29000
+00000001004ff828	ldr	x1, [x8, #0x770] ; Objc selector ref: rightMouseDown:
+00000001004ff82c	b	0x1004ff898
+00000001004ff830	adrp	x8, 1578 ; 0x100b29000
+00000001004ff834	ldr	x1, [x8, #0x778] ; Objc selector ref: rightMouseUp:
+00000001004ff838	b	0x1004ff898
+00000001004ff83c	adrp	x8, 1578 ; 0x100b29000
+00000001004ff840	ldr	x8, [x8, #0xb30] ; Objc class ref: FP_FPWindow
+00000001004ff844	stp	x20, x8, [sp]
+00000001004ff848	adrp	x8, 1578 ; 0x100b29000
+00000001004ff84c	ldr	x1, [x8, #0x4f8] ; Objc selector ref: sendEvent:
+00000001004ff850	mov	x0, sp
+00000001004ff854	mov	x2, x19
+00000001004ff858	bl	0x10088dc8c ; Objc message: -[[x0 super] sendEvent:]
+00000001004ff85c	ldp	x29, x30, [sp, #0x20]
+00000001004ff860	ldp	x20, x19, [sp, #0x10]
+00000001004ff864	add	sp, sp, #0x30
+00000001004ff868	ret
+00000001004ff86c	adrp	x8, 1578 ; 0x100b29000
+00000001004ff870	ldrsw	x8, [x8, #0xc88]
+00000001004ff874	ldr	x0, [x20, x8]
+00000001004ff878	adrp	x8, 1578 ; 0x100b29000
+00000001004ff87c	ldr	x1, [x8, #0x790] ; Objc selector ref: keyDown:
+00000001004ff880	b	0x1004ff89c
+00000001004ff884	adrp	x8, 1578 ; 0x100b29000
+00000001004ff888	ldr	x1, [x8, #0x780] ; Objc selector ref: otherMouseDown:
+00000001004ff88c	b	0x1004ff898
+00000001004ff890	adrp	x8, 1578 ; 0x100b29000
+00000001004ff894	ldr	x1, [x8, #0x788] ; Objc selector ref: otherMouseUp:
+00000001004ff898	mov	x0, x20
+00000001004ff89c	mov	x2, x19
+00000001004ff8a0	ldp	x29, x30, [sp, #0x20]
+00000001004ff8a4	ldp	x20, x19, [sp, #0x10]
+00000001004ff8a8	add	sp, sp, #0x30
+00000001004ff8ac	b	0x10088dc80 ; Objc message: -[x0 otherMouseUp:]
+00000001004ff8b0	stp	d11, d10, [sp, #-0x50]!
+00000001004ff8b4	stp	d9, d8, [sp, #0x10]
+00000001004ff8b8	stp	x22, x21, [sp, #0x20]
+00000001004ff8bc	stp	x20, x19, [sp, #0x30]
+00000001004ff8c0	stp	x29, x30, [sp, #0x40]
+00000001004ff8c4	add	x29, sp, #0x40
+00000001004ff8c8	mov	x19, x2
+00000001004ff8cc	adrp	x8, 1578 ; 0x100b29000
+00000001004ff8d0	ldr	x0, [x8, #0xa18] ; Objc class ref: _OBJC_CLASS_$_NSScreen
+00000001004ff8d4	nop
+00000001004ff8d8	ldr	x1, [x8, #0x410]
+00000001004ff8dc	bl	0x10088dc80 ; Objc message: +[NSScreen otherMouseUp:]
+00000001004ff8e0	adrp	x8, 1577 ; 0x100b28000
+00000001004ff8e4	ldr	x1, [x8, #0x728] ; Objc selector ref: objectAtIndex:
+00000001004ff8e8	mov	x2, #0x0
+00000001004ff8ec	bl	0x10088dc80 ; Objc message: -[x0 objectAtIndex:]
+00000001004ff8f0	adrp	x8, 1578 ; 0x100b29000
+00000001004ff8f4	ldr	x1, [x8, #0x418] ; Objc selector ref: frame
+00000001004ff8f8	bl	0x10088dc80 ; Objc message: -[x0 frame]
+00000001004ff8fc	mov.16b	v8, v3
+00000001004ff900	adrp	x8, 1577 ; 0x100b28000
+00000001004ff904	ldr	x20, [x8, #0x928] ; Objc selector ref: window
+00000001004ff908	mov	x0, x19
+00000001004ff90c	mov	x1, x20
+00000001004ff910	bl	0x10088dc80 ; Objc message: -[x0 window]
+00000001004ff914	adrp	x8, 1578 ; 0x100b29000
+00000001004ff918	ldr	x21, [x8, #0x708] ; Objc selector ref: convertRectToScreen:
+00000001004ff91c	mov	x1, x21
+00000001004ff920	bl	0x10088dcb0 ; symbol stub for: _objc_opt_respondsToSelector
+00000001004ff924	tbz	w0, #0x0, 0x1004ff968
+00000001004ff928	adrp	x8, 1578 ; 0x100b29000
+00000001004ff92c	ldr	x1, [x8, #0x798] ; Objc selector ref: locationInWindow
+00000001004ff930	mov	x0, x19
+00000001004ff934	bl	0x10088dc80 ; Objc message: -[x0 locationInWindow]
+00000001004ff938	mov.16b	v9, v0
+00000001004ff93c	mov.16b	v10, v1
+00000001004ff940	mov	x0, x19
+00000001004ff944	mov	x1, x20
+00000001004ff948	bl	0x10088dc80 ; Objc message: -[x0 locationInWindow]
+00000001004ff94c	fmov	d2, #10.00000000
+00000001004ff950	mov	x1, x21
+00000001004ff954	mov.16b	v0, v9
+00000001004ff958	mov.16b	v1, v10
+00000001004ff95c	mov.16b	v3, v2
+00000001004ff960	bl	0x10088dc80 ; Objc message: -[x0 locationInWindow]
+00000001004ff964	b	0x1004ff998
+00000001004ff968	mov	x0, x19
+00000001004ff96c	mov	x1, x20
+00000001004ff970	bl	0x10088dc80 ; Objc message: -[x0 locationInWindow]
+00000001004ff974	mov	x20, x0
+00000001004ff978	adrp	x8, 1578 ; 0x100b29000
+00000001004ff97c	ldr	x1, [x8, #0x798] ; Objc selector ref: locationInWindow
+00000001004ff980	mov	x0, x19
+00000001004ff984	bl	0x10088dc80 ; Objc message: -[x0 locationInWindow]
+00000001004ff988	adrp	x8, 1578 ; 0x100b29000
+00000001004ff98c	ldr	x1, [x8, #0x718] ; Objc selector ref: convertBaseToScreen:
+00000001004ff990	mov	x0, x20
+00000001004ff994	bl	0x10088dc80 ; Objc message: -[x0 convertBaseToScreen:]
+00000001004ff998	fcvt	s2, d8
+00000001004ff99c	fcvt	d2, s2
+00000001004ff9a0	fsub	d1, d2, d1
+00000001004ff9a4	ldp	x29, x30, [sp, #0x40]
+00000001004ff9a8	ldp	x20, x19, [sp, #0x30]
+00000001004ff9ac	ldp	x22, x21, [sp, #0x20]
+00000001004ff9b0	ldp	d9, d8, [sp, #0x10]
+00000001004ff9b4	ldp	d11, d10, [sp], #0x50
+00000001004ff9b8	ret
+00000001004ff9bc	sub	sp, sp, #0x1a0
+00000001004ff9c0	stp	d9, d8, [sp, #0x150]
+00000001004ff9c4	stp	x28, x27, [sp, #0x160]
+00000001004ff9c8	stp	x22, x21, [sp, #0x170]
+00000001004ff9cc	stp	x20, x19, [sp, #0x180]
+00000001004ff9d0	stp	x29, x30, [sp, #0x190]
+00000001004ff9d4	add	x29, sp, #0x190
+00000001004ff9d8	mov	x20, x2
+00000001004ff9dc	mov	x19, x0
+00000001004ff9e0	adrp	x8, 1578 ; 0x100b29000
+00000001004ff9e4	ldrsw	x22, [x8, #0xc84]
+00000001004ff9e8	ldr	x8, [x0, x22]
+00000001004ff9ec	ldr	x8, [x8, #0x10]
+00000001004ff9f0	ldr	x21, [x8, #0x30]
+00000001004ff9f4	cbz	x21, 0x1004ffa10
+00000001004ff9f8	mov	x0, x21
+00000001004ff9fc	bl	0x1003496d4
+00000001004ffa00	cbz	w0, 0x1004ffa10
+00000001004ffa04	mov	x0, x21
+00000001004ffa08	bl	0x100349754
+00000001004ffa0c	b	0x1004ffc40
+00000001004ffa10	adrp	x0, 1639 ; 0x100b66000
+00000001004ffa14	add	x0, x0, #0xd1c
+00000001004ffa18	bl	0x10088cfe4 ; symbol stub for: _OSSpinLockLock
+00000001004ffa1c	bl	0x100752d54
+00000001004ffa20	cbz	w0, 0x1004ffa34
+00000001004ffa24	adrp	x0, 1639 ; 0x100b66000
+00000001004ffa28	add	x0, x0, #0xd1c
