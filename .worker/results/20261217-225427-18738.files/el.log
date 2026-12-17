@@ -1,0 +1,59 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:57201) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[57201:1217/225439.479578:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] ei ifaces: instance_private=0x113513870 var_deprecated=0x113a3b828 flash_messageloop=0x113514af8
+[shim] url_util=0x113514e60 var=0x1136cc748
+[shim] init core=0x11389dfe0 g2d=0x113513430 img=0x1135135e8 inst=0x113513888 view=0x1135144f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=931099449 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ei.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ei.swf
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] view inst=931099449 400x300
+[shim] broker connect result=0
+[shim] ei eval function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</p
+[shim] ei eval -> (null)
+[shim] ei eval try { __flash__toXML(objid("x")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <number>1</number>
+[page] OBJID=x
+[57201:1217/225441.444754:INFO:CONSOLE(2)] "OBJID=x", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/el/ei.html (2)
+[shim] ei eval try { __flash__toXML(hello(42)) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <number>43</number>
+[page] JS hello(42) called
+[57201:1217/225441.469582:INFO:CONSOLE(3)] "JS hello(42) called", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/el/ei.html (3)
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInstanceObject inst=931099449 S=0x12800fc00 vdep=0x113a3b828
+[shim] ei addcb fromJS -> ok
+[shim] FPS inst=931099449 mode=-1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=931099449 mode=1 core=3.0 delivered=3.0 create=0.10ms copy=0.13ms flushlat=33.1ms
+[page] FROMJS typeof=function
+[57201:1217/225445.492788:INFO:CONSOLE(4)] "FROMJS typeof=function", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/el/ei.html (4)
+[shim] ei CallFunction <invoke name="fromJS" returntype="javascript"><arguments><number>7</number></arguments></invoke>
+[shim] ei CallFunction -> 14
+[page] FROMJS result=14
+[57201:1217/225445.516712:INFO:CONSOLE(5)] "FROMJS result=14", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/el/ei.html (5)
+[shim] FPS inst=931099449 mode=1 core=2135247609.1 delivered=0.5 create=0.00ms copy=0.28ms flushlat=4.5ms
+[shim] FPS inst=931099449 mode=1 core=2128171554.7 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=931099449 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=931099449 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] view inst=931099449 400x300
