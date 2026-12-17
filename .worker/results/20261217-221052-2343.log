@@ -1,0 +1,38 @@
+wrote work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS/core.bundle
+work/plug/Flash.plugin: replacing existing signature
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+[shim] ei ifaces: instance_private=0x110bbf870 var_deprecated=0x1110e7828 flash_messageloop=0x110bc0af8
+[host] ei hooks installed slide=0xd464000
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+[shim] ei eval function __flash__arrayToXML(obj) {
+[shim] ei eval -> (null)
+[host] ei evalJS(try { __flash__toXML(hello(42)) ; } catch (e) { "<undefined/>"; })
+[shim] ei eval try { __flash__toXML(hello(42)) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <number>43</number>
+[host] ei objectID
+[page] JS hello(42) called
+[host] ei evalJS(try { __flash__toXML(objid("flashobj")) ; } catch (e) { "<undefined/>"; })
+[shim] ei eval try { __flash__toXML(objid("flashobj")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <number>1</number>
+[page] OBJID=flashobj
+[36530:1217/221102.845349:INFO:CONSOLE(2)] "OBJID=flashobj", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/el/ei.html (2)
+[host] ei addCallback(fromJS) player=0x700102f000 node=0x700103e040 vt=0x10ded11b0
+[shim] GetInstanceObject inst=74544005 S=0x13a022800 vdep=0x1110e7828
+[shim] ei addcb fromJS -> ok
+[page] FROMJS typeof=function
+[shim] ei CallFunction <invoke name="fromJS" returntype="javascript"><arguments><number>7</number></arguments></invoke>
+[host] ei invoke fromJS node=0x700103e040 vt[3]=0x10d511b1c
+[shim] ei CallFunction -> 14
+[page] FROMJS result=14
+ei ifaces: instance_private=0x110bbf870 var_deprecated=0x1110e7828 flash_messageloop=0x110bc0af8
+ei eval function __flash__arrayToXML(obj) {
+ei eval -> (null)
+ei eval try { __flash__toXML(hello(42)) ; } catch (e) { "<undefined/>"; }
+ei eval -> <number>43</number>
+ei eval try { __flash__toXML(objid("flashobj")) ; } catch (e) { "<undefined/>"; }
+ei eval -> <number>1</number>
+ei addcb fromJS -> ok
+ei CallFunction <invoke name="fromJS" returntype="javascript"><arguments><number>7</number></arguments></invoke>
+ei CallFunction -> 14
+[shim] spawn rc=0 pid=36539
+tail: /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-221052-2343.files/broker.log: No such file or directory
