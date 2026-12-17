@@ -1,0 +1,7 @@
+view inst=1485286257 400x300
+0
+/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-200452-20472.files/el.log:[host] resize 400x300 -> 640x480
+/tmp/shim.log:view inst=1485286257 400x300
+/tmp/shim.log:view inst=1485286257 400x300
+/tmp/shim.log:view inst=-293887895 400x300
+/tmp/shim.log:view inst=-293887895 640x480
