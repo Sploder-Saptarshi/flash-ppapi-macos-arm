@@ -1,0 +1,5 @@
+Finder
+button Allow of window 1 of application process UserNotificationCenter
+74:106: execution error: System Events got an error: Can’t get window 1 of process "CoreServicesUIAgent". Invalid index. (-1719)
+68:100: execution error: System Events got an error: Can’t get process "Local Network". (-1728)
+200
