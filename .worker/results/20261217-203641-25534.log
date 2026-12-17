@@ -1,0 +1,30 @@
+[shim] PROBE iface PPB_TCPSocket_Private;0.5 = 0x1135b7c08
+[shim] PROBE iface PPB_TCPSocket_Private;0.4 = 0x1135b7ba8
+[shim] PROBE iface PPB_TCPSocket;1.1 = 0x1135b7cd8
+[shim] PROBE iface PPB_TCPSocket;1.0 = 0x1135b7c90
+[shim] PROBE iface PPB_UDPSocket;1.2 = 0x1135b7ff0
+[shim] PROBE iface PPB_Flash;13.0 = 0x1135b8cb8
+[shim] PROBE iface PPB_Flash;12.0 = 0x0
+[shim] PROBE iface PPB_Flash_File_ModuleLocal;3 = 0x1135b89e0
+[shim] PROBE iface PPB_FlashFile_ModuleLocal;3 = 0x0
+[shim] PROBE iface PPB_Flash_File_FileRef;2 = 0x1135b89b0
+[shim] PROBE iface PPB_Flash_Clipboard;5.0 = 0x1135b8900
+[shim] PROBE iface PPB_Flash_Menu;0.2 = 0x1135b8ac0
+[shim] PROBE iface PPB_Flash_Fullscreen;1.0 = 0x0
+[shim] PROBE iface PPB_Instance_Private;0.1 = 0x1135b7870
+[shim] PROBE iface PPB_HostResolver_Private;0.1 = 0x1135b7548
+[shim] PROBE iface PPB_NetAddress_Private;1.1 = 0x113771040
+[shim] PROBE iface PPB_Flash_DRM;1.1 = 0x1135b8968
+[shim] PROBE iface PPB_Flash_MessageLoop;0.1 = 0x1135b8af8
+[shim] PROBE iface PPB_URLLoader;1.0 = 0x1135b80a0
+[shim] PROBE iface PPB_FileIO;1.2 = 0x0
+[shim] PROBE iface PPB_FileSystem;1.0 = 0x1135b7330
+[shim] PROBE tmp-write fd=-1 errno=1
+[shim] PROBE read /etc/hosts fd=-1
+[shim] PROBE shm_open create fd=-1 errno=1
+[shim] PROBE shm_open existing-missing errno=1
+[shim] PROBE opendir /tmp=0x0
+[shim] PROBE unix connect r=-1 errno=1 (2=ENOENT means allowed-but-absent)
+[shim] PROBE mach com.apple.coreservices.launchservicesd kr=1100
+[shim] PROBE mach com.apple.windowserver.active kr=0
+[shim] PROBE mach com.apple.xpc.launchd.domain.pid.1 kr=1100
