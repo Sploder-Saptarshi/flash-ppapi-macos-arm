@@ -1,0 +1,12 @@
+== EL_FLAGS=--
+FPS inst=1293983413 mode=1 core=47.0 delivered=11.3 create=0.00ms copy=0.12ms flushlat=73.5ms
+FPS inst=1293983413 mode=1 core=46.8 delivered=13.5 create=0.00ms copy=0.08ms flushlat=57.2ms
+FPS inst=1293983413 mode=1 core=55.1 delivered=7.9 create=0.00ms copy=0.08ms flushlat=128.0ms
+== EL_FLAGS=--disable-gpu-vsync disable-frame-rate-limit
+FPS inst=-1936803023 mode=1 core=56.5 delivered=38.0 create=0.00ms copy=0.12ms flushlat=2.0ms
+FPS inst=-1936803023 mode=1 core=57.0 delivered=39.6 create=0.00ms copy=0.16ms flushlat=2.2ms
+FPS inst=-1936803023 mode=1 core=47.9 delivered=25.4 create=0.00ms copy=0.08ms flushlat=1.8ms
+== EL_FLAGS=--disable-gpu-vsync disable-frame-rate-limit disable-gpu-compositing
+FPS inst=-1558106495 mode=1 core=53.9 delivered=36.6 create=0.00ms copy=0.13ms flushlat=2.2ms
+FPS inst=-1558106495 mode=1 core=51.2 delivered=28.8 create=0.00ms copy=0.10ms flushlat=2.7ms
+FPS inst=-1558106495 mode=1 core=54.8 delivered=36.0 create=0.00ms copy=0.09ms flushlat=2.2ms
