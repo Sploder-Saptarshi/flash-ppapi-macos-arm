@@ -1,0 +1,1 @@
+ls -t ~/Library/Logs/DiagnosticReports/ | head -3; f=$(ls -t ~/Library/Logs/DiagnosticReports/Flash* 2>/dev/null | head -1); [ -n "$f" ] && grep -A25 "Exception Type\|Thread 0 Crashed" "$f" | head -60
