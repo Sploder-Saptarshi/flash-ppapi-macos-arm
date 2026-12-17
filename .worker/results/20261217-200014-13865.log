@@ -1,0 +1,6 @@
+view inst=1435321749 400x300
+0
+--- server
+--- electron
+[cookies] electron jar: ["sid=electron123"]
+[{"name":"sid","value":"electron123","domain":"127.0.0.1","path":"/","secure":false,"httpOnly":true,"hostOnly":true,"expires":0}]
