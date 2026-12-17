@@ -1,0 +1,8 @@
+  segname __TEXT
+   vmaddr 0x0000000100000000
+   vmsize 0x0000000000a68000
+  fileoff 0
+--
+head: illegal line count -- 0
+(lldb) target create ./work/hosted/Flash Player.app/Contents/MacOS/core.bundle
+error: 'target create' takes exactly one executable path argument, or use the --core option.
