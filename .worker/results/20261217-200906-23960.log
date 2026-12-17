@@ -1,0 +1,13 @@
+/opt/homebrew/bin/brew
+/usr/bin/java
+[34m==>[0m [1mPouring openjdk@25--25.0.5.1.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/openjdk@25/25.0.5.1: 556 files, 388.9MB
+[32m==>[0m [1mInstalling [32mghidra[39m[0m
+[34m==>[0m [1mPouring ghidra--12.2.arm64_tahoe.bottle.1.tar.gz[0m
+🍺  /opt/homebrew/Cellar/ghidra/12.2: 5,315 files, 800.9MB
+ghidra
+openjdk
+openjdk@25
+openjdk@27
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
