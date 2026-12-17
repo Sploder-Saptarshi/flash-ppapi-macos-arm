@@ -1,0 +1,76 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:99423) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[99423:1217/204008.813562:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] url_util=0x110f78e60 var=0x111130748
+[shim] init core=0x111301fe0 g2d=0x110f77430 img=0x110f775e8 inst=0x110f77888 view=0x110f784f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=-1228707323 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ctrl.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ctrl.swf
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] view inst=-1228707323 400x300
+[shim] broker connect result=0
+[shim] FPS inst=-1228707323 mode=1 core=9.0 delivered=9.0 create=0.03ms copy=0.07ms flushlat=27.7ms
+[shim] FPS inst=-1228707323 mode=1 core=0.5 delivered=9.5 create=0.00ms copy=0.05ms flushlat=16.2ms
+[shim] FPS inst=-1228707323 mode=1 core=4.5 delivered=14.0 create=0.00ms copy=0.05ms flushlat=31.4ms
+[shim] FPS inst=-1228707323 mode=1 core=0.5 delivered=14.4 create=0.00ms copy=0.07ms flushlat=54.8ms
+[shim] GetInterface PPP_InputEvent;0.1
+[shim] GetInterface PPP_InputEvent;0.1
+[shim] input inst=-1228707323 type=3 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=2 S=0x11d039c00 shm=0x0
+[shim] GetInterface PPP_Pdf;1
+[shim] input inst=-1228707323 type=0 S=0x11d039c00 shm=0x0
+[shim] FPS inst=-1228707323 mode=1 core=2138232581.2 delivered=11.0 create=0.00ms copy=0.05ms flushlat=74.8ms
+[shim] input inst=-1228707323 type=1 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] FPS inst=-1228707323 mode=1 core=2.5 delivered=13.3 create=0.00ms copy=0.05ms flushlat=54.3ms
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] FPS inst=-1228707323 mode=1 core=2123946076.1 delivered=11.9 create=0.00ms copy=0.06ms flushlat=37.6ms
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=7 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=8 S=0x11d039c00 shm=0x0
+[shim] input inst=-1228707323 type=8 S=0x11d039c00 shm=0x0
+[shim] FPS inst=-1228707323 mode=1 core=2.5 delivered=14.4 create=0.00ms copy=0.04ms flushlat=46.0ms

@@ -1,0 +1,9 @@
+cat: /tmp/shim.log: No such file or directory
+0
+grep: /tmp/shim.log: No such file or directory
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] broker connect result=0
+[host] input 2 events, window=0x99cf39400
+[host] key up code=39 mk=124
+[host] key up code=32 mk=49
