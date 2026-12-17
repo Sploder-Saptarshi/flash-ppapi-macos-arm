@@ -105,7 +105,7 @@ static void pump_input(void) {
   atomic_store(&g_shm->in_tail, h);
 }
 static void hide_windows(NSNotification *n) {
-  NSWindow *w = n.object; [w setAlphaValue:0]; [w setIgnoresMouseEvents:YES];
+  NSWindow *w = n.object; [w setAlphaValue:0];
   [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
 }
 int main(int argc, char **argv) {
