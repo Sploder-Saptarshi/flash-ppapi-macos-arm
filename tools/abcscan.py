@@ -59,6 +59,6 @@ for c in cands:
     try:
         r,strs,mn,methods=parse(c)
     except Exception as e:
-        print(hex(c),"parse fail",e); continue
+        import traceback; traceback.print_exc(); print(hex(c),"parse fail",e); continue
     hits=[i for i,(n,f) in enumerate(methods) if n and any(x in n for x in("_callOut","_evalJS","_initJS","_addCallback","ExternalInterface"))]
     print(hex(c),"methods",len(methods),"strs",len(strs),"hits",hits[:20],[methods[i] for i in hits[:20]])
