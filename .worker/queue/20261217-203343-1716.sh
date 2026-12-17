@@ -1,0 +1,1 @@
+cat $OUT/../*/el.log 2>/dev/null | tail -0; ls -t .worker/results/*/el.log 2>/dev/null | head -1 | xargs tail -15; log show --last 3m --predicate "eventMessage CONTAINS \"deny\" AND eventMessage CONTAINS \"Electron\"" 2>/dev/null | tail -12 | cut -c1-260
