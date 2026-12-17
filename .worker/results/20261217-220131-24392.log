@@ -1,0 +1,9 @@
+FPS inst=-1137210215 mode=1 core=53.9 delivered=11.0 create=0.00ms copy=0.10ms flushlat=75.8ms
+view inst=-1137210215 400x300
+0
+DidCreate inst=-1137210215 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf flashvars=(null)
+resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf
+spawn rc=0 pid=96185
+DidCreate inst=-1330987411 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ctrl.swf flashvars=(null)
+resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ctrl.swf
+spawn rc=0 pid=96544
