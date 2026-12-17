@@ -33,3 +33,11 @@ Each step is substantial reverse-engineering work; step 1 is the first CI-testab
 old signature. After `codesign -s -`, `tests/loadtest.c` (`dlopen` + `dlsym("main")`) succeeds on macos-15 and macos-26 arm64 runners.
 So the 35.0.0.60 core can live inside a host process. Next: drive `main` / its NSApplication + window setup from a host,
 find the hook points (window/NSView creation, GL context, audio, networking, SWF loading) and replace them with PPB-backed shims.
+
+## Warm macOS worker (use this instead of cold CI runs)
+- Start/restart: `date > .worker/start`, commit, push -> workflow `warm-worker` (macos-26, ~5.5h, exits after 50 min idle).
+  One-time setup (lief venv, Flash downloads in `work/`) is paid once.
+- Run a task: `tools/wq.sh '<shell commands>'` or `tools/wq.sh -f script.sh` (WAIT=secs). It commits the script to
+  `.worker/queue/`, the worker runs it and pushes `.worker/results/<id>.log`, `.done` (exit code) and `<id>.files/` ($OUT).
+  Measured round trip: ~6-10 s.
+- Relaunching cancels the previous worker run (concurrency group), which shows up as a "cancelled" run.
