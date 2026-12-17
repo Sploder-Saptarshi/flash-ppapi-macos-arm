@@ -1,0 +1,12 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:78812) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+Timestamp                       Thread     Type        Activity             PID    TTL  
+2026-12-17 20:33:48.618503+0000 0x665d6    Default     0x0                  80249  0    log: [com.apple.log:] log run noninteractively, parent: 80226 (bash), args: 'log' 'show' '--last' '3m' '--predicate' 'eventMessage CONTAINS "deny" AND eventMessage CONTAINS
