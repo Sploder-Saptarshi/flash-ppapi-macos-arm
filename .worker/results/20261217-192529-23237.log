@@ -1,0 +1,25 @@
+plugin/shim.c:27:14: error: must use 'struct' tag to refer to type 'PPB_Core_1_0'
+   27 | static const PPB_Core_1_0 *core;
+      |              ^
+      |              struct 
+plugin/shim.c:28:14: error: must use 'struct' tag to refer to type 'PPB_Graphics2D_1_1'
+   28 | static const PPB_Graphics2D_1_1 *g2d;
+      |              ^
+      |              struct 
+plugin/shim.c:29:14: error: must use 'struct' tag to refer to type 'PPB_ImageData_1_0'
+   29 | static const PPB_ImageData_1_0 *img;
+      |              ^
+      |              struct 
+plugin/shim.c:30:14: error: must use 'struct' tag to refer to type 'PPB_Instance_1_0'
+   30 | static const PPB_Instance_1_0 *inst_if;
+      |              ^
+      |              struct 
+plugin/shim.c:31:14: error: must use 'struct' tag to refer to type 'PPB_View_1_2'
+   31 | static const PPB_View_1_2 *view_if;
+      |              ^
+      |              struct 
+plugin/shim.c:115:8: error: must use 'struct' tag to refer to type 'PPP_Instance_1_1'
+  115 | static PPP_Instance_1_1 ppp_inst = {DidCreate, DidDestroy, DidChangeView, DidChangeFocus, HandleDocumentLoad};
+      |        ^
+      |        struct 
+6 errors generated.
