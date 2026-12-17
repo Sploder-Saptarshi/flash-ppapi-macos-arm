@@ -30,7 +30,7 @@ GETMEMBER = act(0x4E)
 def ei(): return getvar('flash') + s('external') + GETMEMBER + s('ExternalInterface') + GETMEMBER
 # loop probe: spin on ExternalInterface.available (accessor native) forever; lldb sampling reveals the native
 spin = ei() + s('available') + GETMEMBER + POP
-prog = spin + act(0x99, struct.pack('<h', -(len(spin) + 3)))
+prog = spin + act(0x99, struct.pack('<h', -(len(spin) + 5)))
 def rectb(x0, x1, y0, y1, nb):
     bits = [(nb >> (4 - i)) & 1 for i in range(5)]
     for v in (x0, x1, y0, y1): bits += [(v >> (nb - 1 - i)) & 1 for i in range(nb)]

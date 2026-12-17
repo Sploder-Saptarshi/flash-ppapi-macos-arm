@@ -8,7 +8,7 @@ FLASH_CORE="$APP/Contents/MacOS/core.bundle" FLASH_SHM=/tmp/fshm "$APP/Contents/
 sleep 1; P=$(pgrep -f "MacOS/Flash Player" | head -1); echo pid=$P
 for k in 1 2 3 4 5 6 7 8 9 10 11 12; do
   lldb -p $P -b -o "bt all" -o detach > $OUT/bt$k.full 2>&1
-  n=$(grep -c "core.bundle\|0x0000000" $OUT/bt$k.full); echo "--- sample $k lines=$n"; grep -E "frame #" $OUT/bt$k.full | grep -v -E "libsystem|CoreFoundation|AppKit|HIToolbox|libdispatch|dyld|Foundation|CoreGraphics|libobjc" | head -14 | cut -c1-170
+  n=$(grep -c "core.bundle\|0x0000000" $OUT/bt$k.full); echo "--- sample $k lines=$n"; grep -E "frame #" $OUT/bt$k.full | grep -E "CoreLoop|core.bundle" | head -40 | cut -c1-170
   sleep 0.4
 done
 pkill -f "Flash Player.app"
