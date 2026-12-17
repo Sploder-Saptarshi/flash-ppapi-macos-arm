@@ -2,7 +2,9 @@
 # vs. our arm64 plugin in arm64 Electron, same page: Flash timeline rate (getCount) + page rAF rate + screenshot.
 (softwareupdate --install-rosetta --agree-to-license 2>&1 | tail -2); arch -x86_64 /usr/bin/true && echo rosetta-ok
 mkdir -p work/x86 && cd work/x86
-hdiutil attach ../ppapi.dmg -mountpoint /tmp/ppdmg2 -nobrowse -quiet 2>/dev/null
+[ -f ../ppapi_cn.dmg ] || curl -fsSL --retry 3 -o ../ppapi_cn.dmg "https://archive.org/download/flash-player-34.0.0.388-20261209/9a570b20eb61fffac1a0c46f05afa1a0020e91aa8141037a50bd5ec1ac35c6af/install_flash_player_osx_ppapi.dmg"
+echo "9a570b20eb61fffac1a0c46f05afa1a0020e91aa8141037a50bd5ec1ac35c6af  ../ppapi_cn.dmg" | shasum -a 256 -c -
+hdiutil attach ../ppapi_cn.dmg -mountpoint /tmp/ppdmg2 -nobrowse -quiet 2>/dev/null
 find /tmp/ppdmg2 -maxdepth 5 | head -30
 PK=$(find /tmp/ppdmg2 -name "*.pkg" | head -1); echo "pkg=$PK"
 pkgutil --expand-full "$PK" pkgx 2>&1 | tail -2; find pkgx -iname "*Pepper*" | head
@@ -12,7 +14,7 @@ P=$PWD/PepperFlashPlayer.plugin; mkdir -p $P/Contents/MacOS; cp pp.macho $P/Cont
 cat > $P/Contents/Info.plist <<'X'
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>PepperFlashPlayer</string><key>CFBundleIdentifier</key><string>com.adobe.PepperFlashPlayer</string>
-<key>CFBundlePackageType</key><string>BNDL</string><key>CFBundleName</key><string>Pepper Flash</string><key>CFBundleVersion</key><string>32.0.0.465</string></dict></plist>
+<key>CFBundlePackageType</key><string>BNDL</string><key>CFBundleName</key><string>Pepper Flash</string><key>CFBundleVersion</key><string>34.0.0.388</string></dict></plist>
 X
 codesign --force --deep -s - $P 2>&1 | tail -1
 mkdir -p el && cp ../../tests/electron/package.json ../../tests/electron/main.js el/ && cd el
@@ -31,7 +33,7 @@ X
 cp work/fps.html work/x86/el/fps.html; cp work/fps.html work/el/fps.html
 pkill -f Electron; pkill -f "Flash Player.app"
 echo "== x86 Pepper under Rosetta"
-(cd work/x86/el && arch -x86_64 env ELECTRON_ENABLE_LOGGING=1 PAGE="$PWD/fps.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=30000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
+(cd work/x86/el && arch -x86_64 env FLASH_VER=34.0.0.388 ELECTRON_ENABLE_LOGGING=1 PAGE="$PWD/fps.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=30000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
 sleep 14; screencapture -x $OUT/x86.png; sleep 20; pgrep -fl "Electron" | head -3; grep -a -i "PLUGINS\|FPS\|arch\|rror\|ppapi\|plugin\|pepper" $OUT/x86.log | head -20
 pkill -f Electron; sleep 2
 echo "== our arm64"
