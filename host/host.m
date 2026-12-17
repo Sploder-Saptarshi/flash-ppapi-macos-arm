@@ -54,7 +54,14 @@ static void pump_input(void) {
   uint32_t t = atomic_load(&g_shm->in_tail), h = atomic_load(&g_shm->in_head);
   if (t == h) return;
   NSWindow *w = flash_window(); fprintf(stderr, "[host] input %u events, window=%p\n", h - t, w); if (!w) { atomic_store(&g_shm->in_tail, h); return; }
-  [w setAcceptsMouseMovedEvents:YES]; if (!w.isKeyWindow) [w makeKeyWindow];
+  static int once; 
+  if (!once) { once = 1;
+    [NSApp activateIgnoringOtherApps:YES];
+    NSView *fv = nil; NSMutableArray *q = [NSMutableArray arrayWithObject:w.contentView];
+    while (q.count) { NSView *v = q.firstObject; [q removeObjectAtIndex:0]; fprintf(stderr, "[host] view %s %s\n", object_getClassName(v), NSStringFromRect(v.frame).UTF8String); if (!fv && [NSStringFromClass([v class]) containsString:@"FPContentView"]) fv = v; [q addObjectsFromArray:v.subviews]; }
+    if (fv) [w makeFirstResponder:fv];
+    fprintf(stderr, "[host] fv=%p active=%d key=%d fr=%s\n", fv, NSApp.isActive, w.isKeyWindow, object_getClassName(w.firstResponder)); }
+  [w setAcceptsMouseMovedEvents:YES]; if (!w.isKeyWindow) [w makeKeyAndOrderFront:nil];
   NSSize sz = w.contentView.bounds.size; double vw = g_shm->view_w ?: sz.width, vh = g_shm->view_h ?: sz.height;
   for (; t != h; t++) {
     InEv e = g_shm->ring[t % RING_N];
