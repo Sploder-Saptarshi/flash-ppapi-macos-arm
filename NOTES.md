@@ -1,0 +1,29 @@
+# Findings (verified, 2026-12-17)
+
+## Infrastructure
+- GitHub-hosted Apple Silicon runners work from this repo: labels `macos-26` (also `macos-latest`) and `macos-15`
+  (per actions/runner-images README). `macos-14` is no longer a valid label here.
+- Action versions in use (latest tags at the time): actions/checkout v7, actions/upload-artifact v7, mxschmitt/action-tmate v3.24.
+- `workflow_dispatch` with `tmate=true` opens an SSH session, but only if the workflow exists on the default branch.
+  This dev container only has an HTTPS proxy, so the loop used so far is push -> CI -> download artifacts via `gh api`.
+
+## Inputs (from shockpkg/packages, sha256 pinned in tools/fetch.sh)
+- arm64 standalone: flash-player-35.0.0.60-mac-x86_64-arm64-sa-2023-09-23 (universal, ad-hoc signed, MH_EXECUTE, PIE).
+- x86_64-only Pepper plugin: 32.0.0.465 (`tools/extract_ppapi.py` unpacks PepperFlashPlayer.plugin.lzma -> Mach-O bundle,
+  exports PPP_InitializeModule / PPP_GetInterface / PPP_ShutdownModule / PPP_InitializeBroker).
+- Required PPB interfaces are listed in the plugin's manifest.json (Graphics2D/3D, ImageData, URLLoader, Audio, Flash_*, ...).
+
+## Key facts
+- The arm64 35.0.0.60 standalone contains NO PPAPI/NPAPI/Pepper strings or entry points. It is a monolithic app
+  (AppKit/OpenGL/CoreAudio), so there is nothing to "flip on" by patching.
+- No arm64 Pepper Flash exists from Adobe. Binary-translating the x86_64 plugin would be Rosetta-like, which is excluded.
+
+## Viable architecture (native arm64, no Rosetta, no Ruffle)
+1. Convert the arm64 standalone Mach-O (MH_EXECUTE) into a loadable dylib/bundle (MH_BUNDLE/DYLIB) by binary patching:
+   rewrite header filetype, drop LC_MAIN/PAGEZERO constraints, add exports, fix up rebase/bind info and relocate its
+   `main`/NSApplication startup so it can be driven by a host.
+2. Write an arm64 PPAPI shim plugin (PPP_* exports) that loads the converted core and bridges the standalone's
+   platform layer (window/NSView, GL, audio, URL loading, input) onto PPB_Instance / Graphics2D|3D / URLLoader / InputEvent.
+3. Load the shim in an arm64 Electron build that still supports PPAPI (Chromium removed PPAPI; needs an old Electron/Chromium
+   with the pepper plugin loader, or a custom host implementing the PPB side).
+Each step is substantial reverse-engineering work; step 1 is the first CI-testable milestone.
