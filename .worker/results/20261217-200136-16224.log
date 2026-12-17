@@ -1,0 +1,13 @@
+view inst=1473166693 400x300
+0
+--- server
+[srv] /page.html Cookie: sid=electron123
+[srv] "GET /page.html HTTP/1.1" 200 -
+[srv] /t.swf Cookie: sid=electron123
+[srv] "GET /t.swf HTTP/1.1" 200 -
+[srv] /check Cookie: sid=electron123
+[srv] "GET /check HTTP/1.1" 200 -
+--- electron
+[host] cookies exported: 1
+[cookies] electron jar: ["sid=electron123","fromflash=yes"]
+[{"domain":"127.0.0.1","secure":false,"expires":0,"httpOnly":false,"value":"yes","path":"\/","name":"fromflash","hostOnly":1}][{"name":"sid","value":"electron123","domain":"127.0.0.1","path":"/","secure":false,"httpOnly":true,"hostOnly":true,"expires":0},{"name":"fromflash","value":"yes","domain":"127.0.0.1","path":"/","secure":false,"httpOnly":false,"hostOnly":true,"expires":0}]
