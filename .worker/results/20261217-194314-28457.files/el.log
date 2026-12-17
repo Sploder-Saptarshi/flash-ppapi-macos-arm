@@ -1,0 +1,148 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:45101) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[host] input 3 events, window=0xc7d35d400
+[host] window NSKVONotifying_NSWindow title=Open Location {{31, 592}, {480, 134}}
+[host] window NSKVONotifying_FP_FPWindow title=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ctrl.swf {{0, 405}, {400, 332}}
+[host] FP_FPContentView firstRectForCharacterRange:actualRange:
+[host] FP_FPContentView sendFlashKey:keyCode:modifiers:
+[host] FP_FPContentView _sendFlashKey:doHandle:
+[host] FP_FPContentView acceptsFirstResponder
+[host] FP_FPContentView performKeyEquivalent:
+[host] FP_FPContentView keyDown:
+[host] FP_FPContentView keyUp:
+[host] FP_FPContentView flagsChanged:
+[host] NSView tk_firstCommonAncestorWithView:
+[host] NSView automaticallyNotifiesObserversOf_isFirstItemInGlassGroup
+[host] NSView _setFirstItemInGlassGroup:
+[host] NSView _isFirstItemInGlassGroup
+[host] NSView _parentNeedsMouseDown
+[host] NSView _web_dragShouldBeginFromMouseDown:withExpiration:
+[host] NSView _web_dragShouldBeginFromMouseDown:withExpiration:xHysteresis:yHysteresis:
+[host] NSView _web_firstResponderIsSelfOrDescendantView
+[host] NSView _webcore_effectiveFirstResponder
+[host] NSView ql_findFirstBackdropLayer
+[host] NSView vk_isFirstResponder
+[host] NSView setValue:forKeyPath:
+[host] NSView didChangeValueForKey:
+[host] NSView observeValueForKeyPath:ofObject:change:context:
+[host] NSView firstBaselineOffsetFromTop
+[host] NSView canBecomeKeyView
+[host] NSView actionForLayer:forKey:
+[host] NSView _isKeyLoopGroup
+[host] NSView rightMouseDown:
+[host] NSView _recursiveSetDefaultKeyViewLoop
+[host] NSView previousKeyView
+[host] NSView setNextKeyView:
+[host] NSView _CAViewFlags
+[host] NSView _abortEditingIfFirstResponderIsASubview
+[host] NSView _clearRememberedEditingFirstResponder
+[host] NSView _collectionViewReusableViewFlags
+[host] NSView _concludeDefaultKeyLoopComputation
+[host] NSView _debug_showKeyboardUILoop
+[host] NSView _editingFirstResponderIfIsASubview
+[host] NSView _endEditingIfFirstResponderIsASubview
+[host] NSView _ensureSubviewNextKeyViewsAreSubviews
+[host] NSView _findLastViewInKeyViewLoop
+[host] NSView _findLastViewInKeyViewLoopStartingAtView:
+[host] NSView _generateDraggingImageComponentWithKey:withMainDragView:
+[host] NSView _ignoreForKeyViewLoop
+[host] NSView _isFirstResponder
+[host] NSView _knowsPagesFirst:last:
+[host] NSView _makeRememberedOrNewEditingSubviewBecomeFirstResponder
+[host] NSView _markRememberedEditingFirstResponderIfIsASubview
+[host] NSView _omitFalsePositiveKeyViewCandidates:
+[host] NSView _performKeyEquivalent:conditionally:
+[host] NSView _prepareForDefaultKeyLoopComputation
+[host] NSView _primitiveSetDefaultNextKeyView:
+[host] NSView _primitiveSetNextKeyView:
+[host] NSView _primitiveSetNextKeyView:includeInDefaultLoop:
+[host] NSView _primitiveSetPreviousKeyView:
+[host] NSView _recursiveBreakKeyViewLoop
+[host] NSView _recursiveEnsureSubviewNextKeyViewsAreSubviewsOf:
+[host] NSView _recursiveGatherAllKeyViewCandidatesInArray:
+[host] NSView _removeFromKeyViewLoop
+[host] NSView _replaceSubview:with:rememberAndResetEditingFirstResponder:abortEditingIfNecessary:
+[host] NSView _setCollectionViewReusableViewFlags:
+[host] NSView _setDefaultKeyViewLoop
+[host] NSView _setIgnoreForKeyViewLoop:
+[host] NSView _setKeyboardFocusRingNeedsDisplayAroundPerimeter
+[host] NSView _setKeyboardFocusRingNeedsDisplayInRect:force:
+[host] NSView _validRememberedEditingFirstResponder
+[host] NSView _viewForFirstBaselineLayout
+[host] NSView _windowChangedKeyState
+[host] NSView _windowResizeMouseLocationIsInVisibleScrollerThumb:
+[host] NSView acceptsFirstMouse:
+[host] NSView animationForKey:
+[host] NSView computed_isFirstItemInGlassGroup
+[host] NSView computed_parentNeedsMouseDown
+[host] NSView didBecomeActiveFirstResponder
+[host] NSView didResignActiveFirstResponder
+[host] NSView firstBaselineAnchor
+[host] NSView hideActiveFirstResponderIndication
+[host] NSView interpretKeyEvents:
+[host] NSView isSubviewFirstResponderOfItsWindow
+[host] NSView knowsPagesFirst:last:
+[host] NSView mouse:inRect:
+[host] NSView mouseDownCanMoveWindow
+[host] NSView needsPanelToBecomeKey
+[host] NSView nextKeyView
+[host] NSView nextValidKeyView
+[host] NSView performKeyEquivalent:
+[host] NSView previousValidKeyView
+[host] NSView setKeyboardFocusRingNeedsDisplayInRect:
+[host] NSView showActiveFirstResponderIndication
+[host] NSResponder mouseEntered:
+[host] NSResponder becomeFirstResponder
+[host] NSResponder mouseUp:
+[host] NSResponder acceptsFirstResponder
+[host] NSResponder resignFirstResponder
+[host] NSResponder keyDown:
+[host] NSResponder mouseExited:
+[host] NSResponder mouseDown:
+[host] NSResponder mouseDragged:
+[host] NSResponder NS_touchBarProvidersKeyPaths
+[host] NSResponder mouseCancelled:
+[host] NSResponder otherMouseDown:
+[host] NSResponder rightMouseDown:
+[host] NSResponder _addDependencyOnValueForKey:
+[host] NSResponder _changePersistentKeyPathObservationTo:
+[host] NSResponder _encodeObjectIntoRestorableState:forKey:
+[host] NSResponder _firstResponderForEvent:
+[host] NSResponder _hasDependent:forKey:currentlyValid:
+[host] NSResponder _hostedFirstResponder
+[host] NSResponder _ignoreBadFirstResponders
+[host] NSResponder _invalidateDependenciesOnValueForKey:
+[host] NSResponder _wantsKeyDownForEvent:
+[host] NSResponder accessibilityFirstContentSibling
+[host] NSResponder contextMenuKeyDown:
+[host] NSResponder didBecomeActiveFirstResponder
+[host] NSResponder didResignActiveFirstResponder
+[host] NSResponder flagsChanged:
+[host] NSResponder flushBufferedKeyEvents
+[host] NSResponder interpretKeyEvents:
+[host] NSResponder keyUp:
+[host] NSResponder mouseMoved:
+[host] NSResponder otherMouseDragged:
+[host] NSResponder otherMouseUp:
+[host] NSResponder performKeyEquivalent:
+[host] NSResponder rightMouseDragged:
+[host] NSResponder rightMouseUp:
+[host] NSResponder setAccessibilityFirstContentSibling:
+[host] NSResponder validateProposedFirstResponder:forEvent:
+[host] fv=0xc7d859400 active=0 key=0 fr=FP_FPContentView
+[host] input 1 events, window=0xc7d35d400
+[host] input 1 events, window=0xc7d35d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0xc7d35d400
+[host] key down code=32 mk=49
+[host] input 2 events, window=0xc7d35d400
+[host] key up code=39 mk=124
+[host] key up code=32 mk=49
