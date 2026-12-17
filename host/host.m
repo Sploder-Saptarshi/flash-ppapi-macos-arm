@@ -96,8 +96,10 @@ static void hide_windows(NSNotification *n) {
 }
 int main(int argc, char **argv) {
   // argv: host <core.bundle> <shm path> <swf>
-  if (argc < 4) { fprintf(stderr, "usage\n"); return 2; }
-  int fd = open(argv[2], O_RDWR | O_CREAT, 0600);
+  // env: FLASH_CORE (bundle path), FLASH_SHM (shm path); argv[1] = SWF path/URL only (the core treats every argv as a document)
+  const char *core_path = getenv("FLASH_CORE"), *shm_path = getenv("FLASH_SHM");
+  if (!core_path || !shm_path || argc < 2) { fprintf(stderr, "usage: FLASH_CORE=.. FLASH_SHM=.. host <swf|url>\n"); return 2; }
+  int fd = open(shm_path, O_RDWR | O_CREAT, 0600);
   ftruncate(fd, sizeof(FrameShm));
   g_shm = mmap(NULL, sizeof(FrameShm), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
   g_shm->magic = FRAME_MAGIC;
@@ -109,9 +111,9 @@ int main(int argc, char **argv) {
     [[NSRunLoop currentRunLoop] addTimer:[NSTimer timerWithTimeInterval:0.004 repeats:YES block:^(NSTimer *t){ pump_input(); }] forMode:NSEventTrackingRunLoopMode]; }];
   if (!getenv("FLASH_SHOW"))
     [[NSNotificationCenter defaultCenter] addObserverForName:NSWindowDidUpdateNotification object:nil queue:nil usingBlock:^(NSNotification *n){ hide_windows(n); }];
-  void *h = dlopen(argv[1], RTLD_NOW);
+  void *h = dlopen(core_path, RTLD_NOW);
   if (!h) { fprintf(stderr, "dlopen: %s\n", dlerror()); return 3; }
   int (*cm)(int, char **) = dlsym(h, "main");
-  char *a[] = {"Flash Player", argv[3], NULL};
+  char *a[] = {"Flash Player", argv[1], NULL};
   return cm(2, a);
 }

@@ -1,7 +1,7 @@
 # Baselines on this runner: (a) standalone core flush rate, (b) Electron rAF rate, (c) Electron canvas 2D flush-like rate
 python3 tools/mkswf_anim.py work/anim.swf
 H="work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS"
-rm -f /tmp/fshm; FLASH_SHOW=1 "$H/Flash Player" "$H/core.bundle" /tmp/fshm "$PWD/work/anim.swf" >/dev/null 2>&1 & p=$!
+rm -f /tmp/fshm; FLASH_SHOW=1 FLASH_CORE="$H/core.bundle" FLASH_SHM=/tmp/fshm "$H/Flash Player" "$PWD/work/anim.swf" >/dev/null 2>&1 & p=$!
 sleep 4; a=$(python3 -c "import struct;print(struct.unpack_from('<5I',open('/tmp/fshm','rb').read(32),0)[4])"); sleep 10
 b=$(python3 -c "import struct;print(struct.unpack_from('<5I',open('/tmp/fshm','rb').read(32),0)[4])"); kill $p
 echo "standalone core flushes/s (visible window): $(( (b-a)/10 ))"

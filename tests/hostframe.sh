@@ -5,5 +5,5 @@ APP="$PWD/work/hosted/Flash Player.app"; xattr -cr "$APP"
 cp work/core.bundle "$APP/Contents/MacOS/core.bundle"; cp work/h/host "$APP/Contents/MacOS/Flash Player"
 codesign --force -s - "$APP/Contents/MacOS/core.bundle"; codesign --force -s - "$APP"
 rm -f /tmp/fshm
-"$APP/Contents/MacOS/Flash Player" "$APP/Contents/MacOS/core.bundle" /tmp/fshm "$PWD/work/red.swf" > $OUT/h.log 2>&1 &
-p=$!; sleep 6; python3 tests/dumpframe.py /tmp/fshm $OUT/frame.png; kill $p; head $OUT/h.log
+FLASH_CORE="$APP/Contents/MacOS/core.bundle" FLASH_SHM=/tmp/fshm "$APP/Contents/MacOS/Flash Player" "$PWD/work/red.swf" > $OUT/h.log 2>&1 &
+p=$!; sleep 6; python3 tests/dumpframe.py /tmp/fshm $OUT/frame.png; 

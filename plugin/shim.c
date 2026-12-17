@@ -125,8 +125,12 @@ static PP_Bool DidCreate(PP_Instance i, uint32_t argc, const char *argn[], const
   char exe[PATH_MAX], coreb[PATH_MAX];
   snprintf(exe, sizeof exe, "%s/Flash Player", mac);
   snprintf(coreb, sizeof coreb, "%s/core.bundle", mac);
-  char *args[] = {exe, coreb, S->shmpath, url, NULL};
-  int rc = posix_spawn(&S->child, exe, NULL, NULL, args, environ);
+  char *args[] = {exe, url, NULL};
+  size_t ne = 0; while (environ[ne]) ne++;
+  char **env = calloc(ne + 3, sizeof *env); memcpy(env, environ, ne * sizeof *env);
+  char e1[PATH_MAX + 16], e2[PATH_MAX + 16]; snprintf(e1, sizeof e1, "FLASH_CORE=%s", coreb); snprintf(e2, sizeof e2, "FLASH_SHM=%s", S->shmpath);
+  env[ne] = e1; env[ne + 1] = e2;
+  int rc = posix_spawn(&S->child, exe, NULL, NULL, args, env); free(env);
   LOG("spawn rc=%d pid=%d", rc, (int)S->child);
   in_if->RequestInputEvents(i, PP_INPUTEVENT_CLASS_MOUSE | PP_INPUTEVENT_CLASS_WHEEL | PP_INPUTEVENT_CLASS_KEYBOARD);
   schedule(S, 4);
