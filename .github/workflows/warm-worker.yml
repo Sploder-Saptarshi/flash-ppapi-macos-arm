@@ -19,4 +19,4 @@ jobs:
           tools/fetch.sh work
           sw_vers; uname -m
       - name: Serve tasks
-        run: tools/worker.sh
+        run: cp tools/worker.sh ~/worker.sh && bash ~/worker.sh

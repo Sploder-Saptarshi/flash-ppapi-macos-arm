@@ -27,7 +27,7 @@ while :; do
     [ -e ".worker/results/$id.done" ] && continue
     echo "running $id"; ran=1; last=$(date +%s)
     mkdir -p ".worker/results/$id.files"
-    ( export OUT="$PWD/.worker/results/$id.files"; timeout 3000 bash "$q" ) > ".worker/results/$id.log.full" 2>&1
+    ( export OUT="$PWD/.worker/results/$id.files"; perl -e 'alarm 3000; exec @ARGV' bash "$q" ) > ".worker/results/$id.log.full" 2>&1
     rc=$?
     tail -c 400000 ".worker/results/$id.log.full" > ".worker/results/$id.log"; rm -f ".worker/results/$id.log.full"
     echo "$rc" > ".worker/results/$id.done"
