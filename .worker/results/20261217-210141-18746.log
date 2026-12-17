@@ -1,0 +1,14 @@
+APP=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources Player.app
+pid=
+--- sample 1
+error: Could not convert process PID: "-b" into a pid.
+--- sample 2
+error: Could not convert process PID: "-b" into a pid.
+--- sample 3
+error: Could not convert process PID: "-b" into a pid.
+--- sample 4
+error: Could not convert process PID: "-b" into a pid.
+--- sample 5
+error: Could not convert process PID: "-b" into a pid.
+--- sample 6
+error: Could not convert process PID: "-b" into a pid.
