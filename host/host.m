@@ -170,6 +170,14 @@ int main(int argc, char **argv) {
   /* headless CI/hidden window: the app can never really become active/key, so report it as such (core drops clicks/keys otherwise) */
   { Method a = class_getInstanceMethod([NSWindow class], @selector(isKeyWindow)); method_setImplementation(a, imp_implementationWithBlock(^BOOL(id s_) { return YES; }));
     Method b = class_getInstanceMethod([NSApplication class], @selector(isActive)); method_setImplementation(b, imp_implementationWithBlock(^BOOL(id s_) { return YES; })); }
+  if (getenv("FLASH_TRACE")) {  /* log URL launches (getURL / javascript: etc.) */
+    Class W = [NSWorkspace class];
+    Method o1 = class_getInstanceMethod(W, @selector(openURL:)); BOOL (*oi1)(id, SEL, NSURL *) = (void *)method_getImplementation(o1);
+    method_setImplementation(o1, imp_implementationWithBlock(^BOOL(id s_, NSURL *u) { fprintf(stderr, "[host] openURL: %s\n", u.absoluteString.UTF8String); return oi1(s_, @selector(openURL:), u); }));
+    SEL sl = @selector(openURL:configuration:completionHandler:); Method o2 = class_getInstanceMethod(W, sl);
+    if (o2) { void (*oi2)(id, SEL, NSURL *, id, id) = (void *)method_getImplementation(o2);
+      method_setImplementation(o2, imp_implementationWithBlock(^(id s_, NSURL *u, id c, id h) { fprintf(stderr, "[host] openURL:config: %s\n", u.absoluteString.UTF8String); oi2(s_, sl, u, c, h); })); }
+  }
   ck_start();
   void *h = dlopen(core_path, RTLD_NOW);
   if (!h) { fprintf(stderr, "dlopen: %s\n", dlerror()); return 3; }
