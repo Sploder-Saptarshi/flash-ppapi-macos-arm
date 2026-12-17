@@ -1,0 +1,1 @@
+STRS="_callIn,ExternalInterface,flash.external.ExternalInterface,_callOut,_evalJS,_initJS,_objectID,NPN_,CallFunction,__flash__removeCallback" bash tools/ghidra_run.sh FindStr.java | grep -a "STR\|xref"
