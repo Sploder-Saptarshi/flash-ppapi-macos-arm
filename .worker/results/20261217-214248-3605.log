@@ -1,0 +1,22 @@
+total 23664
+drwxr-xr-x  4 runner  staff       128 Dec 17 21:42 .
+drwxr-xr-x  7 runner  staff       224 Dec 17 21:42 ..
+-rw-r--r--  1 runner  staff  12031248 Dec 17 21:42 core.bundle
+-rwxr-xr-x  1 runner  staff     78912 Dec 17 21:42 Flash Player
+.worker/queue/20261217-214248-3605.sh: line 4: 39609 Alarm clock: 14         FLASH_TRACE=1 FLASH_CORE="$PWD/$H/core.bundle" FLASH_SHM=/tmp/eishm perl -e 'alarm 8; exec @ARGV' "$H/Flash Player" "$PWD/work/ei.swf" > $OUT/host.log 2>&1
+[host] ei hooks installed slide=0xdc7c000
+exit=142
+  segname __DATA
+   vmaddr 0x0000000100b24000
+   vmsize 0x0000000000054000
+  fileoff 11681792
+ filesize 163840
+  maxprot 0x00000003
+ initprot 0x00000003
+   nsects 10
+    flags 0x0
+--
+   segname __DATA
+      addr 0x0000000100b24000
+Flash Player-2026-12-17-214228.ips
+Retired
