@@ -71,6 +71,11 @@ static void pump_input(void) {
     for (Class c = object_getClass(fv); c && c != [NSObject class]; c = class_getSuperclass(c)) { unsigned nm; Method *ms = class_copyMethodList(c, &nm);
       for (unsigned i = 0; i < nm; i++) { const char *sn = sel_getName(method_getName(ms[i])); if (strcasestr(sn, "key") || strcasestr(sn, "mouse") || strcasestr(sn, "flags") || strcasestr(sn, "first")) fprintf(stderr, "[host] %s %s\n", class_getName(c), sn); } free(ms); }
     fprintf(stderr, "[host] fv=%p active=%d key=%d fr=%s\n", fv, NSApp.isActive, w.isKeyWindow, object_getClassName(w.firstResponder)); }
+  { static int keyed; if (!keyed) { keyed = 1; /* headless: no real activation happens, tell the core its window is key/focused */
+      NSNotification *kn = [NSNotification notificationWithName:NSWindowDidBecomeKeyNotification object:w];
+      if ([w respondsToSelector:@selector(windowDidBecomeKey:)]) [(id)w windowDidBecomeKey:kn];
+      [[NSNotificationCenter defaultCenter] postNotification:kn];
+      [[NSNotificationCenter defaultCenter] postNotificationName:NSApplicationDidBecomeActiveNotification object:NSApp]; } }
   [w setAcceptsMouseMovedEvents:YES]; if (!w.isKeyWindow) [w makeKeyAndOrderFront:nil];
   NSSize sz = g_fpview.bounds.size; double vw = g_shm->view_w ?: sz.width, vh = g_shm->view_h ?: sz.height;
   for (; t != h; t++) {
