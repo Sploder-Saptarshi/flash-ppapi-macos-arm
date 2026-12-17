@@ -1,0 +1,40 @@
+name: mac-arm-dev
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+    inputs:
+      tmate:
+        description: 'Open an SSH (tmate) session'
+        type: boolean
+        default: false
+jobs:
+  recon:
+    runs-on: macos-14   # Apple Silicon (arm64)
+    steps:
+      - uses: actions/checkout@v4
+      - name: Host info
+        run: uname -a; sw_vers; sysctl -n machdep.cpu.brand_string; xcodebuild -version
+      - name: Fetch Flash
+        run: tools/fetch.sh work
+      - name: Mount PPAPI dmg and inspect
+        run: |
+          mkdir -p out
+          hdiutil attach work/ppapi.dmg -mountpoint /tmp/ppdmg -nobrowse -quiet
+          find /tmp/ppdmg -maxdepth 4 | tee out/ppdmg-tree.txt
+          cp -R /tmp/ppdmg/*.pkg work/ 2>/dev/null || true
+          ls -la work
+      - name: Inspect standalone arm64
+        run: |
+          B="work/sa/Flash Player.app/Contents/MacOS/Flash Player"
+          lipo -info "$B" | tee out/lipo.txt
+          lipo "$B" -thin arm64 -output work/fp_arm64
+          otool -L work/fp_arm64 > out/otool-L.txt
+          nm -m work/fp_arm64 2>&1 | head -200 > out/nm.txt || true
+          codesign -dvv "work/sa/Flash Player.app" 2> out/codesign.txt || true
+      - uses: actions/upload-artifact@v4
+        with: { name: recon, path: out }
+      - name: tmate
+        if: ${{ github.event.inputs.tmate == 'true' }}
+        uses: mxschmitt/action-tmate@v3
+        with: { limit-access-to-actor: false }
