@@ -1,0 +1,5 @@
+26.7.3
+arm64
+wrote work/core.bundle
+dlopen OK
+dlsym(main) = 0x109f30a78
