@@ -1,0 +1,21 @@
+/Users/runner/gproj:
+total 24
+drwxr-xr-x   5 runner  staff    160 Dec 17 20:19 .
+drwxr-x---+ 42 runner  staff   1344 Dec 17 20:09 ..
+-rw-r-----   1 runner  staff      0 Dec 17 20:09 fp.gpr
+drwxr-x---   6 runner  staff    192 Dec 17 20:09 fp.rep
+-rw-r--r--   1 runner  staff  10379 Dec 17 20:15 import.log
+
+/Users/runner/gproj/fp.rep:
+total 8
+drwxr-x---  6 runner  staff  192 Dec 17 20:09 .
+drwxr-xr-x  5 runner  staff  160 Dec 17 20:19 ..
+drwxr-x---  4 runner  staff  128 Dec 17 20:19 idata
+-rw-r-----  1 runner  staff  159 Dec 17 20:09 project.prp
+drwxr-x---  3 runner  staff   96 Dec 17 20:19 user
+drwxr-x---  4 runner  staff  128 Dec 17 20:19 versioned
+ 
+WARN  Decompiling 10070ed0c: Unable to read bytes at ram:00000040 (DecompileCallback)  
+INFO  Packed database cache: /var/tmp/runner-ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: mac_osx (ApplyDataArchiveAnalyzer)  
+WARN  Decompiling 10070ed0c: Unable to read bytes at ram:00000040 (DecompileCallback)  
