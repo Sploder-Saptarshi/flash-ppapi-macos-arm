@@ -57,7 +57,7 @@ static void *hk_callout(void *host, const char *xml) {
   if (g_ei_trace) fprintf(stderr, "[host] ei callOut(%.200s)\n", xml ? xml : "(null)");
   return xml ? ei_xfer(EIK_CALLOUT, xml) : NULL;
 }
-static void *hk_objid(void *ctx) { return ei_xfer(EIK_OBJID, ""); }
+static void *hk_objid(void *ctx) { if (g_ei_trace) fprintf(stderr, "[host] ei objectID\n"); return ei_xfer(EIK_OBJID, ""); }
 static void hk_addcb(void *host, const char *name, void *player, void *node) {
   g_ei_player = player;
   if (g_ei_trace) fprintf(stderr, "[host] ei addCallback(%s) player=%p node=%p vt=%p\n", name, player, node, node ? *(void **)node : NULL);
