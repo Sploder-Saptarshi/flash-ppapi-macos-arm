@@ -171,8 +171,12 @@ static PP_Bool HandleInputEvent(PP_Instance i, PP_Resource ev) {
       return PP_TRUE; }
     case PP_INPUTEVENT_TYPE_MOUSELEAVE: push_ev(S, EV_MLEAVE, 0, 0, 0, m); return PP_TRUE;
     case PP_INPUTEVENT_TYPE_WHEEL: { struct PP_FloatPoint d = wheel_if->GetDelta(ev); push_ev(S, EV_WHEEL, (int)(d.x * 100), (int)(d.y * 100), 0, m); return PP_TRUE; }
-    case PP_INPUTEVENT_TYPE_RAWKEYDOWN: case PP_INPUTEVENT_TYPE_KEYDOWN: if (in_if->GetType(ev) == PP_INPUTEVENT_TYPE_KEYDOWN) return PP_TRUE;
-      push_ev(S, EV_KDOWN, key_if->GetKeyCode(ev), 0, 0, m); return PP_TRUE;
+    case PP_INPUTEVENT_TYPE_RAWKEYDOWN: case PP_INPUTEVENT_TYPE_KEYDOWN: {
+      /* real keyboards send RAWKEYDOWN then CHAR; synthetic events send KEYDOWN only: accept either, once per press */
+      static uint32_t raw_code; uint32_t kc = key_if->GetKeyCode(ev);
+      if (in_if->GetType(ev) == PP_INPUTEVENT_TYPE_RAWKEYDOWN) raw_code = kc;
+      else if (raw_code == kc) return PP_TRUE;
+      push_ev(S, EV_KDOWN, kc, 0, 0, m); return PP_TRUE; }
     case PP_INPUTEVENT_TYPE_KEYUP: push_ev(S, EV_KUP, key_if->GetKeyCode(ev), 0, 0, m); return PP_TRUE;
     case PP_INPUTEVENT_TYPE_CHAR: return PP_TRUE;
     default: return PP_FALSE;
