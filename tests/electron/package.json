@@ -1,0 +1,1 @@
+{ "name": "ppapi-host-test", "private": true, "main": "main.js", "dependencies": { "electron": "11.5.0" } }
