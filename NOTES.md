@@ -183,3 +183,4 @@ Broker/sandbox mode verified too: OBJID=flashobj, FROMJS result=14.
 
 ### Sploder EI verified (tests/sploder_ei.sh, sandbox+broker)
 play.php: `window.top.location.href` eval returns the page URL. ppg.php (creator5_b22 + TextureGenBridge): `console.log` calls, `addCallback scrollEvent` -> ok, and the `setupScrolling` helper is injected via eval, all through the Chromium-sandboxed broker path.
+Screenshots (sandbox+broker, job 20261217-225523-28026): play.php renders the game (Trampoline One Shot) and ppg.php shows the Physics Puzzle Maker welcome dialog, with EI active.
