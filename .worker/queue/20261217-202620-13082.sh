@@ -1,0 +1,1 @@
+pgrep -f analyzeHeadless >/dev/null && echo RUNNING || echo EXITED; date; grep -c . ~/gproj/import.log; grep -E "Analyzer|analysis|Analysis" ~/gproj/import.log | tail -4 | cut -c1-200; tail -2 ~/gproj/import.log | cut -c1-200
