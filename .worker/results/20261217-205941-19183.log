@@ -1,0 +1,26 @@
+https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version26.6.0/ffdec_26.6.0.zip
+CHANGELOG.md
+com.jpexs.decompiler.flash.metainfo.xml
+ffdec
+ffdec-cli.exe
+ffdec-cli.jar
+ffdec.bat
+ffdec.exe
+ffdec.jar
+ffdec.sh
+ffdec.zip
+flashlib
+Icon.icns
+icon.ico
+icon.png
+lib
+license.txt
+soleditor.bat
+soleditor.sh
+translator.bat
+translator.sh
+JAVA=/opt/homebrew/opt/openjdk@27/bin/java
+openjdk version "27.0.1.1" 2026-11-17
+src="/swf/TextureGenBridge.swf"
+.worker/queue/20261217-205941-19183.sh: line 9: timeout: command not found
+grep: out: No such file or directory
