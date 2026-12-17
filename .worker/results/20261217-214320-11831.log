@@ -1,0 +1,9 @@
+.worker/queue/20261217-214320-11831.sh: line 2: 41129 Alarm clock: 14         ( FLASH_TRACE=1 FLASH_CORE="$PWD/$H/core.bundle" FLASH_SHM=/tmp/eishm perl -e 'alarm 8; exec @ARGV' "$H/Flash Player" "$PWD/work/ei.swf" > $OUT/host.log 2>&1 )
+[host] ei hooks installed slide=0x9548000
+00000000: 324d 5246 9001 0000 2c01 0000 4006 0000  2MRF....,...@...
+00000010: 8800 0000 0000 0000 0000 0000 0000 0000  ................
+/Users/runner/Library/Logs/DiagnosticReports/Flash Player-2026-12-17-214228.ips
+2026-12-17 21:42:28.00 +0000 {'codes': '0x0000000000000001, 0x0000000100b76000', 'rawCodes': [1, 4306984960], 'type': 'EXC_BAD_ACCESS', 'signal': 'SIGSEGV', 'subtype': 'KERN_INVALID_ADDRESS at 0x0000000100b76000'} {'flags': 0, 'code': 11, 'namespace': 'SIGNAL', 'indicator': 'Segmentation fault: 11', 'byProc': 'exc handler', 'byPid': 37235}
+0 9640 ei_install
+0 3784 main
+3 132324 start
