@@ -1,0 +1,14 @@
+[shim] PROBE tmp-write fd=-1 errno=1
+[shim] PROBE read /etc/hosts fd=-1
+[shim] PROBE shm_open create fd=-1 errno=1
+[shim] PROBE shm_open existing-missing errno=1
+[shim] PROBE opendir /tmp=0x0
+[shim] PROBE unix connect r=-1 errno=1 (2=ENOENT means allowed-but-absent)
+[shim] PROBE mach com.apple.coreservices.launchservicesd kr=1100
+[shim] PROBE mach com.apple.windowserver.active kr=0
+[shim] PROBE mach com.apple.xpc.launchd.domain.pid.1 kr=1100
+[shim] PROBE mach com.apple.system.notification_center kr=1100
+[shim] PROBE mach com.apple.lsd.mapdb kr=1100
+[shim] PROBE mach com.apple.SystemConfiguration.configd kr=1100
+[shim] PROBE spawn /bin/echo rc=1
+[shim] PROBE system rc=32512
