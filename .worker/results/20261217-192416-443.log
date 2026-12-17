@@ -1,0 +1,35 @@
+host/host.m:18:18: warning: 'glGetIntegerv' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   18 |     GLint vp[4]; glGetIntegerv(GL_VIEWPORT, vp);
+      |                  ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2513:13: note: 'glGetIntegerv' has been explicitly marked deprecated here
+ 2513 | extern void glGetIntegerv (GLenum pname, GLint *params) OPENGL_DEPRECATED(10.0, 10.14);
+      |             ^
+host/host.m:21:7: warning: 'glPixelStorei' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   21 |       glPixelStorei(GL_PACK_ALIGNMENT, 4);
+      |       ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2610:13: note: 'glPixelStorei' has been explicitly marked deprecated here
+ 2610 | extern void glPixelStorei (GLenum pname, GLint param) OPENGL_DEPRECATED(10.0, 10.14);
+      |             ^
+host/host.m:22:7: warning: 'glReadBuffer' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   22 |       glReadBuffer(GL_BACK);
+      |       ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2651:13: note: 'glReadBuffer' has been explicitly marked deprecated here
+ 2651 | extern void glReadBuffer (GLenum mode) OPENGL_DEPRECATED(10.0, 10.14);
+      |             ^
+host/host.m:24:7: warning: 'glReadPixels' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   24 |       glReadPixels(0, 0, w, h, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, dst);
+      |       ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2652:13: note: 'glReadPixels' has been explicitly marked deprecated here
+ 2652 | extern void glReadPixels (GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLvoid *pixels) OPENGL_DEPRECATED(10.0, 10.14);
+      |             ^
+host/host.m:39:55: warning: 'NSOpenGLContext' is deprecated: first deprecated in macOS 10.14 - Please use Metal or MetalKit. [-Wdeprecated-declarations]
+   39 |   Method m = class_getInstanceMethod([NSOpenGLContext class], @selector(flushBuffer));
+      |                                                       ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGL.h:184:12: note: 'NSOpenGLContext' has been explicitly marked deprecated here
+  184 | @interface NSOpenGLContext : NSObject <NSLocking>
+      |            ^
+5 warnings generated.
+/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/hosted/Flash Player.app/Contents/MacOS/core.bundle: replacing existing signature
+/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/hosted/Flash Player.app: replacing existing signature
+magic 0x46524d31 400 300 seq 13
+.worker/queue/20261217-192416-443.sh: line 9:  9433 Terminated: 15          "$APP/Contents/MacOS/Flash Player" "$APP/Contents/MacOS/core.bundle" /tmp/fshm "$PWD/work/red.swf" > $OUT/h.log 2>&1
