@@ -1,0 +1,10 @@
+plugin/shim.c:339:24: warning: initializing 'char *' with an expression of type 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  339 |   char *args[] = {exe, url, NULL};
+      |                        ^~~
+1 warning generated.
+Traceback (most recent call last):
+  File "/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/macho_to_bundle.py", line 43, in <module>
+    assert (ins & 0xFC000000) == 0x94000000 and (site + (((ins & 0x3ffffff) ^ 0x2000000) - 0x2000000) * 4) == 0x100377820, hex(site)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0x1000ad594
+work/plug/Flash.plugin: replacing existing signature
