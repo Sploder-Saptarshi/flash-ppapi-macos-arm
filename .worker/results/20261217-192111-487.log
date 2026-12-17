@@ -1,0 +1,32 @@
++ python3 tools/mkswf.py work/red.swf 255 0 0
++ clang -arch arm64 -o work/runcore tests/runcore.c
++ /Users/runner/venv/bin/python tools/macho_to_bundle.py 'work/sa/Flash Player.app/Contents/MacOS/Flash Player' work/core.bundle
+wrote work/core.bundle
++ codesign --force -s - work/core.bundle
++ pid=4475
++ sleep 10
++ work/runcore /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/core.bundle /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/red.swf
++ kill -0 4475
++ echo 'core still running (pid 4475)'
+core still running (pid 4475)
++ screencapture -x /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-192111-487.files/shot.png
++ ls -la /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-192111-487.files
+total 168
+drwxr-xr-x   4 runner  staff    128 Dec 17 19:21 .
+drwxr-xr-x  13 runner  staff    416 Dec 17 19:21 ..
+-rw-r--r--   1 runner  staff     18 Dec 17 19:21 core.log
+-rw-r--r--@  1 runner  staff  80319 Dec 17 19:21 shot.png
++ osascript -e 'tell application "System Events" to get name of every process whose background only is false'
++ head -3
+Finder
++ kill 4475
++ sleep 1
+.worker/queue/20261217-192111-487.sh: line 12:  4475 Terminated: 15          work/runcore "$PWD/work/core.bundle" "$PWD/work/red.swf" > $OUT/core.log 2>&1
++ echo '--- core.log'
+--- core.log
++ cat /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-192111-487.files/core.log
++ head -30
+calling core main
++ ls /Users/runner/Library/Logs/DiagnosticReports
++ tail -3
+Retired
