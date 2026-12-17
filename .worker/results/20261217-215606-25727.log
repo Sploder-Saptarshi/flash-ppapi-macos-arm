@@ -1,0 +1,7 @@
+INFO  Callers.java> CALLERS of 100377820: 12 (GhidraScript)  
+INFO  Callers.java>    FUN_1000ac41c@1000ac41c from 1000ac44c (GhidraScript)  
+INFO  Callers.java>    FUN_1000acbc0@1000acbc0 from 1000acc38 (GhidraScript)  
+INFO  Callers.java>    FUN_1000acbc0@1000acbc0 from 1000acccc (GhidraScript)  
+INFO  Callers.java>    FUN_1000acbc0@1000acbc0 from 1000acd08 (GhidraScript)  
+INFO  Callers.java>    FUN_1000acbc0@1000acbc0 from 1000ace5c (GhidraScript)  
+INFO  Callers.java>    FUN_1000ad588@1000ad588 from 1000ad594 (GhidraScript)  
