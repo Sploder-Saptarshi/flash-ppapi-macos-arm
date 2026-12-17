@@ -102,7 +102,7 @@ static void pump_input(void) {
       int mk = mac_key(e.a); if (mk < 0) continue; NSString *ch = key_chars(e.a);
       NSEvent *ev = [NSEvent keyEventWithType:e.type == EV_KDOWN ? NSEventTypeKeyDown : NSEventTypeKeyUp location:NSZeroPoint modifierFlags:mods(e.d) timestamp:ts windowNumber:w.windowNumber context:nil characters:ch charactersIgnoringModifiers:ch isARepeat:NO keyCode:mk];
       fprintf(stderr, "[host] key %s code=%d mk=%d\n", e.type == EV_KDOWN ? "down" : "up", e.a, mk);
-      if (g_fpview) { if (e.type == EV_KDOWN) [g_fpview keyDown:ev]; else [g_fpview keyUp:ev]; } else [w sendEvent:ev];
+      if (g_fpview) { if (e.type == EV_KDOWN) { /* interpretKeyEvents (text input system) does nothing headless: feed the core's key entry point directly */ unsigned ch0 = ch.length ? [ch characterAtIndex:0] : 0; ((void(*)(id, SEL, unsigned, unsigned, unsigned))objc_msgSend)(g_fpview, sel_registerName("sendFlashKey:keyCode:modifiers:"), ch0, mk, 0); } else [g_fpview keyUp:ev]; } else [w sendEvent:ev];
     }
   }
   atomic_store(&g_shm->in_tail, h);
