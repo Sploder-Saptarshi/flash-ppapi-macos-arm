@@ -1,0 +1,16 @@
+(lldb) process attach --pid 33765
+Process 33765 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = signal SIGSTOP
+    frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+libsystem_kernel.dylib`mach_msg2_trap:
+->  0x18305cc34 <+8>: ret    
+
+libsystem_kernel.dylib`macx_swapon:
+    0x18305cc38 <+0>: mov    x16, #-0x30               ; =-48 
+    0x18305cc3c <+4>: svc    #0x80
+    0x18305cc40 <+8>: ret    
+Target 0: (Flash Player) stopped.
+Executable binary set to "/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS/Flash Player".
+Architecture set to: arm64-apple-macosx-.
+(lldb) thread backtrace all 40
+error: invalid thread specification: "all"
