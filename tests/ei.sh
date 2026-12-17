@@ -15,3 +15,4 @@ if [ "$MODE" = sandbox ]; then export SANDBOX=1 AUTOBROKER=1 BROKER_LOG=$OUT/bro
 (cd work/el && FLASH_TRACE=1 SHIM_STDERR=1 ELECTRON_ENABLE_LOGGING=1 PAGE="$PWD/ei.html" PLUGIN="$OLDPWD/$P" SHIM_LOG=/tmp/shim.log WAIT_MS=14000 ./node_modules/.bin/electron . > $OUT/el.log 2>&1 &)
 sleep 11; screencapture -x $OUT/ei.png; sleep 6
 grep -a -E "\[page\]|\[host\] ei|\[shim\] ei|GetInstanceObject|ei ifaces" $OUT/el.log | head -40; grep -a "ei " /tmp/shim.log | head -20
+grep -a "broker mode\|broker connect\|spawn rc" $OUT/el.log | head -4; tail -4 $OUT/broker.log
