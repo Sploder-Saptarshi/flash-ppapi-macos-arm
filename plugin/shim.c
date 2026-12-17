@@ -11,6 +11,13 @@
 #include <string.h>
 #include <sys/mman.h>
 #include <unistd.h>
+#include <errno.h>
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <sys/stat.h>
+#include <dirent.h>
+#include <mach/mach.h>
+#include <servers/bootstrap.h>
 #include <time.h>
 #include "ppapi/c/pp_errors.h"
 #include "ppapi/c/ppb.h"
@@ -230,6 +237,21 @@ static PP_Bool HandleDocumentLoad(PP_Instance i, PP_Resource l) {
 }
 static struct PPP_Instance_1_1 ppp_inst = {DidCreate, DidDestroy, DidChangeView, DidChangeFocus, HandleDocumentLoad};
 
+
+static void sandbox_probe(void) {
+  int fd = open("/tmp/shimprobe-w", O_CREAT | O_WRONLY, 0600); LOG("PROBE tmp-write fd=%d errno=%d", fd, fd < 0 ? errno : 0); if (fd >= 0) close(fd);
+  fd = open("/etc/hosts", O_RDONLY); LOG("PROBE read /etc/hosts fd=%d", fd);
+  fd = shm_open("/shimprobe", O_CREAT | O_RDWR, 0600); LOG("PROBE shm_open create fd=%d errno=%d", fd, fd < 0 ? errno : 0);
+  fd = shm_open("/shimprobe-nonexist", O_RDWR, 0600); LOG("PROBE shm_open existing-missing errno=%d", errno);
+  DIR *d = opendir("/tmp"); LOG("PROBE opendir /tmp=%p", (void *)d);
+  int sfd = socket(AF_UNIX, SOCK_STREAM, 0); struct sockaddr_un a = {0}; a.sun_family = AF_UNIX; strcpy(a.sun_path, "/tmp/shimprobe.sock");
+  int r = connect(sfd, (struct sockaddr *)&a, sizeof a); LOG("PROBE unix connect r=%d errno=%d (2=ENOENT means allowed-but-absent)", r, errno);
+  const char *names[] = {"com.apple.coreservices.launchservicesd", "com.apple.windowserver.active", "com.apple.xpc.launchd.domain.pid.1", "com.apple.system.notification_center", "com.apple.lsd.mapdb", "com.apple.SystemConfiguration.configd", NULL};
+  for (int i = 0; names[i]; i++) { mach_port_t p = MACH_PORT_NULL; kern_return_t kr = bootstrap_look_up(bootstrap_port, names[i], &p); LOG("PROBE mach %s kr=%d", names[i], kr); }
+  pid_t pid; char *av[] = {"/bin/echo", "x", NULL}; int rc = posix_spawn(&pid, "/bin/echo", NULL, NULL, av, environ); LOG("PROBE spawn /bin/echo rc=%d", rc);
+  rc = system("true"); LOG("PROBE system rc=%d", rc);
+}
+extern char **environ;
 __attribute__((visibility("default"))) int32_t PPP_InitializeModule(PP_Module m, PPB_GetInterface g) {
   g_get = g;
   core = g(PPB_CORE_INTERFACE_1_0); g2d = g(PPB_GRAPHICS_2D_INTERFACE_1_1); img = g(PPB_IMAGEDATA_INTERFACE_1_0);
@@ -237,6 +259,7 @@ __attribute__((visibility("default"))) int32_t PPP_InitializeModule(PP_Module m,
   var_if = g(PPB_VAR_INTERFACE_1_2); url_if = g(PPB_URLUTIL_DEV_INTERFACE_0_7);
   in_if = g(PPB_INPUT_EVENT_INTERFACE_1_0); mouse_if = g(PPB_MOUSE_INPUT_EVENT_INTERFACE_1_1); key_if = g(PPB_KEYBOARD_INPUT_EVENT_INTERFACE_1_2); wheel_if = g(PPB_WHEEL_INPUT_EVENT_INTERFACE_1_0);
   LOG("url_util=%p var=%p", url_if, var_if); LOG("init core=%p g2d=%p img=%p inst=%p view=%p", core, g2d, img, inst_if, view_if);
+  if (getenv("SHIM_PROBE")) sandbox_probe();
   return core && g2d && img && inst_if && view_if ? PP_OK : PP_ERROR_NOINTERFACE;
 }
 __attribute__((visibility("default"))) void PPP_ShutdownModule(void) {}
