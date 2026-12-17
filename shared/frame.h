@@ -12,7 +12,8 @@ typedef struct {
   _Atomic uint32_t seq;                  // frame counter (host)
   uint32_t view_w, view_h;               // plugin view size (written by plugin)
   _Atomic uint32_t in_head, in_tail;     // input ring (plugin produces, host consumes)
-  uint32_t pad[7];
+  uint32_t want_w, want_h;  /* plugin view size requested by the embedder (host resizes the core window) */
+  uint32_t pad[5];
   InEv ring[RING_N];
   uint8_t pixels[2][FRAME_MAXW * FRAME_MAXH * 4];
 } FrameShm;

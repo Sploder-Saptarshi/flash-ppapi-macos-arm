@@ -57,7 +57,15 @@ static NSString *key_chars(int vk) {
 }
 static NSEventModifierFlags mods(int m) { return ((m & 1) ? NSEventModifierFlagShift : 0) | ((m & 2) ? NSEventModifierFlagControl : 0) | ((m & 4) ? NSEventModifierFlagOption : 0) | ((m & 8) ? NSEventModifierFlagCommand : 0); }
 static int g_down; static NSPoint g_last;
+static void pump_resize(void) {
+  if (!g_shm || !g_shm->want_w || !g_shm->want_h) return;
+  NSWindow *w = flash_window(); if (!w || !g_fpview) return;
+  NSSize cs = g_fpview.bounds.size; if ((int)cs.width == (int)g_shm->want_w && (int)cs.height == (int)g_shm->want_h) return;
+  fprintf(stderr, "[host] resize %dx%d -> %ux%u\n", (int)cs.width, (int)cs.height, g_shm->want_w, g_shm->want_h);
+  [w setContentSize:NSMakeSize(g_shm->want_w, g_shm->want_h)];
+}
 static void pump_input(void) {
+  pump_resize();
   if (!g_shm) return;
   uint32_t t = atomic_load(&g_shm->in_tail), h = atomic_load(&g_shm->in_head);
   if (t == h) return;

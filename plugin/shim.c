@@ -63,7 +63,7 @@ static void tick(void *u, int32_t r) {
   if (S->shm) { double t=now_s(); if (!S->t0) { S->t0=t; S->seq0=atomic_load(&S->shm->seq);} else if (t-S->t0>=2) { uint32_t q=atomic_load(&S->shm->seq); LOG("FPS inst=%d core=%.1f delivered=%.1f", (int)S->inst, (q-S->seq0)/(t-S->t0), S->delivered/(t-S->t0)); S->t0=t; S->seq0=q; S->delivered=0; } }
   if (!S->shm) {
     int fd = open(S->shmpath, O_RDWR);
-    if (fd >= 0) { S->shm = mmap(NULL, sizeof(FrameShm), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0); close(fd); if (S->shm == MAP_FAILED) S->shm = NULL; }
+    if (fd >= 0) { S->shm = mmap(NULL, sizeof(FrameShm), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0); close(fd); if (S->shm == MAP_FAILED) S->shm = NULL; else { S->shm->want_w = S->size.width; S->shm->want_h = S->size.height; } }
   }
   if (S->shm && S->g && !S->flushing) {
     uint32_t seq = atomic_load(&S->shm->seq);
@@ -147,9 +147,11 @@ static void DidChangeView(PP_Instance i, PP_Resource view) {
   Inst *S = find(i); if (!S) return;
   struct PP_Rect r; if (!view_if->GetRect(view, &r)) return;
   LOG("view inst=%d %dx%d", (int)i, r.size.width, r.size.height);
+  if (S->shm) { S->shm->want_w = r.size.width; S->shm->want_h = r.size.height; }
   if (S->g && r.size.width == S->size.width && r.size.height == S->size.height) return;
   if (S->g) core->ReleaseResource(S->g);
   S->size = r.size;
+  if (S->shm) { S->shm->want_w = r.size.width; S->shm->want_h = r.size.height; }
   S->g = g2d->Create(i, &S->size, PP_TRUE);
   inst_if->BindGraphics(i, S->g);
 }
