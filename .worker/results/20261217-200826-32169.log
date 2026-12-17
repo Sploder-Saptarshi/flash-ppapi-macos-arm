@@ -1,0 +1,11 @@
+core=./work/hosted/Flash Player.app/Contents/MacOS/core.bundle
+  sectname __text
+      addr 0x0000000100003ae0
+      size 0x0000000000888568
+  sectname __cstring
+      addr 0x00000001009deb68
+      size 0x000000000005421a
+b'_callOut\x00' 0x95559b
+b'_evalJS\x00' 0x955556
+b'_addCallback\x00' 0x955491
+b'_initJS\x00' 0x955478
