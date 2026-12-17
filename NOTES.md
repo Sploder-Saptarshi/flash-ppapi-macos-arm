@@ -91,7 +91,7 @@ play.php?s=113_1645 (game2.swf + contest.swf + events7.swf) and make/ppg.php (cr
 
 ## Known differences from the x86_64 Pepper Flash (not yet done)
 * ExternalInterface / JS<->AS scripting (needs PPP_Instance_Private + PPB_Var bridge; the standalone core has no scripting host).
-* A .swf opened as the top-level document (`HandleDocumentLoad`), `PPB_URLLoader` based loads, `PPB_Flash_*` interfaces (clipboard, fullscreen, context menu, settings dialog).
-* Plugin-view resize is not propagated to the core window; frames are copied (glReadPixels -> shm -> ImageData), so speed depends on GPU readback: parity with the standalone's frame rate is not achieved on the software-GL CI runner (needs real GPU hardware; next step PBO/IOSurface).
+* `PPB_URLLoader` based loads (the core loads http(s)/file URLs itself; a .swf opened as top-level document works via DidCreate src or `HandleDocumentLoad`, tests/doc.sh), `PPB_Flash_*` interfaces (clipboard, fullscreen, context menu, settings dialog).
+* Plugin-view resize IS propagated (shim `want_w/want_h` in shm -> host `setContentSize:`; verified by tests/resize.sh: core re-renders scaled to the new size). Frames are copied (glReadPixels -> shm -> ImageData), so speed depends on GPU readback: parity with the standalone's frame rate is not achieved on the software-GL CI runner (needs real GPU hardware; next step PBO/IOSurface).
 * Audio goes straight to CoreAudio from the host process (not routed through Chromium).
 * Runs with `--no-sandbox` (host is spawned from the plugin).
