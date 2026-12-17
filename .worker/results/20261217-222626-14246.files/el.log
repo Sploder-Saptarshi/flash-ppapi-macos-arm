@@ -1,0 +1,42 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:14959) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[14959:1217/222635.834468:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] ei ifaces: instance_private=0x10f74f870 var_deprecated=0x10fc77828 flash_messageloop=0x10f750af8
+[shim] url_util=0x10f750e60 var=0x10f908748
+[shim] init core=0x10fad9fe0 g2d=0x10f74f430 img=0x10f74f5e8 inst=0x10f74f888 view=0x10f7504f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=-1384408219 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ei.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ei.swf
+[shim] spawn rc=0 pid=14968
+[shim] view inst=-1384408219 400x300
+[host] ei hooks installed slide=0xd25c000
+[shim] FPS inst=-1384408219 mode=1 core=3.0 delivered=3.0 create=0.16ms copy=0.14ms flushlat=44.4ms
+[shim] FPS inst=-1384408219 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInstanceObject inst=-1384408219 S=0x147024000 vdep=0x10fc77828
+[page] FROMJS typeof=undefined
+[14959:1217/222641.836569:INFO:CONSOLE(4)] "FROMJS typeof=undefined", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/el/ei.html (4)
+[page] FROMJS err TypeError: e.fromJS is not a function
+[14959:1217/222641.836810:INFO:CONSOLE(5)] "FROMJS err TypeError: e.fromJS is not a function", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/el/ei.html (5)
+[shim] FPS inst=-1384408219 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1384408219 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1384408219 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1384408219 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] view inst=-1384408219 400x300
