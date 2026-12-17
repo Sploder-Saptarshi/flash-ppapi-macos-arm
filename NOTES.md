@@ -41,3 +41,10 @@ find the hook points (window/NSView creation, GL context, audio, networking, SWF
   `.worker/queue/`, the worker runs it and pushes `.worker/results/<id>.log`, `.done` (exit code) and `<id>.files/` ($OUT).
   Measured round trip: ~6-10 s.
 - Relaunching cancels the previous worker run (concurrency group), which shows up as a "cancelled" run.
+
+## Milestone 2 (verified on warm worker, macos-26.7.3 arm64): Electron host loads a native arm64 PPAPI plugin
+`tests/electron_stub.sh`: Electron 11.5.0 (Chromium 87.0.4280.141, arch arm64 - the last Electron line with
+`--ppapi-flash-path`, first with darwin-arm64) loaded `tests/stub/ppapi_stub.c` built `-arch arm64 -bundle` as a `.plugin`
+bundle. The log shows PPP_InitializeModule, the browser offering PPB_Core/Instance/Var/Graphics2D/URLLoader, and
+PPP_GetInterface("PPP_Instance;1.1") being queried. `--no-sandbox` was used for the test.
+Remaining: replace the stub with the real shim hosting the converted standalone core (milestone 1).
