@@ -90,13 +90,13 @@ and a `Set-Cookie` answered to the SWF appears in Chromium's jar.
 play.php?s=113_1645 (game2.swf + contest.swf + events7.swf) and make/ppg.php (creator5_b22.swf + TextureGenBridge.swf) load and show the game / the Physics Puzzle Maker welcome dialog with cookies bridged (PHPSESSID exported).
 
 ## Known differences from the x86_64 Pepper Flash (not yet done)
-* ExternalInterface / JS<->AS scripting (needs PPP_Instance_Private + PPB_Var bridge; the standalone core has no scripting host).
+* (ExternalInterface / JS<->AS scripting is now implemented, see below.)
 * `PPB_URLLoader` based loads (the core loads http(s)/file URLs itself; a .swf opened as top-level document works via DidCreate src or `HandleDocumentLoad`, tests/doc.sh), `PPB_Flash_*` interfaces (clipboard, fullscreen, context menu, settings dialog).
 * Plugin-view resize IS propagated (shim `want_w/want_h` in shm -> host `setContentSize:`; verified by tests/resize.sh: core re-renders scaled to the new size). Frames are copied (glReadPixels -> shm -> ImageData), so speed depends on GPU readback: parity with the standalone's frame rate is not achieved on the software-GL CI runner (needs real GPU hardware; next step PBO/IOSurface).
 * Audio goes straight to CoreAudio from the host process (not routed through Chromium).
 * Runs with `--no-sandbox` (host is spawned from the plugin).
 
-## ExternalInterface probe (not implemented)
+## ExternalInterface probe (historical; now implemented, see below)
 `core.bundle` carries the AS-side ExternalInterface machinery (`__flash__toXML`,
 `_initJS/_addCallback/_evalJS/_callOut`, `ExternalInterfaceGlobalData`) but exports no
 symbols and has no ObjC selectors or string xrefs for the native `_callOut`/`_evalJS`
@@ -161,7 +161,7 @@ Core (Ghidra vmaddrs, base 0x100000000) is patched by `tools/macho_to_bundle.py`
 - Host (`host/host.m`): hooks block on `shm->ei` (EiBox) until the plugin answers; page→AS calls are run on the core thread (flush hook / while waiting) by walking the AS2 callback list (`FUN_10037b82c(player)+0x10`, next +0x58, name +0x40) and calling node vtable[3](node, xml, node).
 - Shim: EVAL → `PPB_Instance_Private::ExecuteScript`; ADDCB → defines `__flash__addCallback` and installs `embed[name]` that calls `embed.CallFunction(xml)` (scriptable instance object from `PPP_Instance_Private::GetInstanceObject`, `PPB_Var_Deprecated` + `PPP_Class_Deprecated`). Direct mode polls shm; broker mode forwards M_EI_REQ/RSP/IN/INRSP (20–23) and uses `PPB_Flash_MessageLoop` for the synchronous page→AS call.
 - Verified on the Apple Silicon runner (Electron 11.5.0 arm64): `tests/ei.sh` (direct) and `tests/ei_sandbox.sh` (Chromium sandbox + autostarted broker): `ExternalInterface.call("hello",42)` → page returns 43; `addCallback("fromJS")` → `embed.fromJS(7)` returns 14.
-- Not yet: `_objectID` (returns undefined), AS3 EI path (FUN_1000ac1dc/ad7f4) untested, `callOut` XML fallback (returns null).
+- `_objectID` and the AS3 path are now implemented (sections below); `callOut` XML (EI_INVOKE in the shim) is implemented but no probe SWF has hit it yet.
 
 ### Top-level .swf document (checked)
 Opening a .swf directly in Electron 11 creates the instance via DidCreate (src = the file) and the shim plays it, but Chromium's plugin-document embed is laid out 1000x150 (window width × default 150px height) — the same layout the original x86 PPAPI Flash gets in this Chromium, so it is host-page CSS, not a shim gap. Embedders that want full-window: `webContents.insertCSS('embed{height:100vh!important}')`.
@@ -180,3 +180,6 @@ Broker/sandbox mode verified too: OBJID=flashobj, FROMJS result=14.
 - The core does not flush on a static stage, so the host also services page→AS calls from a main-thread run-loop timer.
 - Verified with tests/ei3.sh: available=true, objectID, call, addCallback, and page `embed.fromJS(7)` → `FROMJS result=14`.
 - AS3 verified in sandbox/broker mode too (tests/ei3_sandbox.sh: FROMJS result=14).
+
+### Sploder EI verified (tests/sploder_ei.sh, sandbox+broker)
+play.php: `window.top.location.href` eval returns the page URL. ppg.php (creator5_b22 + TextureGenBridge): `console.log` calls, `addCallback scrollEvent` -> ok, and the `setupScrolling` helper is injected via eval, all through the Chromium-sandboxed broker path.
