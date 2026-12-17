@@ -1,0 +1,80 @@
+      80 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-212532-30377.files/dec_raw.txt
+    if ((~(uint)local_a0 & 7) == 0) {
+      uVar10 = *(ulong *)((local_a0 & 0xfffffffffffffff8) + 0x18);
+    }
+    if ((uVar10 & 0xfffffffffffffff8) == 0) {
+      uVar5 = 0;
+    }
+    else {
+      uVar5 = FUN_10074b28c(uVar10 & 0xfffffffffffffff8);
+    }
+    FUN_10036699c(param_1,uVar5,lVar6,1);
+    FUN_100366058(param_1);
+    FUN_1000c741c();
+    FUN_100340390(uVar9,"NaN");
+    FUN_1000c7428();
+    FUN_100340390(uVar9,"Infinity");
+    *(undefined1 *)((long)plVar4 + 0x8d1) = 0;
+    (**(code **)(*plVar4 + 0x48))(plVar4,&DAT_10095317c,0x9c89,0,0);
+    FUN_100332908(plVar4);
+    FUN_10032c380(plVar4);
+    FUN_100366b58(param_1,plVar4);
+    if (*(int *)(*(long *)(param_1 + 0x40) + 0x1dc) == 0) {
+      uVar11 = *(uint *)(*(long *)(param_1 + 0xb00) + 0x838);
+      uVar10 = (ulong)uVar11;
+      if (uVar11 == 0) {
+        uVar10 = FUN_100331a60();
+      }
+      FUN_10037a880(auStack_c0,param_1,"StageCapture",uVar10);
+      FUN_10033e734(uVar9,auStack_c0);
+      uVar11 = *(uint *)(*(long *)(param_1 + 0xb00) + 0x838);
+      uVar10 = (ulong)uVar11;
+      if (uVar11 == 0) {
+        uVar10 = FUN_100331a60();
+      }
+      FUN_10037a880(auStack_c0,param_1,"ActionGenerator",uVar10);
+      FUN_10033e734(uVar9,auStack_c0);
+    }
+    FUN_10033e734(uVar9,param_1 + 0xc50);
+    FUN_10032c8c4(auStack_c0,uVar9,0);
+    while (lVar6 = FUN_10032c918(auStack_c0), lVar6 != 0) {
+      FUN_10033ffdc(lVar6,1);
+    }
+    puVar7 = (ulong *)FUN_10033f574(uVar9,"System");
+    if (puVar7 != (ulong *)0x0) {
+      uVar10 = *puVar7;
+      uVar11 = (uint)uVar10 & 7;
+      uVar9 = uVar10;
+      if (uVar11 == 7) {
+        uVar11 = *(uint *)((uVar10 & 0xfffffffffffffff8) + 0x18);
+        uVar9 = (ulong)uVar11;
+        uVar11 = uVar11 & 7;
+      }
+      uVar1 = (uint)uVar9 & 0x1f;
+      if (uVar11 != 2) {
+        uVar1 = uVar11;
+      }
+      if (uVar1 == 6) {
+        if ((~(uint)uVar10 & 7) == 0) {
+          uVar10 = *(ulong *)((uVar10 & 0xfffffffffffffff8) + 0x18);
+        }
+        FUN_1003418c8(uVar10 & 0xfffffffffffffff8,"privateBytes",FUN_100366f30,0,1,0);
+      }
+    }
+    *(undefined1 *)(param_1 + 0x598) = 0;
+    FUN_1002c251c(auStack_80);
+    uVar5 = 1;
+  }
+  if (plVar12 != (long *)0x0) {
+    if ((char)plVar12[1] != '\0') {
+      thunk_FUN_10050a5fc(plVar12,".swf.globalobject",uVar3,local_60[0],0,0);
+    }
+    if (0 < *(int *)((long)plVar12 + 0xc)) {
+      *(int *)((long)plVar12 + 0xc) = *(int *)((long)plVar12 + 0xc) + -1;
+    }
+  }
+  FUN_1000c79e8(local_60);
+  return uVar5;
+}
+
+ (GhidraScript)  
