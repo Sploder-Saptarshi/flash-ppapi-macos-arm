@@ -111,7 +111,7 @@ static const char *EI_INVOKE = JSSTR(
     switch(typeof v){case "number":return "<number>"+v+"</number>";case "string":return "<string>"+esc(v)+"</string>";case "boolean":return v?"<true/>":"<false/>";}
     var o="",k;
     if(Array.isArray(v)){for(k=0;k<v.length;k++)o+="<property id=\""+k+"\">"+enc(v[k])+"</property>";return "<array>"+o+"</array>";}
-    for(k in v){try{o+="<property id=\""+esc(k).replace(/"/g,"&quot;")+"\">"+enc(v[k])+"</property>";}catch(e){}}
+    for(k in v){try{o+="<property id=\""+esc(k).split(String.fromCharCode(34)).join("&quot;")+"\">"+enc(v[k])+"</property>";}catch(e){}}
     return "<object>"+o+"</object>";
   }
   function dec(n){
