@@ -1,1 +1,1 @@
-DEC=100377820,10037b82c N=260 bash tools/ghidra_dec.sh | grep -av "^    /opt\|^openjdk\|^OpenJDK"
+export FNS=100377820; bash tools/ghidra_run.sh Callers.java | grep -a "from 1000a[b-d]\|CALLERS"
