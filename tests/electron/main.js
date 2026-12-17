@@ -1,10 +1,11 @@
 const { app, BrowserWindow } = require('electron');
 const fs = require('fs');
-const cookies = process.env.FLASH_COOKIES ? require('./flash-cookies').attach(require('electron').session.defaultSession) : null;
+let cookies = null;
 app.commandLine.appendSwitch('ppapi-flash-path', process.env.PLUGIN);
 app.commandLine.appendSwitch('ppapi-flash-version', '32.0.0.465');
 app.commandLine.appendSwitch('no-sandbox');
 app.whenReady().then(() => {
+  if (process.env.FLASH_COOKIES) cookies = require('./flash-cookies').attach(require('electron').session.defaultSession);
   console.log('electron', process.versions.electron, 'chrome', process.versions.chrome, 'arch', process.arch);
   const w = new BrowserWindow({ width: Number(process.env.W || 1000), height: Number(process.env.H || 700), show: true, webPreferences: { plugins: true } });
   w.webContents.on('console-message', (e, l, m) => console.log('[page]', m));
