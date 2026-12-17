@@ -172,3 +172,4 @@ Delivered fps is limited by Chromium's vsync/BeginFrame pacing in the headless r
 
 ### ExternalInterface `_objectID` (native idx 1) — implemented
 Dispatcher `FUN_1000acbc0` index 1 used to return undefined (`0x1000ad2f4`). Patched to a conditional cave (CAVE+128, `tools/macho_to_bundle.py`): if `ctx[7]==1` it calls host hook slot 3 (`hk_objid` → `EIK_OBJID` round-trip to the shim, which returns the embed `id`/`name` captured at DidCreate), then stores the string with `FUN_1002a5ff0` like the evalJS path; otherwise falls through to the original "undefined" return. Verified (direct mode): `ASnative(14,1)()` → page receives `flashobj`.
+Broker/sandbox mode verified too: OBJID=flashobj, FROMJS result=14.
