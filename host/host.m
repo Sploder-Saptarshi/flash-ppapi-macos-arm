@@ -57,6 +57,7 @@ static void *hk_callout(void *host, const char *xml) {
   if (g_ei_trace) fprintf(stderr, "[host] ei callOut(%.200s)\n", xml ? xml : "(null)");
   return xml ? ei_xfer(EIK_CALLOUT, xml) : NULL;
 }
+static void *hk_objid(void *ctx) { return ei_xfer(EIK_OBJID, ""); }
 static void hk_addcb(void *host, const char *name, void *player, void *node) {
   g_ei_player = player;
   if (g_ei_trace) fprintf(stderr, "[host] ei addCallback(%s) player=%p node=%p vt=%p\n", name, player, node, node ? *(void **)node : NULL);
@@ -96,7 +97,7 @@ static void ei_install(const char *core_path) {
   if (!found) { fprintf(stderr, "[host] ei: core image not found, ExternalInterface disabled\n"); return; }
   core_strdup = CORE_FN(void *(*)(const char *), 0x1000c9808);
   void **slots = (void **)(0x100b76000 + g_slide);
-  slots[0] = (void *)hk_eval; slots[1] = (void *)hk_callout; slots[2] = (void *)hk_addcb;
+  slots[0] = (void *)hk_eval; slots[1] = (void *)hk_callout; slots[2] = (void *)hk_addcb; slots[3] = (void *)hk_objid;
   if (g_ei_trace) fprintf(stderr, "[host] ei hooks installed slide=%#lx\n", (long)g_slide);
 }
 

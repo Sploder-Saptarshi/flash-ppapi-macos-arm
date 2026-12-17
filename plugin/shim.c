@@ -102,6 +102,7 @@ static char *ei_exec(Inst *S, const char *js) {
 static const char *EI_HELPERS = "if(!window.__flash__addCallback){window.__flash__addCallback=function(i,n){i[n]=function(){return eval(i.CallFunction(\"<invoke name=\\\"\"+n+\"\\\" returntype=\\\"javascript\\\">\"+__flash__argumentsToXML(arguments,0)+\"</invoke>\"));};};window.__flash__removeCallback=function(i,n){i[n]=null;};}";
 static char *ei_handle(Inst *S, uint32_t kind, const char *data) {
   if (kind == EIK_EVAL) { LOG("ei eval %.160s", data); char *r = ei_exec(S, data); LOG("ei eval -> %.160s", r ? r : "(null)"); return r; }
+  if (kind == EIK_OBJID) return S->objid[0] ? strdup(S->objid) : NULL;
   if (kind == EIK_ADDCB) {
     char *qn = js_quote(data), *qi = js_quote(S->objid); char js[4096];
     snprintf(js, sizeof js, "%s;(function(){var id=%s,e=id?(document.getElementById(id)||document.getElementsByName(id)[0]):null;if(!e||!e.CallFunction){var l=document.querySelectorAll('embed,object');for(var k=0;k<l.length;k++)if(l[k].CallFunction){e=l[k];break;}}if(e)__flash__addCallback(e,%s);return e?'ok':'noembed';})()", EI_HELPERS, qi, qn);

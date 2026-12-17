@@ -10,7 +10,7 @@ typedef struct { int32_t type, a, b, c, d; } InEv;  // mouse: a=x b=y c=button d
 /* ExternalInterface mailboxes.  out: core thread -> page JS (blocking request/response); in: page JS -> registered AS callback */
 #define EI_BUF 262144
 enum { M_EI_REQ = 20, M_EI_RSP = 21, M_EI_IN = 22, M_EI_INRSP = 23 };  /* broker<->shim messages (see broker.c) */
-enum { EIK_EVAL = 1, EIK_CALLOUT = 2, EIK_ADDCB = 3 };
+enum { EIK_EVAL = 1, EIK_CALLOUT = 2, EIK_ADDCB = 3, EIK_OBJID = 4 };
 typedef struct {
   _Atomic uint32_t req_seq, rsp_seq; uint32_t req_kind, req_len, rsp_len, rsp_ok;
   _Atomic uint32_t in_seq, in_rsp_seq; uint32_t in_len, in_rsp_len, in_ok;

@@ -43,6 +43,18 @@ for site in (0x1000ac44c, 0x1000acc38, 0x1000acccc, 0x1000acd08, 0x1000ace5c):
     assert (ins & 0xFC000000) == 0x94000000 and (site + (((ins & 0x3ffffff) ^ 0x2000000) - 0x2000000) * 4) == 0x100377820, hex(site)
     b.patch_address(site, u32(0xD2800020))
 b.patch_address(0x1000ad588, u32(0xD2800020) + u32(0xD65F03C0))   # FUN_1000ad588 (tail-calls the gate, AS3 EI) -> mov x0,#1; ret
+# ExternalInterface.objectID (native idx 1, was "return undefined" at 0x1000ad2f4): conditional cave; hook slot 3 returns the embed id (core heap string) or NULL
+C2 = CAVE + 128
+assert all(v == 0 for v in b.get_content_from_virtual_address(C2, 96)), "cave2 not free"
+RET = 0x1000ad378
+def bc(op, pc, tgt): return op | ((((tgt - pc) >> 2) & 0x7ffff) << 5)
+w = [0xF9401E68, 0xF100051F, None, 0xAA1303E0, adrp(16, C2 + 16, SLOT + 24), ldrx(16, 16, (SLOT + 24) & 0xfff), 0xD63F0200, None,
+     0xAA0003E2, 0xF9400274, 0xAA1403E0, bimm(0x94000000, C2 + 44, 0x10034f284), 0xAA0003E3, 0x9100A260, 0xAA1403E1,
+     bimm(0x94000000, C2 + 60, 0x1002a5ff0), bimm(0x14000000, C2 + 64, RET), 0x52800148, 0xF9001668, bimm(0x14000000, C2 + 76, RET)]
+orig = C2 + 4 * 17
+w[2] = bc(0x54000001, C2 + 8, orig); w[7] = bc(0xB4000000, C2 + 28, orig)
+b.patch_address(C2, [x for v in w for x in u32(v)])
+b.patch_address(0x1000ad2f4, u32(bimm(0x14000000, 0x1000ad2f4, C2)))
 b.write(sys.argv[2])
 print("wrote", sys.argv[2])
 
