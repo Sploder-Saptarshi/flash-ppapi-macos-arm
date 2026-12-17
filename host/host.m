@@ -85,7 +85,8 @@ static void pump_input(void) {
     } else if (e.type == EV_KDOWN || e.type == EV_KUP) {
       int mk = mac_key(e.a); if (mk < 0) continue; NSString *ch = key_chars(e.a);
       NSEvent *ev = [NSEvent keyEventWithType:e.type == EV_KDOWN ? NSEventTypeKeyDown : NSEventTypeKeyUp location:NSZeroPoint modifierFlags:mods(e.d) timestamp:ts windowNumber:w.windowNumber context:nil characters:ch charactersIgnoringModifiers:ch isARepeat:NO keyCode:mk];
-      [w sendEvent:ev];
+      fprintf(stderr, "[host] key %s code=%d mk=%d\n", e.type == EV_KDOWN ? "down" : "up", e.a, mk);
+      if (g_fpview) { if (e.type == EV_KDOWN) [g_fpview keyDown:ev]; else [g_fpview keyUp:ev]; } else [w sendEvent:ev];
     }
   }
   atomic_store(&g_shm->in_tail, h);
