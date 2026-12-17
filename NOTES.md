@@ -95,3 +95,11 @@ play.php?s=113_1645 (game2.swf + contest.swf + events7.swf) and make/ppg.php (cr
 * Plugin-view resize IS propagated (shim `want_w/want_h` in shm -> host `setContentSize:`; verified by tests/resize.sh: core re-renders scaled to the new size). Frames are copied (glReadPixels -> shm -> ImageData), so speed depends on GPU readback: parity with the standalone's frame rate is not achieved on the software-GL CI runner (needs real GPU hardware; next step PBO/IOSurface).
 * Audio goes straight to CoreAudio from the host process (not routed through Chromium).
 * Runs with `--no-sandbox` (host is spawned from the plugin).
+
+## ExternalInterface probe (not implemented)
+`core.bundle` carries the AS-side ExternalInterface machinery (`__flash__toXML`,
+`_initJS/_addCallback/_evalJS/_callOut`, `ExternalInterfaceGlobalData`) but exports no
+symbols and has no ObjC selectors or string xrefs for the native `_callOut`/`_evalJS`
+handlers: they are bound through AVM native-method tables (slot/thunk based), so
+hooking them needs Ghidra-level analysis of those tables. The standalone player has no
+JS host, so `ExternalInterface.call` currently yields null. Remaining parity gap.
