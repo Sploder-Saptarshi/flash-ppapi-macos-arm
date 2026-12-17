@@ -1,0 +1,10 @@
+FPS inst=-728253991 mode=1 core=51.6 delivered=10.4 create=0.00ms copy=0.08ms flushlat=89.0ms
+1
+init core=0x111bd9fe0 g2d=0x11184f430 img=0x11184f5e8 inst=0x11184f888 view=0x1118504f0
+GetInterface PPP_Instance;1.1
+GetInterface PPP_Instance;1.1
+DidCreate inst=-1979286739 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ei.swf flashvars=(null)
+resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ei.swf
+spawn rc=0 pid=73235
+view inst=-1979286739 400x300
+view inst=-1979286739 400x300
