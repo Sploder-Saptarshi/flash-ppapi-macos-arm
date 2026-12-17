@@ -11,6 +11,8 @@
 #include <stdatomic.h>
 #include "../shared/frame.h"
 #include <mach-o/dyld.h>
+#include <limits.h>
+#include <stdlib.h>
 
 static FrameShm *g_shm;
 static void (*orig_flush)(id, SEL);
@@ -79,11 +81,19 @@ static char *ei_in_invoke(const char *xml) {
   return NULL;
 }
 static void ei_install(const char *core_path) {
-  g_ei_trace = getenv("FLASH_TRACE") != NULL;
+  g_ei_trace = getenv("FLASH_TRACE") != NULL; int found = 0;
   for (uint32_t i = 0; i < _dyld_image_count(); i++) {
     const char *nm = _dyld_get_image_name(i);
-    if (nm && !strcmp(nm, core_path)) { g_slide = _dyld_get_image_vmaddr_slide(i); break; }
+    if (nm && !strcmp(nm, core_path)) { g_slide = _dyld_get_image_vmaddr_slide(i); found = 1; break; }
   }
+  if (!found) {  /* core_path may be non-canonical (".." components): match by realpath / suffix */
+    char rp[PATH_MAX]; const char *want = realpath(core_path, rp) ? rp : core_path;
+    for (uint32_t i = 0; i < _dyld_image_count(); i++) {
+      const char *nm = _dyld_get_image_name(i); char r2[PATH_MAX];
+      if (nm && (!strcmp(nm, want) || (realpath(nm, r2) && !strcmp(r2, want)))) { g_slide = _dyld_get_image_vmaddr_slide(i); found = 1; break; }
+    }
+  }
+  if (!found) { fprintf(stderr, "[host] ei: core image not found, ExternalInterface disabled\n"); return; }
   core_strdup = CORE_FN(void *(*)(const char *), 0x1000c9808);
   void **slots = (void **)(0x100b76000 + g_slide);
   slots[0] = (void *)hk_eval; slots[1] = (void *)hk_callout; slots[2] = (void *)hk_addcb;
