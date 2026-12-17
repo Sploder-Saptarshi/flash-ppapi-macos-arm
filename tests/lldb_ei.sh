@@ -1,7 +1,7 @@
 # Sample the stack while an AS2 SWF spins on ExternalInterface.available (native 14,100)
 python3 tools/mkswf_eiloop.py work/eiloop.swf
 bash tests/electron_shim.sh > $OUT/build.log 2>&1
-APP=$(dirname $(dirname $(dirname "$(find "$PWD/work/plug" -name core.bundle | head -1)")))
+C=$(find "$PWD/work/plug" -name core.bundle | head -1); APP="${C%/Contents/MacOS/core.bundle}"
 echo APP=$APP
 pkill -f "Flash Player.app"; rm -f /tmp/fshm
 FLASH_CORE="$APP/Contents/MacOS/core.bundle" FLASH_SHM=/tmp/fshm "$APP/Contents/MacOS/Flash Player" "$PWD/work/eiloop.swf" > $OUT/h.log 2>&1 &
