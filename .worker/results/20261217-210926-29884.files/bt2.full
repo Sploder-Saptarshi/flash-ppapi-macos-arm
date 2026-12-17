@@ -1,0 +1,100 @@
+(lldb) process attach --pid 38661
+Process 38661 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = signal SIGSTOP
+    frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+libsystem_kernel.dylib`mach_msg2_trap:
+->  0x18305cc34 <+8>: ret    
+
+libsystem_kernel.dylib`macx_swapon:
+    0x18305cc38 <+0>: mov    x16, #-0x30               ; =-48 
+    0x18305cc3c <+4>: svc    #0x80
+    0x18305cc40 <+8>: ret    
+Target 0: (Flash Player) stopped.
+Executable binary set to "/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS/Flash Player".
+Architecture set to: arm64-apple-macosx-.
+(lldb) bt all
+* thread #1, queue = 'com.apple.main-thread', stop reason = signal SIGSTOP
+  * frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+    frame #1: 0x000000018306f5a4 libsystem_kernel.dylib`mach_msg2_internal + 76
+    frame #2: 0x00000001830659c0 libsystem_kernel.dylib`mach_msg_overwrite + 480
+    frame #3: 0x000000018305cfc0 libsystem_kernel.dylib`mach_msg + 24
+    frame #4: 0x000000018315e158 CoreFoundation`__CFRunLoopServiceMachPort + 160
+    frame #5: 0x000000018315ca44 CoreFoundation`__CFRunLoopRun + 1188
+    frame #6: 0x000000018322f508 CoreFoundation`_CFRunLoopRunSpecificWithOptions + 532
+    frame #7: 0x000000018ff59560 HIToolbox`RunCurrentEventLoopInMode + 320
+    frame #8: 0x000000018ff5c8bc HIToolbox`ReceiveNextEventCommon + 488
+    frame #9: 0x00000001900e614c HIToolbox`_BlockUntilNextEventMatchingListInMode + 48
+    frame #10: 0x0000000187c473d0 AppKit`_DPSBlockUntilNextEventMatchingListInMode + 228
+    frame #11: 0x000000018759b084 AppKit`_DPSNextEvent + 576
+    frame #12: 0x000000018813096c AppKit`-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] + 688
+    frame #13: 0x0000000188130678 AppKit`-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] + 72
+    frame #14: 0x000000018758e13c AppKit`-[NSApplication run] + 368
+    frame #15: 0x00000001875667b0 AppKit`NSApplicationMain + 880
+    frame #16: 0x0000000100044f00 Flash Player`main + 1192
+    frame #17: 0x0000000182cd54e4 dyld`start + 6992
+  thread #2
+    frame #0: 0x000000018309bc08 libsystem_pthread.dylib`start_wqthread
+  thread #3
+    frame #0: 0x000000018305e9f0 libsystem_kernel.dylib`__workq_kernreturn + 8
+  thread #4
+    frame #0: 0x0000000000000000 
+  thread #5, name = 'com.apple.NSEventThread'
+    frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+    frame #1: 0x000000018306f5a4 libsystem_kernel.dylib`mach_msg2_internal + 76
+    frame #2: 0x00000001830659c0 libsystem_kernel.dylib`mach_msg_overwrite + 480
+    frame #3: 0x000000018305cfc0 libsystem_kernel.dylib`mach_msg + 24
+    frame #4: 0x000000018315e158 CoreFoundation`__CFRunLoopServiceMachPort + 160
+    frame #5: 0x000000018315ca44 CoreFoundation`__CFRunLoopRun + 1188
+    frame #6: 0x000000018322f508 CoreFoundation`_CFRunLoopRunSpecificWithOptions + 532
+    frame #7: 0x00000001876bccac AppKit`_NSEventThread + 184
+    frame #8: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+  thread #6, name = 'BackgroundThread'
+    frame #0: 0x000000018306050c libsystem_kernel.dylib`__psynch_cvwait + 8
+    frame #1: 0x00000001830a1128 libsystem_pthread.dylib`_pthread_cond_wait + 980
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #7: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+  thread #7, name = 'BackgroundThread'
+    frame #0: 0x000000018306050c libsystem_kernel.dylib`__psynch_cvwait + 8
+    frame #1: 0x00000001830a1128 libsystem_pthread.dylib`_pthread_cond_wait + 980
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #7: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+  thread #8, name = 'BackgroundThread'
+    frame #0: 0x000000018306050c libsystem_kernel.dylib`__psynch_cvwait + 8
+    frame #1: 0x00000001830a1128 libsystem_pthread.dylib`_pthread_cond_wait + 980
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #7: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+  thread #9, name = 'caulk.messenger.shared:17'
+    frame #0: 0x000000018305cbb0 libsystem_kernel.dylib`semaphore_wait_trap + 8
+    frame #1: 0x000000018fa01e00 caulk`caulk::semaphore::timed_wait(double) + 224
+    frame #2: 0x000000018fa01cac caulk`caulk::concurrent::details::worker_thread::run() + 32
+    frame #3: 0x000000018fa0194c caulk`void* caulk::thread_proxy<std::__1::tuple<caulk::thread::attributes, void (caulk::concurrent::details::worker_thread::*)(), std::__1::tuple<caulk::concurrent::details::worker_thread*>>>(void*) + 96
+    frame #4: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+  thread #10, name = 'caulk.messenger.shared:high'
+    frame #0: 0x000000018305cbb0 libsystem_kernel.dylib`semaphore_wait_trap + 8
+    frame #1: 0x000000018fa01e00 caulk`caulk::semaphore::timed_wait(double) + 224
+    frame #2: 0x000000018fa01cac caulk`caulk::concurrent::details::worker_thread::run() + 32
+    frame #3: 0x000000018fa0194c caulk`void* caulk::thread_proxy<std::__1::tuple<caulk::thread::attributes, void (caulk::concurrent::details::worker_thread::*)(), std::__1::tuple<caulk::concurrent::details::worker_thread*>>>(void*) + 96
+    frame #4: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+  thread #11, name = 'CoreLoop'
+    frame #0: 0x000000018306050c libsystem_kernel.dylib`__psynch_cvwait + 8
+    frame #1: 0x00000001830a1128 libsystem_pthread.dylib`_pthread_cond_wait + 980
+    frame #2: 0x00000001093a297c core.bundle`___lldb_unnamed_symbol_1003e28f0 + 140
+    frame #3: 0x0000000109337234 core.bundle`___lldb_unnamed_symbol_10037709c + 408
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #7: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+(lldb) detach
+Process 38661 detached

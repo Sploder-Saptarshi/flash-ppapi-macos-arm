@@ -1,0 +1,22 @@
+plugin/shim.c:218:24: warning: initializing 'char *' with an expression of type 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  218 |   char *args[] = {exe, url, NULL};
+      |                        ^~~
+1 warning generated.
+wrote work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS/core.bundle
+work/plug/Flash.plugin: replacing existing signature
+--- shim.log
+url_util=0x112d0ce60 var=0x112ec4748
+init core=0x113095fe0 g2d=0x112d0b430 img=0x112d0b5e8 inst=0x112d0b888 view=0x112d0c4f0
+GetInterface PPP_Instance;1.1
+GetInterface PPP_Instance;1.1
+DidCreate inst=-789518527 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf flashvars=(null)
+resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf
+spawn rc=0 pid=38246
+view inst=-789518527 400x300
+FPS inst=-789518527 mode=1 core=10.9 delivered=8.9 create=0.04ms copy=0.10ms flushlat=45.7ms
+FPS inst=-789518527 mode=1 core=25.9 delivered=14.4 create=0.00ms copy=0.11ms flushlat=23.5ms
+FPS inst=-789518527 mode=1 core=46.7 delivered=9.9 create=0.00ms copy=0.14ms flushlat=93.3ms
+FPS inst=-789518527 mode=1 core=47.0 delivered=12.4 create=0.00ms copy=0.17ms flushlat=73.0ms
+FPS inst=-789518527 mode=1 core=56.2 delivered=12.4 create=0.00ms copy=0.31ms flushlat=72.2ms
+FPS inst=-789518527 mode=1 core=51.3 delivered=9.5 create=0.00ms copy=0.12ms flushlat=85.2ms
+1

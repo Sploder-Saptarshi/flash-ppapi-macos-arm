@@ -1,0 +1,182 @@
+APP=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app
+pid=38661
+--- sample 1 lines=74
+    frame #16: 0x0000000100044f00 Flash Player`main + 1192
+    frame #0: 0x0000000000000000 
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+--- sample 2 lines=73
+    frame #16: 0x0000000100044f00 Flash Player`main + 1192
+    frame #0: 0x0000000000000000 
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+--- sample 3 lines=73
+    frame #16: 0x0000000100044f00 Flash Player`main + 1192
+    frame #0: 0x0000000000000000 
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+--- sample 4 lines=73
+    frame #16: 0x0000000100044f00 Flash Player`main + 1192
+    frame #0: 0x0000000000000000 
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+--- sample 5 lines=73
+    frame #16: 0x0000000100044f00 Flash Player`main + 1192
+    frame #0: 0x0000000000000000 
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+--- sample 6 lines=73
+    frame #16: 0x0000000100044f00 Flash Player`main + 1192
+    frame #0: 0x0000000000000000 
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+--- sample 7 lines=73
+    frame #16: 0x0000000100044f00 Flash Player`main + 1192
+    frame #0: 0x0000000000000000 
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+--- sample 8 lines=73
+    frame #16: 0x0000000100044f00 Flash Player`main + 1192
+    frame #0: 0x0000000000000000 
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+--- sample 9 lines=73
+    frame #16: 0x0000000100044f00 Flash Player`main + 1192
+    frame #0: 0x0000000000000000 
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+--- sample 10 lines=73
+    frame #16: 0x0000000100044f00 Flash Player`main + 1192
+    frame #0: 0x0000000000000000 
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+--- sample 11 lines=73
+    frame #16: 0x0000000100044f00 Flash Player`main + 1192
+    frame #0: 0x0000000000000000 
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+--- sample 12 lines=73
+    frame #16: 0x0000000100044f00 Flash Player`main + 1192
+    frame #0: 0x0000000000000000 
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x00000001093a2720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x00000001093a2788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x00000001093a2498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #2: 0x00000001093a29b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x0000000108fdf3f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
