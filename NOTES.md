@@ -145,3 +145,8 @@ piece is the C++ native table entries for class 14 (stubbed/false in the standal
 the (class,idx)->fn dispatch for ASnative (runtime lldb bp on ASnative(14,100) via a probe SWF),
 then hook 14,100 (true), 14,1 (objectID), 14,2 addCallback, 14,4 callOut(xml)->xml and call
 `_callIn` for host->AS calls. Sandbox ON + broker (loopback) verified for Sploder play/ppg + cookies.
+
+### Sploder uses ExternalInterface (FFDec 26.6.0 on the worker, tools/ffdec_sploder.sh)
+creator5_b22.swf (ppg editor: ScrollHelper, Creator.endCreatorTest) and TextureGenBridge.swf call
+`ExternalInterface.available/addCallback/call/objectID`; contest/events7/game2 do not. It is
+guarded by `available`, so the editor runs but without JS<->AS features.
