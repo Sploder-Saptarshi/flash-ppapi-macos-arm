@@ -1,0 +1,5 @@
+view inst=-2030663307 400x300
+0
+--- server
+--- electron
+cat: /tmp/ckdir/*.json: No such file or directory
