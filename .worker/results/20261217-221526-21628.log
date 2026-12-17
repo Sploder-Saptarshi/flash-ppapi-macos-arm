@@ -1,0 +1,11 @@
+wrote work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS/core.bundle
+work/plug/Flash.plugin: replacing existing signature
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+[shim] ei ifaces: instance_private=0x112bc7870 var_deprecated=0x1130ef828 flash_messageloop=0x112bc8af8
+[host] ei hooks installed slide=0xc308000
+[shim] GetInstanceObject inst=548288353 S=0x147025a00 vdep=0x1130ef828
+[page] FROMJS typeof=undefined
+[page] FROMJS err TypeError: e.fromJS is not a function
+ei ifaces: instance_private=0x112bc7870 var_deprecated=0x1130ef828 flash_messageloop=0x112bc8af8
+[shim] spawn rc=0 pid=58572
+tail: /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-221526-21628.files/broker.log: No such file or directory
