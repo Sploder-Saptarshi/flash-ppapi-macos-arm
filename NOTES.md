@@ -116,3 +116,8 @@ vsync (≈ 16 ms), i.e. ≈ 60 fps. Shim changes: reuse one ImageData + PaintIma
 (`SHIM_MODE=1`, default; 0 = old ReplaceContents path), and deliver the pending frame
 from the Flush-complete callback instead of waiting for the 4 ms poll tick.
 Reproduce: `tests/speed.sh` (EL_FLAGS env passes Chromium switches to tests/electron/main.js).
+
+### ExternalInterface Ghidra findings (still open)
+- Ghidra 12.2 headless project built on the worker (`tools/ghidra_import.sh`, scripts in `tools/ghidra/`; ~10 min analysis; don't `pkill -f "Flash Player.app"` while it runs).
+- The `_initJS/_objectID/_addCallback/_evalJS/_callOut/_toXML/_argumentsToXML` strings live in `__TEXT,__cstring` as the constant pool of an embedded compiled AS2 `ExternalInterface` class (list string `8_initJS,8_objectID,...`); neither Ghidra xrefs nor a raw pointer scan (`tools/ptrscan.py`) finds code that references them, so the AS2 natives are bound by table index (ASnative), not by name. The AS3 `flash.external` ABC isn't present as plain strings (not in file in cleartext).
+- Runtime probe (`tests/ei.sh`, `tools/mkswf_ei.py`): in the arm64 standalone core `ExternalInterface.available` is false and `call()` returns nothing (square stays red) — no JS host is registered. Next step would be locating the CorePlayer flag/handlers dynamically (lldb breakpoints on the ASnative dispatcher) and patching them to marshal over shm to the shim (PPB_Instance_Private/PPB_Var).
