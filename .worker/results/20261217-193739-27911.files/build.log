@@ -1,0 +1,19 @@
+wrote work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS/core.bundle
+work/plug/Flash.plugin: replacing existing signature
+--- shim.log
+url_util=0x113084e60 var=0x11323c748
+init core=0x11340dfe0 g2d=0x113083430 img=0x1130835e8 inst=0x113083888 view=0x1130844f0
+GetInterface PPP_Instance;1.1
+GetInterface PPP_Instance;1.1
+DidCreate inst=-73017687 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf flashvars=(null)
+resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf
+spawn rc=0 pid=34087
+view inst=-73017687 400x300
+FPS inst=-73017687 core=9.0 delivered=7.5
+FPS inst=-73017687 core=33.2 delivered=15.9
+FPS inst=-73017687 core=48.0 delivered=14.0
+FPS inst=-73017687 core=35.9 delivered=11.0
+FPS inst=-73017687 core=49.2 delivered=12.4
+FPS inst=-73017687 core=48.8 delivered=14.5
+view inst=-73017687 400x300
+0
