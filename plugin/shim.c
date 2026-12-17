@@ -19,6 +19,8 @@
 #include "ppapi/c/ppb_image_data.h"
 #include "ppapi/c/ppb_instance.h"
 #include "ppapi/c/ppb_view.h"
+#include "ppapi/c/ppb_input_event.h"
+#include "ppapi/c/ppp_input_event.h"
 #include "ppapi/c/ppb_var.h"
 #include "ppapi/c/dev/ppb_url_util_dev.h"
 #include "ppapi/c/ppp.h"
@@ -44,6 +46,10 @@ typedef struct Inst {
 static Inst *insts[MAXI];
 static Inst *find(PP_Instance i) { for (int k = 0; k < MAXI; k++) if (insts[k] && insts[k]->inst == i) return insts[k]; return NULL; }
 static const struct PPB_Var_1_2 *var_if;
+static const struct PPB_InputEvent_1_0 *in_if;
+static const struct PPB_MouseInputEvent_1_1 *mouse_if;
+static const struct PPB_KeyboardInputEvent_1_2 *key_if;
+static const struct PPB_WheelInputEvent_1_0 *wheel_if;
 static const struct PPB_URLUtil_Dev_0_7 *url_if;
 
 static void tick(void *u, int32_t r);
@@ -122,6 +128,7 @@ static PP_Bool DidCreate(PP_Instance i, uint32_t argc, const char *argn[], const
   char *args[] = {exe, coreb, S->shmpath, url, NULL};
   int rc = posix_spawn(&S->child, exe, NULL, NULL, args, environ);
   LOG("spawn rc=%d pid=%d", rc, (int)S->child);
+  in_if->RequestInputEvents(i, PP_INPUTEVENT_CLASS_MOUSE | PP_INPUTEVENT_CLASS_WHEEL | PP_INPUTEVENT_CLASS_KEYBOARD);
   schedule(S, 4);
   return PP_TRUE;
 }
@@ -142,6 +149,32 @@ static void DidChangeView(PP_Instance i, PP_Resource view) {
   S->g = g2d->Create(i, &S->size, PP_TRUE);
   inst_if->BindGraphics(i, S->g);
 }
+static void push_ev(Inst *S, int type, int a, int b, int c, int d) {
+  if (!S->shm) return;
+  uint32_t h = atomic_load(&S->shm->in_head);
+  if (h - atomic_load(&S->shm->in_tail) >= RING_N) return;
+  S->shm->ring[h % RING_N] = (InEv){type, a, b, c, d};
+  atomic_store(&S->shm->in_head, h + 1);
+}
+static PP_Bool HandleInputEvent(PP_Instance i, PP_Resource ev) {
+  Inst *S = find(i); if (!S || !S->shm) return PP_FALSE;
+  S->shm->view_w = S->size.width; S->shm->view_h = S->size.height;
+  uint32_t m = in_if->GetModifiers(ev);
+  switch (in_if->GetType(ev)) {
+    case PP_INPUTEVENT_TYPE_MOUSEDOWN: case PP_INPUTEVENT_TYPE_MOUSEUP: case PP_INPUTEVENT_TYPE_MOUSEMOVE: case PP_INPUTEVENT_TYPE_MOUSEENTER: {
+      struct PP_Point p = mouse_if->GetPosition(ev); int t = in_if->GetType(ev);
+      push_ev(S, t == PP_INPUTEVENT_TYPE_MOUSEDOWN ? EV_MDOWN : t == PP_INPUTEVENT_TYPE_MOUSEUP ? EV_MUP : EV_MMOVE, p.x, p.y, mouse_if->GetButton(ev), m);
+      return PP_TRUE; }
+    case PP_INPUTEVENT_TYPE_MOUSELEAVE: push_ev(S, EV_MLEAVE, 0, 0, 0, m); return PP_TRUE;
+    case PP_INPUTEVENT_TYPE_WHEEL: { struct PP_FloatPoint d = wheel_if->GetDelta(ev); push_ev(S, EV_WHEEL, (int)(d.x * 100), (int)(d.y * 100), 0, m); return PP_TRUE; }
+    case PP_INPUTEVENT_TYPE_RAWKEYDOWN: case PP_INPUTEVENT_TYPE_KEYDOWN: if (in_if->GetType(ev) == PP_INPUTEVENT_TYPE_KEYDOWN) return PP_TRUE;
+      push_ev(S, EV_KDOWN, key_if->GetKeyCode(ev), 0, 0, m); return PP_TRUE;
+    case PP_INPUTEVENT_TYPE_KEYUP: push_ev(S, EV_KUP, key_if->GetKeyCode(ev), 0, 0, m); return PP_TRUE;
+    case PP_INPUTEVENT_TYPE_CHAR: return PP_TRUE;
+    default: return PP_FALSE;
+  }
+}
+static struct PPP_InputEvent_0_1 ppp_input = {HandleInputEvent};
 static void DidChangeFocus(PP_Instance i, PP_Bool f) {}
 static PP_Bool HandleDocumentLoad(PP_Instance i, PP_Resource l) { return PP_FALSE; }
 static struct PPP_Instance_1_1 ppp_inst = {DidCreate, DidDestroy, DidChangeView, DidChangeFocus, HandleDocumentLoad};
@@ -151,6 +184,7 @@ __attribute__((visibility("default"))) int32_t PPP_InitializeModule(PP_Module m,
   core = g(PPB_CORE_INTERFACE_1_0); g2d = g(PPB_GRAPHICS_2D_INTERFACE_1_1); img = g(PPB_IMAGEDATA_INTERFACE_1_0);
   inst_if = g(PPB_INSTANCE_INTERFACE_1_0); view_if = g(PPB_VIEW_INTERFACE_1_2);
   var_if = g(PPB_VAR_INTERFACE_1_2); url_if = g(PPB_URLUTIL_DEV_INTERFACE_0_7);
+  in_if = g(PPB_INPUT_EVENT_INTERFACE_1_0); mouse_if = g(PPB_MOUSE_INPUT_EVENT_INTERFACE_1_1); key_if = g(PPB_KEYBOARD_INPUT_EVENT_INTERFACE_1_2); wheel_if = g(PPB_WHEEL_INPUT_EVENT_INTERFACE_1_0);
   LOG("url_util=%p var=%p", url_if, var_if); LOG("init core=%p g2d=%p img=%p inst=%p view=%p", core, g2d, img, inst_if, view_if);
   return core && g2d && img && inst_if && view_if ? PP_OK : PP_ERROR_NOINTERFACE;
 }
@@ -158,5 +192,6 @@ __attribute__((visibility("default"))) void PPP_ShutdownModule(void) {}
 __attribute__((visibility("default"))) const void *PPP_GetInterface(const char *n) {
   LOG("GetInterface %s", n);
   if (!strcmp(n, PPP_INSTANCE_INTERFACE_1_1)) return &ppp_inst;
+  if (!strcmp(n, PPP_INPUT_EVENT_INTERFACE_0_1)) return &ppp_input;
   return NULL;
 }

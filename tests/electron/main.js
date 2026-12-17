@@ -9,6 +9,15 @@ app.whenReady().then(() => {
   w.webContents.on('console-message', (e, l, m) => console.log('[page]', m));
   const p = process.env.PAGE;
   if (/^https?:/.test(p)) w.loadURL(p); else w.loadFile(p);
+  if (process.env.CTRL) {
+    const wc = w.webContents, at = (ms, f) => setTimeout(f, ms);
+    const key = (t, k) => wc.sendInputEvent({ type: t, keyCode: k });
+    at(9000, () => { wc.sendInputEvent({ type: 'mouseMove', x: 250, y: 200 }); wc.sendInputEvent({ type: 'mouseDown', x: 250, y: 200, button: 'left', clickCount: 1 }); });
+    at(11000, () => wc.sendInputEvent({ type: 'mouseUp', x: 250, y: 200, button: 'left', clickCount: 1 }));
+    at(12000, () => key('keyDown', 'Right'));
+    at(13000, () => key('keyDown', 'Space'));
+    at(15000, () => { key('keyUp', 'Right'); key('keyUp', 'Space'); });
+  }
   const wait = Number(process.env.WAIT_MS || 12000);
   setTimeout(async () => {
     try { fs.writeFileSync(process.env.DOM_OUT || '/tmp/dom.html', await w.webContents.executeJavaScript('document.documentElement.outerHTML')); } catch (e) { console.log('dom err', e); }

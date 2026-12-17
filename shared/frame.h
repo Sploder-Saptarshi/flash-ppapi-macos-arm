@@ -1,12 +1,18 @@
 #pragma once
 #include <stdint.h>
 #include <stdatomic.h>
-#define FRAME_MAGIC 0x46524d31u
+#define FRAME_MAGIC 0x46524d32u
 #define FRAME_MAXW 2048
 #define FRAME_MAXH 1536
+#define RING_N 256
+enum { EV_MDOWN = 1, EV_MUP, EV_MMOVE, EV_WHEEL, EV_KDOWN, EV_KUP, EV_MLEAVE };
+typedef struct { int32_t type, a, b, c, d; } InEv;  // mouse: a=x b=y c=button d=mods; wheel: a=dx*100 b=dy*100; key: a=VK d=mods
 typedef struct {
-  uint32_t magic, w, h, stride;
-  _Atomic uint32_t seq;
-  uint32_t pad[11];
+  uint32_t magic, w, h, stride;          // frame geometry (written by host)
+  _Atomic uint32_t seq;                  // frame counter (host)
+  uint32_t view_w, view_h;               // plugin view size (written by plugin)
+  _Atomic uint32_t in_head, in_tail;     // input ring (plugin produces, host consumes)
+  uint32_t pad[7];
+  InEv ring[RING_N];
   uint8_t pixels[2][FRAME_MAXW * FRAME_MAXH * 4];
 } FrameShm;

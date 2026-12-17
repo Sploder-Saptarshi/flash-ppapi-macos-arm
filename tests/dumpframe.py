@@ -2,7 +2,7 @@ import sys,struct,zlib
 d=open(sys.argv[1],'rb').read()
 magic,w,h,stride,seq=struct.unpack_from('<5I',d,0)
 print('magic',hex(magic),w,h,'seq',seq)
-off=64+((seq)&1)*2048*1536*4
+off=64+256*20+((seq)&1)*2048*1536*4
 rows=[]
 for y in range(h):  # GL origin bottom-left
     r=off+(h-1-y)*stride

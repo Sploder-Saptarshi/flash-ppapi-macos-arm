@@ -29,6 +29,54 @@ static void hooked_flush(id self, SEL _cmd) {
   orig_flush(self, _cmd);
 }
 
+static NSWindow *flash_window(void) {
+  for (NSWindow *w in NSApp.windows) if (![w isKindOfClass:[NSPanel class]] && w.contentView.bounds.size.width > 1) return w;
+  return nil;
+}
+static const struct { int vk, mac; } kmap[] = {
+  {8,51},{9,48},{13,36},{27,53},{32,49},{37,123},{38,126},{39,124},{40,125},{16,56},{17,59},{18,58},{46,117},{36,115},{35,119},{33,116},{34,121},
+  {65,0},{83,1},{68,2},{70,3},{72,4},{71,5},{90,6},{88,7},{67,8},{86,9},{66,11},{81,12},{87,13},{69,14},{82,15},{89,16},{84,17},
+  {49,18},{50,19},{51,20},{52,21},{54,22},{53,23},{187,24},{57,25},{55,26},{189,27},{56,28},{48,29},{221,30},{79,31},{85,32},{219,33},{73,34},{80,35},
+  {76,37},{74,38},{222,39},{75,40},{186,41},{220,42},{188,43},{191,44},{78,45},{77,46},{190,47},{192,50},
+  {112,122},{113,120},{114,99},{115,118},{116,96},{117,97},{118,98},{119,100},{120,101},{121,109},{122,103},{123,111}};
+static int mac_key(int vk) { for (size_t i = 0; i < sizeof kmap / sizeof *kmap; i++) if (kmap[i].vk == vk) return kmap[i].mac; return -1; }
+static NSString *key_chars(int vk) {
+  unichar c = 0;
+  switch (vk) { case 37: c = 0xF702; break; case 38: c = 0xF700; break; case 39: c = 0xF703; break; case 40: c = 0xF701; break;
+    case 13: c = 13; break; case 27: c = 27; break; case 9: c = 9; break; case 8: c = 127; break; case 32: c = ' '; break;
+    default: if (vk >= 65 && vk <= 90) c = vk + 32; else if (vk >= 48 && vk <= 57) c = vk; else if (vk >= 112 && vk <= 123) c = 0xF704 + (vk - 112); }
+  return c ? [NSString stringWithCharacters:&c length:1] : @"";
+}
+static NSEventModifierFlags mods(int m) { return ((m & 1) ? NSEventModifierFlagShift : 0) | ((m & 2) ? NSEventModifierFlagControl : 0) | ((m & 4) ? NSEventModifierFlagOption : 0) | ((m & 8) ? NSEventModifierFlagCommand : 0); }
+static int g_down; static NSPoint g_last;
+static void pump_input(void) {
+  if (!g_shm) return;
+  uint32_t t = atomic_load(&g_shm->in_tail), h = atomic_load(&g_shm->in_head);
+  if (t == h) return;
+  NSWindow *w = flash_window(); if (!w) { atomic_store(&g_shm->in_tail, h); return; }
+  [w setAcceptsMouseMovedEvents:YES]; if (!w.isKeyWindow) [w makeKeyWindow];
+  NSSize sz = w.contentView.bounds.size; double vw = g_shm->view_w ?: sz.width, vh = g_shm->view_h ?: sz.height;
+  for (; t != h; t++) {
+    InEv e = g_shm->ring[t % RING_N];
+    NSTimeInterval ts = [NSProcessInfo processInfo].systemUptime;
+    if (e.type == EV_MDOWN || e.type == EV_MUP || e.type == EV_MMOVE || e.type == EV_MLEAVE) {
+      if (e.type != EV_MLEAVE) g_last = NSMakePoint(e.a * sz.width / vw, sz.height - e.b * sz.height / vh);
+      NSEventType et = e.type == EV_MDOWN ? NSEventTypeLeftMouseDown : e.type == EV_MUP ? NSEventTypeLeftMouseUp : (g_down ? NSEventTypeLeftMouseDragged : NSEventTypeMouseMoved);
+      if (e.c == 2 && e.type != EV_MMOVE) et = e.type == EV_MDOWN ? NSEventTypeRightMouseDown : NSEventTypeRightMouseUp;
+      if (e.type == EV_MDOWN) g_down = 1; if (e.type == EV_MUP) g_down = 0;
+      NSEvent *ev = [NSEvent mouseEventWithType:et location:g_last modifierFlags:mods(e.d) timestamp:ts windowNumber:w.windowNumber context:nil eventNumber:0 clickCount:1 pressure:e.type == EV_MDOWN ? 1 : 0];
+      [w sendEvent:ev];
+    } else if (e.type == EV_WHEEL) {
+      CGEventRef c = CGEventCreateScrollWheelEvent(NULL, kCGScrollEventUnitLine, 2, (int)(e.b / 100), (int)(e.a / 100));
+      NSEvent *ev = [NSEvent eventWithCGEvent:c]; CFRelease(c); [w sendEvent:ev];
+    } else if (e.type == EV_KDOWN || e.type == EV_KUP) {
+      int mk = mac_key(e.a); if (mk < 0) continue; NSString *ch = key_chars(e.a);
+      NSEvent *ev = [NSEvent keyEventWithType:e.type == EV_KDOWN ? NSEventTypeKeyDown : NSEventTypeKeyUp location:NSZeroPoint modifierFlags:mods(e.d) timestamp:ts windowNumber:w.windowNumber context:nil characters:ch charactersIgnoringModifiers:ch isARepeat:NO keyCode:mk];
+      [w sendEvent:ev];
+    }
+  }
+  atomic_store(&g_shm->in_tail, h);
+}
 static void hide_windows(NSNotification *n) {
   NSWindow *w = n.object; [w setAlphaValue:0]; [w setIgnoresMouseEvents:YES];
   [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
@@ -43,6 +91,9 @@ int main(int argc, char **argv) {
   Method m = class_getInstanceMethod([NSOpenGLContext class], @selector(flushBuffer));
   orig_flush = (void *)method_getImplementation(m);
   method_setImplementation(m, (IMP)hooked_flush);
+  [[NSNotificationCenter defaultCenter] addObserverForName:NSApplicationDidFinishLaunchingNotification object:nil queue:nil usingBlock:^(NSNotification *n){
+    [NSTimer scheduledTimerWithTimeInterval:0.004 repeats:YES block:^(NSTimer *t){ pump_input(); }];
+    [[NSRunLoop currentRunLoop] addTimer:[NSTimer timerWithTimeInterval:0.004 repeats:YES block:^(NSTimer *t){ pump_input(); }] forMode:NSEventTrackingRunLoopMode]; }];
   if (!getenv("FLASH_SHOW"))
     [[NSNotificationCenter defaultCenter] addObserverForName:NSWindowDidUpdateNotification object:nil queue:nil usingBlock:^(NSNotification *n){ hide_windows(n); }];
   void *h = dlopen(argv[1], RTLD_NOW);
