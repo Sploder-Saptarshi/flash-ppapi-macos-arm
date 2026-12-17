@@ -103,3 +103,16 @@ symbols and has no ObjC selectors or string xrefs for the native `_callOut`/`_ev
 handlers: they are bound through AVM native-method tables (slot/thunk based), so
 hooking them needs Ghidra-level analysis of those tables. The standalone player has no
 JS host, so `ExternalInterface.call` currently yields null. Remaining parity gap.
+
+## Speed analysis (why core runs faster than delivered frames)
+Instrumented the shim (`FPS` log: per-frame image create / copy / Flush-completion latency).
+On the headless CI runner: create+copy ≈ 0.1 ms (negligible), but `Graphics2D::Flush`
+completion latency is 50–90 ms because Chromium's software display link ticks ≈ 20 Hz
+there; only one Flush is in flight, so delivered fps = 1/latency ≈ 11–14 while the core
+(separate process, free-running) renders ≈ 50 fps and the shim drops superseded frames.
+With `--disable-gpu-vsync --disable-frame-rate-limit` latency falls to ≈ 2 ms and delivered
+rises to 25–40 fps (core ≈ 50–56). On real hardware the Flush completes at the display's
+vsync (≈ 16 ms), i.e. ≈ 60 fps. Shim changes: reuse one ImageData + PaintImageData
+(`SHIM_MODE=1`, default; 0 = old ReplaceContents path), and deliver the pending frame
+from the Flush-complete callback instead of waiting for the 4 ms poll tick.
+Reproduce: `tests/speed.sh` (EL_FLAGS env passes Chromium switches to tests/electron/main.js).
