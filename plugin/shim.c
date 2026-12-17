@@ -157,7 +157,7 @@ static void push_ev(Inst *S, int type, int a, int b, int c, int d) {
   atomic_store(&S->shm->in_head, h + 1);
 }
 static PP_Bool HandleInputEvent(PP_Instance i, PP_Resource ev) {
-  Inst *S = find(i); if (!S || !S->shm) return PP_FALSE;
+  Inst *S = find(i); LOG("input inst=%d type=%d S=%p shm=%p", (int)i, (int)in_if->GetType(ev), (void*)S, S ? (void*)S->shm : NULL); if (!S || !S->shm) return PP_FALSE;
   S->shm->view_w = S->size.width; S->shm->view_h = S->size.height;
   uint32_t m = in_if->GetModifiers(ev);
   switch (in_if->GetType(ev)) {

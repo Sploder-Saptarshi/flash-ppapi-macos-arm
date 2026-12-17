@@ -53,7 +53,7 @@ static void pump_input(void) {
   if (!g_shm) return;
   uint32_t t = atomic_load(&g_shm->in_tail), h = atomic_load(&g_shm->in_head);
   if (t == h) return;
-  NSWindow *w = flash_window(); if (!w) { atomic_store(&g_shm->in_tail, h); return; }
+  NSWindow *w = flash_window(); fprintf(stderr, "[host] input %u events, window=%p\n", h - t, w); if (!w) { atomic_store(&g_shm->in_tail, h); return; }
   [w setAcceptsMouseMovedEvents:YES]; if (!w.isKeyWindow) [w makeKeyWindow];
   NSSize sz = w.contentView.bounds.size; double vw = g_shm->view_w ?: sz.width, vh = g_shm->view_h ?: sz.height;
   for (; t != h; t++) {
