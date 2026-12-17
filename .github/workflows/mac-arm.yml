@@ -37,8 +37,11 @@ jobs:
           nm -m work/fp_arm64 2>&1 | head -200 > out/nm.txt || true
           codesign -dvv "work/sa/Flash Player.app" 2> out/codesign.txt || true
       - uses: actions/upload-artifact@v7
-        with: { name: recon-${{ matrix.os }}, path: out }
+        with:
+          name: recon-${{ matrix.os }}
+          path: out
       - name: tmate
         if: ${{ github.event.inputs.tmate == 'true' }}
         uses: mxschmitt/action-tmate@v3.24
-        with: { limit-access-to-actor: false }
+        with:
+          limit-access-to-actor: false
