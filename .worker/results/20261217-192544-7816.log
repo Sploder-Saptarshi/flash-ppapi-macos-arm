@@ -1,0 +1,13 @@
+plugin/shim.c:118:9: error: incomplete type 'struct PPB_GetInterface' is not assignable
+  118 |   g_get = g;
+      |   ~~~~~ ^
+plugin/shim.c:26:15: note: forward declaration of 'struct PPB_GetInterface'
+   26 | static struct PPB_GetInterface g_get;
+      |               ^
+plugin/shim.c:26:32: error: tentative definition has type 'struct PPB_GetInterface' that is never completed
+   26 | static struct PPB_GetInterface g_get;
+      |                                ^
+plugin/shim.c:26:15: note: forward declaration of 'struct PPB_GetInterface'
+   26 | static struct PPB_GetInterface g_get;
+      |               ^
+2 errors generated.
