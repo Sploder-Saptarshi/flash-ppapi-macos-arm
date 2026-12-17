@@ -1,0 +1,87 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:1818) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] Deprecated API for given entry type.
+[1818:1217/205445.427389:INFO:CONSOLE(1)] "Deprecated API for given entry type.", source: https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 (1)
+[shim] url_util=0x10f588e60 var=0x10f740748
+[shim] init core=0x10f911fe0 g2d=0x10f587430 img=0x10f5875e8 inst=0x10f587888 view=0x10f5884f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=-1522811663 src=(null) flashvars=(null)
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] DidCreate inst=42533849 src=/swf/contest.swf flashvars=g=1645
+[shim] resolved url=https://www.sploder.net/swf/contest.swf?g=1645
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] broker connect result=0
+[shim] DidCreate inst=-622420559 src=/swf/game2.swf flashvars=s=113_1645&nu=1&beta_version=20&onsplodercom=true&modified=1787009677
+[shim] resolved url=https://www.sploder.net/swf/game2.swf?s=113_1645&nu=1&beta_version=20&onsplodercom=true&modified=1787009677
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] broker connect result=0
+[shim] DidCreate inst=291928661 src=/swf/events7.swf flashvars=PHPSESSID=
+[shim] resolved url=https://www.sploder.net/swf/events7.swf?PHPSESSID=
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] broker connect result=0
+[shim] view inst=42533849 150x30
+[shim] view inst=-622420559 640x480
+[shim] view inst=291928661 260x480
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[1818:1217/205446.297526:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] FPS inst=42533849 mode=1 core=0.5 delivered=0.5 create=0.62ms copy=0.02ms flushlat=0.0ms
+[shim] FPS inst=-622420559 mode=1 core=0.5 delivered=0.5 create=3.44ms copy=0.23ms flushlat=0.0ms
+[shim] FPS inst=291928661 mode=1 core=0.5 delivered=0.5 create=6.44ms copy=0.03ms flushlat=0.0ms
+[shim] FPS inst=42533849 mode=1 core=1.5 delivered=2.0 create=0.00ms copy=0.00ms flushlat=240.4ms
+[shim] FPS inst=-622420559 mode=1 core=2.0 delivered=2.5 create=0.00ms copy=0.36ms flushlat=286.4ms
+[shim] FPS inst=291928661 mode=1 core=3.0 delivered=3.5 create=0.00ms copy=0.19ms flushlat=201.4ms
+[shim] FPS inst=42533849 mode=1 core=2145352238.6 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-622420559 mode=1 core=6.5 delivered=9.0 create=0.00ms copy=0.07ms flushlat=39.1ms
+[shim] FPS inst=291928661 mode=1 core=2140281599.4 delivered=2.5 create=0.00ms copy=0.03ms flushlat=25.6ms
+[shim] FPS inst=42533849 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-622420559 mode=1 core=2147293603.5 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=291928661 mode=1 core=2147362319.5 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=42533849 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-622420559 mode=1 core=16.5 delivered=16.5 create=0.00ms copy=0.08ms flushlat=38.4ms
+[shim] FPS inst=291928661 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=42533849 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-622420559 mode=1 core=4.0 delivered=20.4 create=0.00ms copy=0.12ms flushlat=34.2ms
+[shim] FPS inst=291928661 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=42533849 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-622420559 mode=1 core=2144107748.8 delivered=19.0 create=0.00ms copy=0.08ms flushlat=40.8ms
+[shim] FPS inst=291928661 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=42533849 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-622420559 mode=1 core=2.0 delivered=20.9 create=0.00ms copy=0.06ms flushlat=36.2ms
+[shim] FPS inst=291928661 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=42533849 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-622420559 mode=1 core=2144752305.4 delivered=20.5 create=0.00ms copy=0.09ms flushlat=36.4ms
+[shim] FPS inst=291928661 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=42533849 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-622420559 mode=1 core=1.0 delivered=21.5 create=0.00ms copy=0.06ms flushlat=38.9ms
+[shim] FPS inst=291928661 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=42533849 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-622420559 mode=1 core=2139245412.4 delivered=19.9 create=0.00ms copy=0.06ms flushlat=36.9ms
+[shim] FPS inst=291928661 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=42533849 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-622420559 mode=1 core=2.0 delivered=21.9 create=0.00ms copy=0.07ms flushlat=37.2ms
+[shim] FPS inst=291928661 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=42533849 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-622420559 mode=1 core=2144259750.5 delivered=19.0 create=0.00ms copy=0.08ms flushlat=40.0ms
+[shim] FPS inst=291928661 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] view inst=-622420559 640x480
+[shim] view inst=291928661 260x480
+[shim] view inst=42533849 150x30
+[1820:1217/205513.291692:WARNING:spdy_session.cc(3388)] Received HEADERS for invalid stream 53

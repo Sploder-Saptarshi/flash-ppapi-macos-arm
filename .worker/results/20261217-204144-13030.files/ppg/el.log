@@ -1,0 +1,70 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:2262) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] Deprecated API for given entry type.
+[2262:1217/205515.932808:INFO:CONSOLE(1)] "Deprecated API for given entry type.", source: https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 (1)
+[shim] url_util=0x10e71ce60 var=0x10e8d4748
+[shim] init core=0x10eaa5fe0 g2d=0x10e71b430 img=0x10e71b5e8 inst=0x10e71b888 view=0x10e71c4f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=-265087431 src=(null) flashvars=(null)
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] DidCreate inst=1227243037 src=../swf/creator5_b22.swf flashvars=v=15&copyaction=false&PHPSESSID=demo&userid=demo&username=demo&creationdate=20070102003743
+[shim] resolved url=https://www.sploder.net/swf/creator5_b22.swf?v=15&copyaction=false&PHPSESSID=demo&userid=demo&username=demo&creationdate=20070102003743
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] broker connect result=0
+[shim] view inst=1227243037 860x600
+[shim] DidCreate inst=-1904479223 src=/swf/TextureGenBridge.swf flashvars=(null)
+[shim] resolved url=https://www.sploder.net/swf/TextureGenBridge.swf
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] view inst=-1904479223 1x1
+[shim] broker connect result=0
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[2262:1217/205517.136052:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] FPS inst=1227243037 mode=1 core=1.0 delivered=1.0 create=0.24ms copy=0.19ms flushlat=161.6ms
+[shim] FPS inst=-1904479223 mode=1 core=1.0 delivered=1.0 create=1.87ms copy=0.01ms flushlat=159.0ms
+[shim] FPS inst=1227243037 mode=1 core=4.0 delivered=5.0 create=0.00ms copy=0.16ms flushlat=18.3ms
+[shim] FPS inst=-1904479223 mode=1 core=0.0 delivered=1.0 create=0.00ms copy=0.01ms flushlat=147.4ms
+[shim] FPS inst=1227243037 mode=1 core=2143718202.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1904479223 mode=1 core=2134764718.8 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1227243037 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1904479223 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[page] [RuffleTextureBridge] Bridge not found, fallback to postMessage (strategy 3)
+[2262:1217/205525.127852:INFO:CONSOLE(5893)] "[RuffleTextureBridge] Bridge not found, fallback to postMessage (strategy 3)", source: https://www.sploder.net/make/physics/dist/bundle.js (5893)
+[shim] FPS inst=1227243037 mode=1 core=13.5 delivered=13.5 create=0.00ms copy=0.18ms flushlat=265.3ms
+[shim] FPS inst=-1904479223 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1227243037 mode=1 core=6.5 delivered=20.0 create=0.00ms copy=0.20ms flushlat=48.3ms
+[shim] FPS inst=-1904479223 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1227243037 mode=1 core=2.0 delivered=21.9 create=0.00ms copy=0.14ms flushlat=37.5ms
+[shim] FPS inst=-1904479223 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1227243037 mode=1 core=2144675190.8 delivered=17.0 create=0.00ms copy=0.15ms flushlat=51.5ms
+[shim] FPS inst=-1904479223 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1227243037 mode=1 core=1.5 delivered=18.5 create=0.00ms copy=0.18ms flushlat=50.9ms
+[shim] FPS inst=-1904479223 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1227243037 mode=1 core=1.0 delivered=19.5 create=0.00ms copy=0.16ms flushlat=47.9ms
+[shim] FPS inst=-1904479223 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1227243037 mode=1 core=3.0 delivered=22.4 create=0.00ms copy=0.14ms flushlat=36.0ms
+[shim] FPS inst=-1904479223 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1227243037 mode=1 core=2143503158.1 delivered=18.0 create=0.00ms copy=0.15ms flushlat=56.0ms
+[shim] FPS inst=-1904479223 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1227243037 mode=1 core=4.0 delivered=22.0 create=0.00ms copy=0.14ms flushlat=42.1ms
+[shim] FPS inst=-1904479223 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1227243037 mode=1 core=2144064934.5 delivered=20.0 create=0.00ms copy=0.14ms flushlat=46.5ms
+[shim] FPS inst=-1904479223 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] view inst=1227243037 860x600
+[shim] view inst=-1904479223 1x1
