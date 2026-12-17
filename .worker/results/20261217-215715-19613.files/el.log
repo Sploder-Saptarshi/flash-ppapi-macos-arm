@@ -1,0 +1,65 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:82400) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[82400:1217/215728.242684:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] ei ifaces: instance_private=0x10f79b870 var_deprecated=0x10fcc3828 flash_messageloop=0x10f79caf8
+[shim] url_util=0x10f79ce60 var=0x10f954748
+[shim] init core=0x10fb25fe0 g2d=0x10f79b430 img=0x10f79b5e8 inst=0x10f79b888 view=0x10f79c4f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=-1392355323 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ei.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ei.swf
+[shim] spawn rc=0 pid=82475
+[shim] view inst=-1392355323 400x300
+[host] ei hooks installed slide=0xa248000
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[shim] ei eval function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</p
+[shim] ei eval -> (null)
+[host] ei evalJS(try { __flash__toXML(hello(42)) ; } catch (e) { "<undefined/>"; })
+[shim] ei eval try { __flash__toXML(hello(42)) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <number>43</number>
+[host] ei addCallback(fromJS) player=0x700102f000 node=0x700103e040 vt=0x10acb51b0
+[page] JS hello(42) called
+[82400:1217/215728.970014:INFO:CONSOLE(2)] "JS hello(42) called", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/el/ei.html (2)
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInstanceObject inst=-1392355323 S=0x13402f000 vdep=0x10fcc3828
+[shim] ei addcb fromJS -> ok
+[shim] FPS inst=-1392355323 mode=1 core=9.0 delivered=6.5 create=0.29ms copy=0.29ms flushlat=30.3ms
+[shim] FPS inst=-1392355323 mode=1 core=18.0 delivered=13.0 create=0.00ms copy=0.14ms flushlat=34.1ms
+[shim] ei CallFunction <invoke name="fromJS" returntype="javascript"><arguments><number>7</number></arguments></invoke>
+[page] FROMJS typeof=function
+[82400:1217/215734.284155:INFO:CONSOLE(3)] "FROMJS typeof=function", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/el/ei.html (3)
+[host] ei invoke fromJS node=0x700103e040 vt[3]=0x10a2f5b1c
+[shim] ei CallFunction -> 14
+[page] FROMJS result=14
+[82400:1217/215734.287726:INFO:CONSOLE(4)] "FROMJS result=14", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/el/ei.html (4)
+[shim] FPS inst=-1392355323 mode=1 core=21.8 delivered=15.9 create=0.00ms copy=0.11ms flushlat=30.5ms
+[shim] FPS inst=-1392355323 mode=1 core=26.1 delivered=12.8 create=0.00ms copy=0.13ms flushlat=43.9ms
+[shim] FPS inst=-1392355323 mode=1 core=26.9 delivered=11.0 create=0.00ms copy=0.14ms flushlat=75.0ms
+[shim] FPS inst=-1392355323 mode=1 core=23.6 delivered=10.8 create=0.00ms copy=0.15ms flushlat=53.9ms
+[shim] view inst=-1392355323 400x300
