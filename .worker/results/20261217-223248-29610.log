@@ -1,0 +1,3 @@
+INFO  FindPtr.java> PTR 1000ac1dc @ 100a6d130 (__const) raw=1000ac1dc (GhidraScript)  
+INFO  FindPtr.java> PTR 1000ac41c @ 100a6d160 (__const) raw=1000ac41c (GhidraScript)  
+INFO  FindPtr.java> PTR 1000ad588 @ 100a6d1f8 (__const) raw=1000ad588 (GhidraScript)  
