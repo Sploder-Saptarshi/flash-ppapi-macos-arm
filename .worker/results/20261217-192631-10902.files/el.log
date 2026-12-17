@@ -1,0 +1,2 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:13407) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
