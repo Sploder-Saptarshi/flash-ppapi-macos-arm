@@ -26,12 +26,14 @@ def ldrx(rt, rn, off): return 0xF9400000 | ((off // 8) << 10) | (rn << 5) | rt
 def br(r): return 0xD61F0000 | (r << 5)
 def bimm(op, pc, tgt): return op | (((tgt - pc) >> 2) & 0x3ffffff)
 HOOKS = ["eval", "callout", "addcb"]
+EXTRA = {2: [0xAA1503E2, 0xAA1303E3]}   # addcb hook also gets x21 (player) and x19 (callback node) of its caller as args 3,4
 for i, _ in enumerate(HOOKS):
-    pc = CAVE + 16 * i; slot = SLOT + 8 * i
-    b.patch_address(pc, u32(adrp(16, pc, slot)) + u32(ldrx(16, 16, slot & 0xfff)) + u32(br(16)) + u32(0xD503201F))
+    ex = EXTRA.get(i, []); pc = CAVE + 32 * i + 4 * len(ex); slot = SLOT + 8 * i
+    code = b''.join(struct.pack('<I', w) for w in ex)
+    b.patch_address(CAVE + 32 * i, list(code) + u32(adrp(16, pc, slot)) + u32(ldrx(16, 16, slot & 0xfff)) + u32(br(16)))
 b.patch_address(0x10043aff4, u32(bimm(0x14000000, 0x10043aff4, CAVE)) + u32(0xD503201F))        # _evalJS stub (mov x0,#0; ret) -> hook
-b.patch_address(0x1000accf0, u32(bimm(0x94000000, 0x1000accf0, CAVE + 16)))                      # blr host->callOut(xml) -> bl hook
-b.patch_address(0x1000ad618, u32(bimm(0x94000000, 0x1000ad618, CAVE + 32)))                      # blr host->addCallback(name) -> bl hook
+b.patch_address(0x1000accf0, u32(bimm(0x94000000, 0x1000accf0, CAVE + 32)))                      # blr host->callOut(xml) -> bl hook
+b.patch_address(0x1000ad618, u32(bimm(0x94000000, 0x1000ad618, CAVE + 64)))                      # blr host->addCallback(name) -> bl hook
 b.patch_address(0x1000acc8c, u32(0x52800021))                                                   # ExternalInterface.available: mov w1,#0 -> #1
 b.write(sys.argv[2])
 print("wrote", sys.argv[2])

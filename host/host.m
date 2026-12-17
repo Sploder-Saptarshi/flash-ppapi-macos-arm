@@ -10,12 +10,87 @@
 #include <unistd.h>
 #include <stdatomic.h>
 #include "../shared/frame.h"
+#include <mach-o/dyld.h>
 
 static FrameShm *g_shm;
 static void (*orig_flush)(id, SEL);
 
+/* ---- ExternalInterface: core hooks (patched in by tools/macho_to_bundle.py) ----
+   evalJS(host,js) / callOut(host,xml) run on the core's script thread; they block on the plugin (-> page JS) through shm.EiBox.
+   Incoming page->AS calls are executed on that same thread (flush hook / while waiting). */
+static intptr_t g_slide;
+#define CORE_FN(T, a) ((T)((a) + g_slide))
+static void *g_ei_player;
+static void *(*core_strdup)(const char *);
+static int g_ei_trace;
+static char *ei_in_invoke(const char *xml);
+static void ei_service_in(void) {
+  EiBox *e = &g_shm->ei;
+  uint32_t q = atomic_load(&e->in_seq);
+  if (q == atomic_load(&e->in_rsp_seq)) return;
+  e->in_rsp_len = 0; e->in_ok = 0;
+  char *r = ei_in_invoke(e->in_req);
+  if (r) { size_t n = strlen(r); if (n >= EI_BUF) n = EI_BUF - 1; memcpy(e->in_rsp, r, n); e->in_rsp[n] = 0; e->in_rsp_len = (uint32_t)n; e->in_ok = 1; }
+  atomic_store(&e->in_rsp_seq, q);
+}
+static char *ei_xfer(uint32_t kind, const char *s) {
+  EiBox *e = &g_shm->ei; size_t n = strlen(s);
+  if (n >= EI_BUF) return NULL;
+  memcpy(e->req, s, n + 1); e->req_len = (uint32_t)n; e->req_kind = kind; e->rsp_ok = 0;
+  uint32_t q = atomic_load(&e->req_seq) + 1; atomic_store(&e->req_seq, q);
+  for (int i = 0; i < 40000; i++) {   /* ~20 s */
+    if (atomic_load(&e->rsp_seq) == q) { if (!e->rsp_ok) return NULL; e->rsp[EI_BUF - 1] = 0; return core_strdup(e->rsp); }
+    ei_service_in();
+    usleep(i < 2000 ? 100 : 500);
+  }
+  return NULL;
+}
+static void *hk_eval(void *host, const char *js) {
+  if (g_ei_trace) fprintf(stderr, "[host] ei evalJS(%.200s)\n", js ? js : "(null)");
+  return js ? ei_xfer(EIK_EVAL, js) : NULL;
+}
+static void *hk_callout(void *host, const char *xml) {
+  if (g_ei_trace) fprintf(stderr, "[host] ei callOut(%.200s)\n", xml ? xml : "(null)");
+  return xml ? ei_xfer(EIK_CALLOUT, xml) : NULL;
+}
+static void hk_addcb(void *host, const char *name, void *player, void *node) {
+  g_ei_player = player;
+  if (g_ei_trace) fprintf(stderr, "[host] ei addCallback(%s) player=%p node=%p vt=%p\n", name, player, node, node ? *(void **)node : NULL);
+  if (name) ei_xfer(EIK_ADDCB, name);
+}
+/* page -> AS: find the registered callback node by name (AS2 callback list at player-state+0x10, next at +0x58, name at +0x40) and invoke it */
+static char *ei_in_invoke(const char *xml) {
+  if (!g_ei_player) return NULL;
+  const char *p = strstr(xml, "name=\""); if (!p) return NULL; p += 6;
+  const char *q = strchr(p, '"'); if (!q) return NULL;
+  char name[256]; size_t n = (size_t)(q - p); if (n >= sizeof name) return NULL; memcpy(name, p, n); name[n] = 0;
+  char *S = CORE_FN(char *(*)(void *), 0x10037b82c)(g_ei_player);
+  for (char *node = *(char **)(S + 0x10); node; node = *(char **)(node + 0x58)) {
+    const char *nm = *(const char **)(node + 0x40);
+    if (nm && !strcmp(nm, name)) {
+      void **vt = *(void ***)node;
+      if (g_ei_trace) fprintf(stderr, "[host] ei invoke %s node=%p vt[3]=%p\n", name, node, vt[3]);
+      return ((char *(*)(void *, const char *, void *))vt[3])(node, xml, node);
+    }
+  }
+  if (g_ei_trace) fprintf(stderr, "[host] ei invoke: no callback '%s'\n", name);
+  return NULL;
+}
+static void ei_install(const char *core_path) {
+  g_ei_trace = getenv("FLASH_TRACE") != NULL;
+  for (uint32_t i = 0; i < _dyld_image_count(); i++) {
+    const char *nm = _dyld_get_image_name(i);
+    if (nm && !strcmp(nm, core_path)) { g_slide = _dyld_get_image_vmaddr_slide(i); break; }
+  }
+  core_strdup = CORE_FN(void *(*)(const char *), 0x1000c9808);
+  void **slots = (void **)(0x100b76000 + g_slide);
+  slots[0] = (void *)hk_eval; slots[1] = (void *)hk_callout; slots[2] = (void *)hk_addcb;
+  if (g_ei_trace) fprintf(stderr, "[host] ei hooks installed slide=%#lx\n", (long)g_slide);
+}
+
 static void hooked_flush(id self, SEL _cmd) {
   if (g_shm) {
+    ei_service_in();
     GLint vp[4]; glGetIntegerv(GL_VIEWPORT, vp);
     uint32_t w = vp[2], h = vp[3];
     if (w && h && w <= FRAME_MAXW && h <= FRAME_MAXH) {
@@ -181,6 +256,7 @@ int main(int argc, char **argv) {
   ck_start();
   void *h = dlopen(core_path, RTLD_NOW);
   if (!h) { fprintf(stderr, "dlopen: %s\n", dlerror()); return 3; }
+  ei_install(core_path);
   int (*cm)(int, char **) = dlsym(h, "main");
   char *a[] = {"Flash Player", argv[1], NULL};
   return cm(2, a);

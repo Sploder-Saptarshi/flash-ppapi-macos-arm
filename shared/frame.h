@@ -7,6 +7,15 @@
 #define RING_N 256
 enum { EV_MDOWN = 1, EV_MUP, EV_MMOVE, EV_WHEEL, EV_KDOWN, EV_KUP, EV_MLEAVE };
 typedef struct { int32_t type, a, b, c, d; } InEv;  // mouse: a=x b=y c=button d=mods; wheel: a=dx*100 b=dy*100; key: a=VK d=mods
+/* ExternalInterface mailboxes.  out: core thread -> page JS (blocking request/response); in: page JS -> registered AS callback */
+#define EI_BUF 262144
+enum { EIK_EVAL = 1, EIK_CALLOUT = 2, EIK_ADDCB = 3 };
+typedef struct {
+  _Atomic uint32_t req_seq, rsp_seq; uint32_t req_kind, req_len, rsp_len, rsp_ok;
+  _Atomic uint32_t in_seq, in_rsp_seq; uint32_t in_len, in_rsp_len, in_ok;
+  char objid[128];
+  char req[EI_BUF], rsp[EI_BUF], in_req[EI_BUF], in_rsp[EI_BUF];
+} EiBox;
 typedef struct {
   uint32_t magic, w, h, stride;          // frame geometry (written by host)
   _Atomic uint32_t seq;                  // frame counter (host)
@@ -16,4 +25,5 @@ typedef struct {
   uint32_t pad[5];
   InEv ring[RING_N];
   uint8_t pixels[2][FRAME_MAXW * FRAME_MAXH * 4];
+  EiBox ei;
 } FrameShm;
