@@ -1,0 +1,9 @@
+[shim] url_util=0x113414e60 var=0x1135cc748
+[shim] init core=0x11379dfe0 g2d=0x113413430 img=0x1134135e8 inst=0x113413888 view=0x1134144f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=520341305 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf
+[shim] spawn rc=1 pid=0
+[shim] view inst=520341305 400x300
+[shim] view inst=520341305 400x300
