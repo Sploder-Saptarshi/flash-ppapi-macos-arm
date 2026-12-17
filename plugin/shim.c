@@ -38,7 +38,7 @@ static const struct PPB_ImageData_1_0 *img;
 static const struct PPB_Instance_1_0 *inst_if;
 static const struct PPB_View_1_2 *view_if;
 static FILE *logf_;
-#define LOG(...) do { if (!logf_) logf_ = fopen(getenv("SHIM_LOG") ? getenv("SHIM_LOG") : "/tmp/shim.log", "a"); if (logf_) { fprintf(logf_, __VA_ARGS__); fputc('\n', logf_); fflush(logf_); } } while (0)
+#define LOG(...) do { if (!logf_) logf_ = fopen(getenv("SHIM_LOG") ? getenv("SHIM_LOG") : "/tmp/shim.log", "a"); if (logf_) { fprintf(logf_, __VA_ARGS__); fputc('\n', logf_); fflush(logf_); } if (getenv("SHIM_STDERR")) { fprintf(stderr, "[shim] "); fprintf(stderr, __VA_ARGS__); fputc('\n', stderr); } } while (0)
 
 typedef struct Inst {
   PP_Instance inst; PP_Resource g; struct PP_Size size; pid_t child; FrameShm *shm;
