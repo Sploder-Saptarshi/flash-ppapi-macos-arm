@@ -1,0 +1,7 @@
+      |                               ;
+3 errors generated.
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+[page] FROMJS typeof=undefined
+[page] FROMJS err TypeError: e.fromJS is not a function
+grep: /tmp/shim.log: No such file or directory
+tail: /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-222417-8304.files/broker.log: No such file or directory

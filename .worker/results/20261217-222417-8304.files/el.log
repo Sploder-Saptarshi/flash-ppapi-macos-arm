@@ -1,0 +1,23 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:4322) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[4328:1217/222425.096423:WARNING:ppapi_thread.cc(329)] No PPP_GetInterface in plugin library
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[4322:1217/222425.101962:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[page] FROMJS typeof=undefined
+[4322:1217/222431.074708:INFO:CONSOLE(4)] "FROMJS typeof=undefined", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/el/ei.html (4)
+[page] FROMJS err TypeError: e.fromJS is not a function
+[4322:1217/222431.075113:INFO:CONSOLE(5)] "FROMJS err TypeError: e.fromJS is not a function", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/el/ei.html (5)

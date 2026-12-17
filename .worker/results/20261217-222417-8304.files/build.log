@@ -1,0 +1,14 @@
+plugin/shim.c:106:32: error: unterminated function-like macro invocation
+  106 | static const char *EI_INVOKE = JSSTR(
+      |                                ^
+plugin/shim.c:104:9: note: macro 'JSSTR' defined here
+  104 | #define JSSTR(...) #__VA_ARGS__
+      |         ^
+plugin/shim.c:519:2: error: expected expression
+  519 | }
+      |  ^
+plugin/shim.c:106:31: error: expected ';' after top level declarator
+  106 | static const char *EI_INVOKE = JSSTR(
+      |                               ^
+      |                               ;
+3 errors generated.
