@@ -1,0 +1,1 @@
+DEC=1000ad4e4,1000ad768,1000adb1c,1000adc60 N=600 bash tools/ghidra_dec.sh | grep -av "^    /opt\|^openjdk\|^OpenJDK"; FNS=1000ad4e4,1000ad768 bash tools/ghidra_run.sh Callers.java | grep -a "CALLERS\|    "
