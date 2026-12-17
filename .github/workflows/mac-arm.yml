@@ -36,6 +36,13 @@ jobs:
           otool -L work/fp_arm64 > out/otool-L.txt
           nm -m work/fp_arm64 2>&1 | head -200 > out/nm.txt || true
           codesign -dvv "work/sa/Flash Player.app" 2> out/codesign.txt || true
+      - name: Convert to bundle and dlopen test
+        run: |
+          python3 -m venv .venv && . .venv/bin/activate && pip install lief
+          python3 tools/macho_to_bundle.py "work/sa/Flash Player.app/Contents/MacOS/Flash Player" work/core.bundle 2>&1 | tee out/convert.txt
+          codesign --force -s - work/core.bundle 2>&1 | tee -a out/convert.txt
+          clang -o work/loadtest tests/loadtest.c
+          (work/loadtest "$PWD/work/core.bundle" 2>&1; echo "exit=$?") | tee out/loadtest.txt
       - uses: actions/upload-artifact@v7
         with:
           name: recon-${{ matrix.os }}
