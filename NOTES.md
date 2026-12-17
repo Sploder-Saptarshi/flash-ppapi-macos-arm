@@ -179,3 +179,4 @@ Broker/sandbox mode verified too: OBJID=flashobj, FROMJS result=14.
 - AS3 callbacks live in the same list as AS2 (player-state+0x10, next +0x58, name +0x40); invoke via node vtable[3] = FUN_1000ac1dc(node, xml, node, 0) — the 4th arg must be 0.
 - The core does not flush on a static stage, so the host also services page→AS calls from a main-thread run-loop timer.
 - Verified with tests/ei3.sh: available=true, objectID, call, addCallback, and page `embed.fromJS(7)` → `FROMJS result=14`.
+- AS3 verified in sandbox/broker mode too (tests/ei3_sandbox.sh: FROMJS result=14).
