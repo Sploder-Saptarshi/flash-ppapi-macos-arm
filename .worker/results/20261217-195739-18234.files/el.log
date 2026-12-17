@@ -1,0 +1,75 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:74422) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[host] input 3 events, window=0x8a734d400
+[host] window NSKVONotifying_NSWindow title=Open Location {{31, 592}, {480, 134}}
+[host] window NSKVONotifying_FP_FPWindow title=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/ctrl.swf {{0, 405}, {400, 332}}
+[host] fv=0x8a78a9400 active=1 key=1 fr=FP_FPContentView
+[host] input 1 events, window=0x8a734d400
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 2 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] key down code=32 mk=49
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 1 events, window=0x8a734d400
+[host] key down code=39 mk=124
+[host] input 2 events, window=0x8a734d400
+[host] key up code=39 mk=124
+[host] key up code=32 mk=49
