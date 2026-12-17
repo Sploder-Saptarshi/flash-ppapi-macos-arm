@@ -44,7 +44,9 @@ typedef struct Inst {
   PP_Instance inst; PP_Resource g; struct PP_Size size; pid_t child; FrameShm *shm;
   uint32_t last_seq; int flushing; char shmpath[PATH_MAX]; int active;
   double t0; uint32_t seq0, delivered;
+  PP_Resource reuse; struct PP_Size reuse_sz; double ft0, a_create, a_copy, a_flush; uint32_t n_stat;
 } Inst;
+static int mode_ = -1;  // SHIM_MODE: 0 ReplaceContents(new image), 1 PaintImageData(reused image)
 #define MAXI 16
 static Inst *insts[MAXI];
 static Inst *find(PP_Instance i) { for (int k = 0; k < MAXI; k++) if (insts[k] && insts[k]->inst == i) return insts[k]; return NULL; }
@@ -57,17 +59,11 @@ static const struct PPB_URLUtil_Dev_0_7 *url_if;
 
 static void tick(void *u, int32_t r);
 static void schedule(Inst *I, int ms) { core->CallOnMainThread(ms, PP_MakeCompletionCallback(tick, I), 0); }
-static void flushed(void *u, int32_t r) { ((Inst *)u)->flushing = 0; }
 static double now_s(void){ struct timespec t; clock_gettime(CLOCK_MONOTONIC,&t); return t.tv_sec+t.tv_nsec*1e-9; }
+static void pump(Inst *S);
+static void flushed(void *u, int32_t r) { Inst *S = u; S->a_flush += now_s() - S->ft0; S->n_stat++; S->flushing = 0; if (S->active) pump(S); /* deliver pending frame immediately */ }
 
-static void tick(void *u, int32_t r) {
-  Inst *S = u;
-  if (!S->active) { free(S); return; }
-  if (S->shm) { double t=now_s(); if (!S->t0) { S->t0=t; S->seq0=atomic_load(&S->shm->seq);} else if (t-S->t0>=2) { uint32_t q=atomic_load(&S->shm->seq); LOG("FPS inst=%d core=%.1f delivered=%.1f", (int)S->inst, (q-S->seq0)/(t-S->t0), S->delivered/(t-S->t0)); S->t0=t; S->seq0=q; S->delivered=0; } }
-  if (!S->shm) {
-    int fd = open(S->shmpath, O_RDWR);
-    if (fd >= 0) { S->shm = mmap(NULL, sizeof(FrameShm), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0); close(fd); if (S->shm == MAP_FAILED) S->shm = NULL; else { S->shm->want_w = S->size.width; S->shm->want_h = S->size.height; } }
-  }
+static void pump(Inst *S) {
   if (S->shm && S->g && !S->flushing) {
     uint32_t seq = atomic_load(&S->shm->seq);
     if (seq != S->last_seq && S->shm->w && S->shm->h) {
@@ -75,20 +71,42 @@ static void tick(void *u, int32_t r) {
       uint32_t w = S->shm->w, h = S->shm->h, stride = S->shm->stride;
       const uint8_t *src = S->shm->pixels[seq & 1];
       struct PP_Size sz = S->size;
-      PP_Resource im = img->Create(S->inst, img->GetNativeImageDataFormat(), &sz, PP_FALSE);
+      if (mode_ < 0) { const char *m = getenv("SHIM_MODE"); mode_ = m ? atoi(m) : 1; }
+      double ta = now_s();
+      PP_Resource im;
+      if (mode_ == 1 && S->reuse && S->reuse_sz.width == sz.width && S->reuse_sz.height == sz.height) im = S->reuse;
+      else {
+        if (S->reuse) { core->ReleaseResource(S->reuse); S->reuse = 0; }
+        im = img->Create(S->inst, img->GetNativeImageDataFormat(), &sz, PP_FALSE);
+        if (mode_ == 1) { S->reuse = im; S->reuse_sz = sz; }
+      }
+      double tb = now_s();
       struct PP_ImageDataDesc d;
       if (im && img->Describe(im, &d)) {
         uint8_t *dst = img->Map(im);
         uint32_t cw = w < (uint32_t)sz.width ? w : (uint32_t)sz.width, ch = h < (uint32_t)sz.height ? h : (uint32_t)sz.height;
         for (uint32_t y = 0; y < ch; y++)  // GL is bottom-up
           memcpy(dst + (size_t)y * d.stride, src + (size_t)(h - 1 - y) * stride, (size_t)cw * 4);
-        g2d->ReplaceContents(S->g, im);
-        S->flushing = 1; S->delivered++;
+        double tc = now_s(); S->a_create += tb - ta; S->a_copy += tc - tb;
+        if (mode_ == 1) { struct PP_Point pt = {0, 0}; g2d->PaintImageData(S->g, im, &pt, NULL); }
+        else g2d->ReplaceContents(S->g, im);
+        S->flushing = 1; S->delivered++; S->ft0 = now_s();
         if (g2d->Flush(S->g, PP_MakeCompletionCallback(flushed, S)) != PP_OK_COMPLETIONPENDING) S->flushing = 0;
       }
-      core->ReleaseResource(im);
+      if (mode_ != 1) core->ReleaseResource(im);
     }
   }
+}
+
+static void tick(void *u, int32_t r) {
+  Inst *S = u;
+  if (!S->active) { free(S); return; }
+  if (S->shm) { double t=now_s(); if (!S->t0) { S->t0=t; S->seq0=atomic_load(&S->shm->seq);} else if (t-S->t0>=2) { uint32_t q=atomic_load(&S->shm->seq); double n = S->n_stat ? S->n_stat : 1; LOG("FPS inst=%d mode=%d core=%.1f delivered=%.1f create=%.2fms copy=%.2fms flushlat=%.1fms", (int)S->inst, mode_, (q-S->seq0)/(t-S->t0), S->delivered/(t-S->t0), S->a_create*1e3/n, S->a_copy*1e3/n, S->a_flush*1e3/n); S->a_create = S->a_copy = S->a_flush = 0; S->n_stat = 0; S->t0=t; S->seq0=q; S->delivered=0; } }
+  if (!S->shm) {
+    int fd = open(S->shmpath, O_RDWR);
+    if (fd >= 0) { S->shm = mmap(NULL, sizeof(FrameShm), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0); close(fd); if (S->shm == MAP_FAILED) S->shm = NULL; else { S->shm->want_w = S->size.width; S->shm->want_h = S->size.height; } }
+  }
+  pump(S);
   schedule(S, 4);
 }
 
