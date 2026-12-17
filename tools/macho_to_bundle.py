@@ -56,6 +56,7 @@ orig = C2 + 4 * 17
 w[2] = bc(0x54000001, C2 + 8, orig); w[7] = bc(0xB4000000, C2 + 28, orig)
 b.patch_address(C2, [x for v in w for x in u32(v)])
 b.patch_address(0x1000ad2f4, u32(bimm(0x14000000, 0x1000ad2f4, C2)))
+b.patch_address(0x1000ad580, u32(0xD2800020) + u32(0xD65F03C0))   # FUN_1000ad580 (AS3 ExternalInterface.available native: return 0) -> mov x0,#1; ret
 b.write(sys.argv[2])
 print("wrote", sys.argv[2])
 
