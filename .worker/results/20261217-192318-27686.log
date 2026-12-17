@@ -1,0 +1,5 @@
+/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/hosted/Flash Player.app/Contents/MacOS/core.bundle: replacing existing signature
+/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/hosted/Flash Player.app: replacing existing signature
+alive: yes
+calling core main
+.worker/queue/20261217-192318-27686.sh: line 10:  7673 Terminated: 15          "$APP/Contents/MacOS/Flash Player" "$APP/Contents/MacOS/core.bundle" "$PWD/work/red.swf" > $OUT/hosted.log 2>&1
