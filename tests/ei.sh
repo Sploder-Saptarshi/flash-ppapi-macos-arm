@@ -1,8 +1,17 @@
-# ExternalInterface probe: AS2 SWF calls ExternalInterface.available/call and getURL(javascript:)
+# ExternalInterface probe: AS2 SWF (tools/mkswf_ei.py) does available/call("hello",42)/addCallback("fromJS"); page calls embed.fromJS(7) after 6s.
+# MODE=direct (default, no sandbox) or MODE=sandbox (Chromium sandbox + autostarted flash-broker)
 python3 tools/mkswf_ei.py work/ei.swf
-bash tests/electron_shim.sh > $OUT/build.log 2>&1; tail -2 $OUT/build.log
-echo "<html><body style='margin:0'><embed type='application/x-shockwave-flash' src='file://$PWD/work/ei.swf' width=400 height=300></body></html>" > work/el/ei.html
-pkill -f "Flash Player.app"; cp tests/electron/main.js work/el/main.js; rm -f /tmp/shim.log
-(cd work/el && FLASH_TRACE=1 PAGE="$PWD/ei.html" PLUGIN="$OLDPWD/work/plug/Flash.plugin" SHIM_LOG=/tmp/shim.log WAIT_MS=12000 ./node_modules/.bin/electron . > $OUT/el.log 2>&1 &)
-sleep 9; screencapture -x $OUT/ei.png; sleep 5
-grep -v FPS /tmp/shim.log | tail -8; grep -i -E "openURL|javascript|EIPROBE" $OUT/el.log /tmp/shim.log | head
+BUILD_ONLY=1 bash tests/electron_shim.sh > $OUT/build.log 2>&1; tail -2 $OUT/build.log
+cat > work/el/ei.html <<X
+<html><body style='margin:0'><script>
+function hello(x){ document.title='HELLO'+x; console.log('JS hello('+x+') called'); return x+1; }
+setTimeout(function(){ var e=document.querySelector('embed'); console.log('FROMJS typeof='+typeof e.fromJS);
+  try { console.log('FROMJS result='+e.fromJS(7)); } catch(x) { console.log('FROMJS err '+x); } }, 6000);
+</script><embed type='application/x-shockwave-flash' src='file://$PWD/work/ei.swf' width=400 height=300></body></html>
+X
+pkill -f "Flash Player.app"; pkill -f flash-broker; rm -f /tmp/shim.log
+P=work/plug/Flash.plugin
+if [ "$MODE" = sandbox ]; then export SANDBOX=1 AUTOBROKER=1 BROKER_LOG=$OUT/broker.log; fi
+(cd work/el && FLASH_TRACE=1 SHIM_STDERR=1 ELECTRON_ENABLE_LOGGING=1 PAGE="$PWD/ei.html" PLUGIN="$OLDPWD/$P" SHIM_LOG=/tmp/shim.log WAIT_MS=14000 ./node_modules/.bin/electron . > $OUT/el.log 2>&1 &)
+sleep 11; screencapture -x $OUT/ei.png; sleep 6
+grep -a -E "\[page\]|\[host\] ei|\[shim\] ei|GetInstanceObject|ei ifaces" $OUT/el.log | head -40; grep -a "ei " /tmp/shim.log | head -20

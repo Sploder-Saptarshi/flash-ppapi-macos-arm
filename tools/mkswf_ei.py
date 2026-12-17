@@ -17,7 +17,11 @@ ADD, SUB, MUL, POP, NOT, CALLM = act(0x0A), act(0x0B), act(0x0C), act(0x17), act
 def callm(obj, name, args=(), pop=True):
     c = b''.join(reversed(list(args))) + n(len(args)) + obj + s(name) + CALLM
     return c + (POP if pop else b'')
-def func(body): return act(0x9B, b'\0' + struct.pack('<H', 0) + struct.pack('<H', len(body))) + body
+def func(body, params=()):
+    hdr = b'\0' + struct.pack('<H', len(params)) + b''.join(p.encode() + b'\0' for p in params)
+    return act(0x9B, hdr + struct.pack('<H', len(body))) + body
+RET = act(0x3E)
+NULL = act(0x96, b'\x02')
 def if_(cond, body): return cond + NOT + act(0x9D, struct.pack('<h', len(body))) + body
 sq, root = getvar('sq'), getvar('_root')
 def rect(mc, px, py, size, col):
@@ -34,6 +38,7 @@ prog = (setvar('c', n(16711680))
         + if_(getvar('av'), setvar('c', n(65280)))
         + setvar('rv', callm(ei(), 'call', [s('hello'), n(42)], pop=False))
         + if_(getvar('rv'), setvar('c', n(255)))
+        + callm(ei(), 'addCallback', [s('fromJS'), NULL, func(setvar('c', n(16776960)) + getvar('v') + n(2) + MUL + RET, ['v'])])
         + callm(root, 'createEmptyMovieClip', [s('sq'), n(1)]) + root + s('onEnterFrame') + func(frame) + act(0x4F)
         + s("javascript:document.title='EIPROBE'") + s('') + GETURL2)
 def rectb(x0, x1, y0, y1, nb):
