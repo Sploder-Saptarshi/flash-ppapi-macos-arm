@@ -4,6 +4,7 @@
 #import <OpenGL/gl.h>
 #import <objc/runtime.h>
 #include <dlfcn.h>
+#include <objc/message.h>
 #include <fcntl.h>
 #include <sys/mman.h>
 #include <unistd.h>
