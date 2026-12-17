@@ -1,0 +1,4 @@
+      42 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-214444-5321.files/dec_raw.txt
+    /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/ghidra
+ERROR Could not find project: /Users/runner/gproj/fp -- should already exist in -process mode. (HeadlessAnalyzer)  
+ERROR Abort due to error: Could not find project: /Users/runner/gproj/fp (HeadlessAnalyzer)  
