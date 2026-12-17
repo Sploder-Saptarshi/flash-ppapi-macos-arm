@@ -1,0 +1,113 @@
+     105 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-213043-19127.files/dec_raw.txt
+    /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/ghidra
+void FUN_1000ab5dc(long param_1)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined *local_30;
+  undefined8 uStack_28;
+  
+  uStack_28 = *(undefined8 *)(*(long *)(param_1 + 0x10) + 8);
+  local_30 = &DAT_100a6d150;
+  uVar1 = FUN_100223788();
+  uVar2 = FUN_10025ef04(*(undefined8 *)(*(long *)(param_1 + 0x10) + 8));
+  FUN_1000ad4e4(uVar1,uVar2,&local_30);
+  return;
+}
+
+ (GhidraScript)  
+undefined8 FUN_1000aba40(long param_1,long param_2)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 local_40 [2];
+  undefined *local_30;
+  undefined8 uStack_28;
+  
+  lVar1 = FUN_100223788();
+  if (*(char *)(lVar1 + 0xafb) == '\0') {
+    if (param_2 == 0) {
+      FUN_1002637a4(param_1,0,"expression");
+    }
+    uStack_28 = *(undefined8 *)(*(long *)(param_1 + 0x10) + 8);
+    local_30 = &DAT_100a6d150;
+    thunk_FUN_1006c0b38(local_40,param_2);
+    uVar3 = FUN_100223788(param_1);
+    uVar2 = FUN_10025ef04(*(undefined8 *)(*(long *)(param_1 + 0x10) + 8));
+    lVar1 = FUN_1000ad768(uVar3,uVar2,local_40[0],&local_30);
+    if (lVar1 == 0) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = FUN_10068d53c(*(undefined8 *)(*(long *)(*(long *)(param_1 + 0x10) + 0x28) + 8),lVar1,
+                            0xffffffff,0);
+      FUN_100744044(DAT_100b66ce0,lVar1);
+    }
+    FUN_1006c0de0(local_40);
+  }
+  else {
+    uVar3 = 0;
+  }
+  return uVar3;
+}
+
+ (GhidraScript)  
+INFO  ListFns.java> FN 1000a909c size=320 (GhidraScript)  
+INFO  ListFns.java> FN 1000a9218 size=608 (GhidraScript)  
+INFO  ListFns.java> FN 1000a94bc size=532 (GhidraScript)  
+INFO  ListFns.java> FN 1000a9714 size=8 (GhidraScript)  
+INFO  ListFns.java> FN 1000a971c size=636 (GhidraScript)  
+INFO  ListFns.java> FN 1000a99dc size=24 (GhidraScript)  
+INFO  ListFns.java> FN 1000a99f4 size=24 (GhidraScript)  
+INFO  ListFns.java> FN 1000a9a0c size=260 (GhidraScript)  
+INFO  ListFns.java> FN 1000a9b10 size=368 (GhidraScript)  
+INFO  ListFns.java> FN 1000a9c80 size=88 (GhidraScript)  
+INFO  ListFns.java> FN 1000a9cd8 size=60 (GhidraScript)  
+INFO  ListFns.java> FN 1000a9d14 size=180 (GhidraScript)  
+INFO  ListFns.java> FN 1000a9dc8 size=1020 (GhidraScript)  
+INFO  ListFns.java> FN 1000aa294 size=312 (GhidraScript)  
+INFO  ListFns.java> FN 1000aa3cc size=820 (GhidraScript)  
+INFO  ListFns.java> FN 1000aa74c size=404 (GhidraScript)  
+INFO  ListFns.java> FN 1000aa908 size=36 (GhidraScript)  
+INFO  ListFns.java> FN 1000aa944 size=84 (GhidraScript)  
+INFO  ListFns.java> FN 1000aa998 size=96 (GhidraScript)  
+INFO  ListFns.java> FN 1000aa9f8 size=44 (GhidraScript)  
+INFO  ListFns.java> FN 1000aaa24 size=144 (GhidraScript)  
+INFO  ListFns.java> FN 1000aab0c size=4 (GhidraScript)  
+INFO  ListFns.java> FN 1000aab10 size=392 (GhidraScript)  
+INFO  ListFns.java> FN 1000aacf0 size=4 (GhidraScript)  
+INFO  ListFns.java> FN 1000aacf4 size=376 (GhidraScript)  
+INFO  ListFns.java> FN 1000aaebc size=4 (GhidraScript)  
+INFO  ListFns.java> FN 1000aaec0 size=68 (GhidraScript)  
+INFO  ListFns.java> FN 1000aaf34 size=416 (GhidraScript)  
+INFO  ListFns.java> FN 1000ab0d4 size=24 (GhidraScript)  
+INFO  ListFns.java> FN 1000ab0ec size=12 (GhidraScript)  
+INFO  ListFns.java> FN 1000ab0f8 size=12 (GhidraScript)  
+INFO  ListFns.java> FN 1000ab104 size=8 (GhidraScript)  
+INFO  ListFns.java> FN 1000ab10c size=8 (GhidraScript)  
+INFO  ListFns.java> FN 1000ab114 size=376 (GhidraScript)  
+INFO  ListFns.java> FN 1000ab538 size=80 (GhidraScript)  
+INFO  ListFns.java> FN 1000ab5d8 size=4 (GhidraScript)  
+INFO  ListFns.java> FN 1000ab5dc size=92 (GhidraScript)  
+INFO  ListFns.java> FN 1000ab640 size=532 (GhidraScript)  
+INFO  ListFns.java> FN 1000ab854 size=104 (GhidraScript)  
+INFO  ListFns.java> FN 1000ab8bc size=280 (GhidraScript)  
+INFO  ListFns.java> FN 1000aba40 size=240 (GhidraScript)  
+INFO  ListFns.java> FN 1000abb58 size=504 (GhidraScript)  
+INFO  ListFns.java> FN 1000abd84 size=256 (GhidraScript)  
+INFO  ListFns.java> FN 1000abeb4 size=408 (GhidraScript)  
+INFO  ListFns.java> FN 1000ac080 size=212 (GhidraScript)  
+INFO  ListFns.java> FN 1000ac17c size=68 (GhidraScript)  
+INFO  ListFns.java> FN 1000ac1c0 size=28 (GhidraScript)  
+INFO  ListFns.java> FN 1000ac1dc size=448 (GhidraScript)  
+INFO  ListFns.java> FN 1000ac41c size=252 (GhidraScript)  
+INFO  ListFns.java> FN 1000ac518 size=4 (GhidraScript)  
+INFO  ListFns.java> FN 1000ac51c size=112 (GhidraScript)  
+INFO  ListFns.java> FN 1000ac5ec size=52 (GhidraScript)  
+INFO  ListFns.java> FN 1000ac63c size=76 (GhidraScript)  
+INFO  ListFns.java> FN 1000ac6c8 size=348 (GhidraScript)  
+INFO  ListFns.java> FN 1000ac95c size=216 (GhidraScript)  
+INFO  ListFns.java> FN 1000aca50 size=308 (GhidraScript)  
