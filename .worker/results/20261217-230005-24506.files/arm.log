@@ -1,0 +1,23 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:79725) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[host] ei hooks installed slide=0xe07c000
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei addCallback(getCount) player=0x700102f000 node=0x7001041040 vt=0x10eae9118
+[host] ei invoke getCount node=0x7001041040 vt[3]=0x10e1281dc
+[host] ei invoke getCount node=0x7001041040 vt[3]=0x10e1281dc
+[page] FPS flash=33.3 pageRAF=21.3
