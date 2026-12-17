@@ -1,0 +1,23 @@
+plugin/shim.c:116:24: warning: initializing 'char *' with an expression of type 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  116 |   char *args[] = {exe, url, NULL};
+      |                        ^~~
+1 warning generated.
+wrote work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS/core.bundle
+work/plug/Flash.plugin: replacing existing signature
+--- shim.log
+url_util=0x10f118e60 var=0x10f2d0748
+init core=0x10f4a1fe0 g2d=0x10f117430 img=0x10f1175e8 inst=0x10f117888 view=0x10f1184f0
+GetInterface PPP_Instance;1.1
+GetInterface PPP_Instance;1.1
+DidCreate inst=-290051631 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf flashvars=(null)
+resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf
+spawn rc=0 pid=91838
+view inst=-290051631 400x300
+FPS inst=-290051631 core=8.5 delivered=6.0
+FPS inst=-290051631 core=17.8 delivered=11.9
+FPS inst=-290051631 core=52.3 delivered=12.8
+FPS inst=-290051631 core=47.8 delivered=12.4
+FPS inst=-290051631 core=59.1 delivered=12.9
+FPS inst=-290051631 core=49.3 delivered=11.5
+view inst=-290051631 400x300
+0
