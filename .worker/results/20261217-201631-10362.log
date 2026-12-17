@@ -1,0 +1,10 @@
+== SHIM_MODE=0
+FPS inst=-179053783 mode=0 core=44.8 delivered=14.4 create=0.01ms copy=0.08ms flushlat=50.2ms
+FPS inst=-179053783 mode=0 core=55.1 delivered=11.3 create=0.00ms copy=0.11ms flushlat=87.7ms
+FPS inst=-179053783 mode=0 core=56.5 delivered=10.8 create=0.01ms copy=0.12ms flushlat=92.0ms
+FPS inst=-179053783 mode=0 core=49.0 delivered=12.4 create=0.01ms copy=0.09ms flushlat=76.1ms
+== SHIM_MODE=1
+FPS inst=638338777 mode=1 core=51.8 delivered=11.3 create=0.00ms copy=0.11ms flushlat=81.3ms
+FPS inst=638338777 mode=1 core=57.3 delivered=13.3 create=0.00ms copy=0.13ms flushlat=74.6ms
+FPS inst=638338777 mode=1 core=51.7 delivered=13.3 create=0.00ms copy=0.07ms flushlat=64.9ms
+FPS inst=638338777 mode=1 core=47.8 delivered=14.4 create=0.00ms copy=0.06ms flushlat=57.6ms
