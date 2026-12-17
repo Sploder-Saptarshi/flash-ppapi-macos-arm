@@ -1,0 +1,22 @@
+name: warm-worker
+on:
+  push:
+    paths: ['.worker/start']   # touch + push .worker/start to (re)launch
+concurrency:
+  group: warm-worker
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  worker:
+    runs-on: macos-26   # Apple Silicon
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      - name: One-time setup (kept warm for all later tasks)
+        run: |
+          python3 -m venv ~/venv && ~/venv/bin/pip install -q lief
+          tools/fetch.sh work
+          sw_vers; uname -m
+      - name: Serve tasks
+        run: tools/worker.sh

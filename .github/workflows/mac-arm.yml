@@ -1,7 +1,5 @@
 name: mac-arm-dev
 on:
-  push:
-    branches: ['**']
   workflow_dispatch:
     inputs:
       tmate:
