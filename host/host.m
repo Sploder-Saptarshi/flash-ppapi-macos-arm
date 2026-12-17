@@ -99,6 +99,9 @@ static void ei_install(const char *core_path) {
   void **slots = (void **)(0x100b76000 + g_slide);
   slots[0] = (void *)hk_eval; slots[1] = (void *)hk_callout; slots[2] = (void *)hk_addcb; slots[3] = (void *)hk_objid;
   if (g_ei_trace) fprintf(stderr, "[host] ei hooks installed slide=%#lx\n", (long)g_slide);
+  /* static stages never flush: also service page->AS calls from a main-thread run-loop timer */
+  CFRunLoopTimerRef t = CFRunLoopTimerCreateWithHandler(NULL, CFAbsoluteTimeGetCurrent() + 0.05, 0.01, 0, 0, ^(CFRunLoopTimerRef tm) { if (g_shm) ei_service_in(); });
+  CFRunLoopAddTimer(CFRunLoopGetMain(), t, kCFRunLoopCommonModes);
 }
 
 static void hooked_flush(id self, SEL _cmd) {
