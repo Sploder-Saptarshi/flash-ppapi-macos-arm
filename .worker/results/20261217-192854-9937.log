@@ -1,0 +1,24 @@
+--- shim.log
+init core=0x111a01fe0 g2d=0x111677430 img=0x1116775e8 inst=0x111677888 view=0x1116784f0
+GetInterface PPP_Instance;1.1
+GetInterface PPP_Instance;1.1
+DidCreate src=(null)
+spawn /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/MacOS/../Resources/host/Flash Player.app/Contents/MacOS/Flash Player rc=0 pid=17871
+GetInterface PPP_Instance_Private;0.1
+DidCreate src=/swf/contest.swf
+spawn /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/MacOS/../Resources/host/Flash Player.app/Contents/MacOS/Flash Player rc=0 pid=17872
+DidCreate src=/swf/game2.swf
+spawn /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/MacOS/../Resources/host/Flash Player.app/Contents/MacOS/Flash Player rc=0 pid=17873
+DidCreate src=/swf/events7.swf
+spawn /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/MacOS/../Resources/host/Flash Player.app/Contents/MacOS/Flash Player rc=0 pid=17874
+view 300x150
+view 150x30
+view 640x480
+view 260x480
+view 640x480
+view 150x30
+view 260x480
+--- embed-ish DOM
+grep: maximum repetition exceeds 255
+[page] Deprecated API for given entry type.
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
