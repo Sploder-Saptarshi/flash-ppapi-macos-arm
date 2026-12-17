@@ -1,0 +1,145 @@
+     168 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-213008-15339.files/dec_raw.txt
+    /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/ghidra
+void FUN_1000ad4e4(long *param_1,undefined8 param_2,long *param_3)
+
+{
+  undefined1 uVar1;
+  int iVar2;
+  char *pcVar3;
+  undefined8 uVar4;
+  
+  pcVar3 = (char *)FUN_10037b82c();
+  if (*pcVar3 != '\0') {
+    return;
+  }
+  iVar2 = (**(code **)(*param_3 + 0x10))(param_3,param_1,param_2);
+  if (iVar2 != 0) {
+    uVar1 = *(undefined1 *)((long)param_1 + 0x435);
+    *(undefined1 *)((long)param_1 + 0x435) = 1;
+    uVar4 = (**(code **)(*param_1 + 0x1c8))(param_1);
+    FUN_10043aff4(uVar4,
+                  "function __flash__arrayToXML(obj) {\n\tvar s = \"<array>\";\n\tfor (var i=0; i<obj.length; i++) {\n\t\ts += \"<property id=\\\"\" + i + \"\\\">\" + __flash__toXML(obj[i]) + \"</property>\";\n\t}\n\treturn s+\"</array>\";\n}\nfunction __flash__argumentsToXML(obj,index) {\n\tvar s = \"<arguments>\";\n\tfor (var i=index; i<obj.length; i++) {\n\t\ts += __flash__toXML(obj[i]);\n\t}\n\treturn s+\"</arguments>\";\n}\nfunction __flash__objectToXML(obj) {\n\tvar s = \"<object>\";\n\tfor (var prop in obj) {\n\t\ts += \"<property id=\\\"\" + prop + \"\\\">\" + __flash__toXML(obj[prop]) + \"</property>\";\n\t}\n\treturn s+\"</object>\";\n}\nfunction __flash__escapeXML(s) {\n\treturn s.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\").replace(/\'/g, \"&apos;\");\n}\nfunction __flash__toXML(value) {\n   var type = typeof(value);\n\tif (type == \"string\") {\n\t\treturn \"<string>\" + __flash__escapeXML(value) + \"</string>\";\n\t} else if (type == \"undefined\") {\n        return \"<undefined/>\";\n\t} else if (type == \"number\") {\n        return \"<number>\" + value + \"</number>\";\n\t} else if (value == null) {\n        return \"<null/>\";\n\t} else if (type == \"boolean\") {\n        return value ? \"<true/>\" : \"<false/>\";\n\t} else if (value instanceof Date) {\n        return \"<date>\" + value.getTime() + \"</date>\";\n   } else if (value instanceof Array) {\n       return __flash__arrayToXML(value);\n   } else if (type == \"object\") {\n       return __flash__objectToXML(value);\n   } else {\n\t    return \"<null/>\"; //???\n\t}\n}\n"
+                 );
+    *(undefined1 *)((long)param_1 + 0x435) = uVar1;
+  }
+  *pcVar3 = '\x01';
+  return;
+}
+
+ (GhidraScript)  
+undefined8 FUN_1000ad768(long *param_1,undefined8 param_2,char *param_3,long *param_4)
+
+{
+  undefined1 uVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  if (((param_3 == (char *)0x0) || (*param_3 == '\0')) ||
+     (iVar2 = (**(code **)(*param_4 + 0x10))(param_4,param_1,param_2), iVar2 == 0)) {
+    return 0;
+  }
+  uVar1 = *(undefined1 *)((long)param_1 + 0x435);
+  *(undefined1 *)((long)param_1 + 0x435) = 1;
+  uVar3 = (**(code **)(*param_1 + 0x1c8))(param_1);
+  uVar3 = FUN_10043aff4(uVar3,param_3);
+  *(undefined1 *)((long)param_1 + 0x435) = uVar1;
+  return uVar3;
+}
+
+ (GhidraScript)  
+void FUN_1000adb1c(long param_1,undefined8 param_2,long param_3)
+
+{
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  undefined8 uVar4;
+  uint uVar5;
+  uint uVar6;
+  long lVar7;
+  long lVar8;
+  undefined8 uVar9;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  local_38 = 2;
+  uVar9 = *(undefined8 *)(param_1 + 0x38);
+  uVar4 = FUN_10034f284(uVar9);
+  FUN_1002a5ff0(&local_38,uVar9,param_2,uVar4);
+  lVar8 = *(long *)(param_1 + 0x38);
+  uVar6 = *(uint *)(lVar8 + 0x340);
+  uVar5 = uVar6 + 1;
+  uVar2 = *(uint *)(lVar8 + 0x344);
+  if (uVar2 < uVar5) {
+    uVar6 = uVar5;
+    if (uVar5 < 0x81) {
+      uVar6 = 0x80;
+    }
+    uVar1 = uVar2 * 2;
+    if (uVar2 == 0 || uVar2 * 2 < uVar5) {
+      uVar1 = uVar6;
+    }
+    *(uint *)(lVar8 + 0x344) = uVar1;
+    FUN_10001dd60(lVar8 + 0x308);
+    uVar6 = *(uint *)(lVar8 + 0x340);
+    uVar5 = uVar6 + 1;
+  }
+  *(uint *)(lVar8 + 0x340) = uVar5;
+  *(undefined8 *)(*(long *)(lVar8 + 0x348) + (ulong)uVar6 * 8) = local_38;
+  iVar3 = FUN_10035bbe0(lVar8,0,*(undefined8 *)(param_3 + 0x60),"",1,0,
+                        *(undefined8 *)(param_3 + 0x50),0,0);
+  if (iVar3 != 0) {
+    FUN_1002b7bf4(lVar8,1);
+  }
+  local_40 = 2;
+  if (*(int *)(lVar8 + 0x340) != 0) {
+    uVar5 = *(int *)(lVar8 + 0x340) - 1;
+    *(uint *)(lVar8 + 0x340) = uVar5;
+    lVar7 = (ulong)uVar5 * 8;
+    local_40 = *(undefined8 *)(*(long *)(lVar8 + 0x348) + lVar7);
+    *(undefined8 *)(*(long *)(lVar8 + 0x348) + lVar7) = 2;
+  }
+  FUN_10035c614(lVar8,&local_40);
+  return;
+}
+
+ (GhidraScript)  
+void FUN_1000adc60(undefined8 *param_1)
+
+{
+  *param_1 = &DAT_100a6d1b0;
+  param_1[0xc] = 0;
+  FUN_1000ac6c8();
+  return;
+}
+
+ (GhidraScript)  
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/FileFormats/ghidra_scripts
+    /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/ghidra
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/8051/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/BSim/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Swift/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/PDB/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/BytePatterns/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/PyGhidra/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Base/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts (HeadlessAnalyzer)  
+INFO  Callers.java> CALLERS of 1000ad4e4: 2 (GhidraScript)  
+INFO  Callers.java>    ? from 100b84ace (GhidraScript)  
+INFO  Callers.java>    FUN_1000ab5dc@1000ab5dc from 1000ab624 (GhidraScript)  
+INFO  Callers.java> CALLERS of 1000ad768: 2 (GhidraScript)  
+INFO  Callers.java>    ? from 100b84ad4 (GhidraScript)  
+INFO  Callers.java>    FUN_1000aba40@1000aba40 from 1000abacc (GhidraScript)  
