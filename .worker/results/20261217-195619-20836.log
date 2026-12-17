@@ -1,0 +1,13 @@
+{'codes': '0x0000000000000001, 0x00007fff00000020', 'rawCodes': [1, 140733193388064], 'type': 'EXC_BAD_ACCESS', 'signal': 'SIGSEGV', 'subtype': 'KERN_INVALID_ADDRESS at 0x00007fff00000020'} {'flags': 0, 'code': 11, 'namespace': 'SIGNAL', 'indicator': 'Segmentation fault: 11', 'byProc': 'exc handler', 'byPid': 65652}
+libobjc.A.dylib 0x791c objc_retain
+libobjc.A.dylib 0xe434 objc_storeStrong
+Flash Player 0x2818 __pump_input_block_invoke
+core.bundle 0x4fefb8 None
+Flash Player 0x2234 pump_input
+Flash Player 0x109c __main_block_invoke_2
+Foundation 0x94f50 __NSFireTimer
+CoreFoundation 0x97398 __CFRUNLOOP_IS_CALLING_OUT_TO_A_TIMER_CALLBACK_FUNCTION__
+CoreFoundation 0x97090 __CFRunLoopDoTimer
+CoreFoundation 0x96c08 __CFRunLoopDoTimers
+CoreFoundation 0x7ccb8 __CFRunLoopRun
+CoreFoundation 0x14f508 _CFRunLoopRunSpecificWithOptions
