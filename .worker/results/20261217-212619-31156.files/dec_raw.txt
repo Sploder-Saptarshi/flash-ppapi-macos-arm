@@ -1,0 +1,197 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /Users/runner/Library/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /Users/runner/Library/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (1194 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+WARN  OS Truststore load failed: X509 trusted CA certificates not found (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (3086 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/FileFormats/ghidra_scripts
+    /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/ghidra
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/8051/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/BSim/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Swift/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/PDB/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/BytePatterns/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/PyGhidra/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Base/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: /Users/runner/gproj/fp (HeadlessAnalyzer)  
+INFO  Opening project: /Users/runner/gproj/fp (HeadlessProject)  
+INFO  REPORT: Processing project file: /core.bundle (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: Decomp.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/ghidra/Decomp.java (HeadlessAnalyzer)  
+INFO  Decomp.java> === FUN_10003272c @ 10003272c === (GhidraScript)  
+INFO  Decomp.java> 
+void FUN_10003272c(undefined8 *param_1)
+
+{
+  uint uVar1;
+  undefined8 uVar2;
+  ulong *puVar3;
+  ulong uVar4;
+  uint uVar5;
+  ulong uVar6;
+  double dVar7;
+  double dVar8;
+  
+  if (*(int *)(param_1 + 2) != 2) {
+    return;
+  }
+  uVar2 = *param_1;
+  puVar3 = (ulong *)param_1[3];
+  uVar4 = *puVar3;
+  uVar5 = (uint)uVar4 & 7;
+  uVar6 = uVar4;
+  if (uVar5 == 7) {
+    uVar5 = *(uint *)((uVar4 & 0xfffffffffffffff8) + 0x18);
+    uVar6 = (ulong)uVar5;
+    uVar5 = uVar5 & 7;
+  }
+  uVar1 = (uint)uVar6 & 0x1e;
+  if (uVar5 != 2) {
+    uVar1 = uVar5;
+  }
+  if (uVar1 < 2) {
+    uVar6 = uVar4 & 7;
+    if (uVar6 == 7) {
+      uVar4 = *(ulong *)((uVar4 & 0xfffffffffffffff8) + 0x18);
+      uVar6 = uVar4 & 7;
+    }
+    if (uVar6 == 0 || (double *)(uVar4 & 0xfffffffffffffff8) == (double *)0x0) {
+      dVar7 = (double)((long)uVar4 >> 3);
+    }
+    else {
+      dVar7 = *(double *)(uVar4 & 0xfffffffffffffff8);
+    }
+  }
+  else {
+    dVar7 = (double)FUN_10036f584(uVar2,puVar3,0);
+    uVar2 = *param_1;
+    puVar3 = (ulong *)param_1[3];
+  }
+  uVar4 = puVar3[1];
+  uVar5 = (uint)uVar4 & 7;
+  uVar6 = uVar4;
+  if (uVar5 == 7) {
+    uVar5 = *(uint *)((uVar4 & 0xfffffffffffffff8) + 0x18);
+    uVar6 = (ulong)uVar5;
+    uVar5 = uVar5 & 7;
+  }
+  uVar1 = (uint)uVar6 & 0x1e;
+  if (uVar5 != 2) {
+    uVar1 = uVar5;
+  }
+  if (uVar1 < 2) {
+    uVar6 = uVar4 & 7;
+    if (uVar6 == 7) {
+      uVar4 = *(ulong *)((uVar4 & 0xfffffffffffffff8) + 0x18);
+      uVar6 = uVar4 & 7;
+    }
+    if ((uVar6 == 0) || ((double *)(uVar4 & 0xfffffffffffffff8) == (double *)0x0)) {
+      dVar8 = (double)((long)uVar4 >> 3);
+    }
+    else {
+      dVar8 = *(double *)(uVar4 & 0xfffffffffffffff8);
+    }
+  }
+  else {
+    dVar8 = (double)FUN_10036f584(uVar2,puVar3 + 1,0);
+    uVar2 = *param_1;
+  }
+  FUN_100032554(uVar2,(int)dVar7,(int)dVar8,param_1[7] == 1,param_1 + 5);
+  return;
+}
+
+ (GhidraScript)  
+INFO  Decomp.java> === FUN_100032554 @ 100032554 === (GhidraScript)  
+INFO  Decomp.java> 
+void FUN_100032554(long param_1,int param_2,undefined4 param_3,int param_4,ulong *param_5)
+
+{
+  ulong uVar1;
+  int *piVar2;
+  ulong uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  ulong local_60;
+  long local_58;
+  
+  uVar5 = *(undefined8 *)(param_1 + 0x1230);
+  uVar1 = FUN_1000de3dc(uVar5,param_2,&local_58);
+  if ((uVar1 & 1) == 0) {
+    lVar4 = 0;
+    piVar2 = &DAT_100a69b48;
+    do {
+      if (*piVar2 == param_2) {
+        FUN_1000de224(uVar5,param_2,lVar4);
+        goto LAB_1000325fc;
+      }
+      lVar4 = lVar4 + 1;
+      piVar2 = piVar2 + 4;
+    } while (lVar4 != 0x49);
+    FUN_1000de224(uVar5,param_2,0xffffffffffffffff);
+  }
+  else {
+    lVar4 = local_58;
+    if (local_58 != -1) {
+LAB_1000325fc:
+      FUN_1002a66b8(param_5,param_1);
+      uVar1 = *param_5;
+      if ((~(uint)uVar1 & 7) == 0) {
+        uVar1 = *(ulong *)((uVar1 & 0xfffffffffffffff8) + 0x18);
+      }
+      uVar1 = uVar1 & 0xfffffffffffffff8;
+      if (uVar1 != 0) {
+        if (param_4 != 0) {
+          local_60 = 2;
+          FUN_1002a66b8(&local_60,param_1);
+          uVar3 = local_60;
+          if ((~(uint)local_60 & 7) == 0) {
+            uVar3 = *(ulong *)((local_60 & 0xfffffffffffffff8) + 0x18);
+          }
+          uVar3 = uVar3 & 0xfffffffffffffff8;
+          if (uVar3 != 0) {
+            uVar5 = FUN_10074b28c(uVar3);
+            FUN_10036699c(param_1,uVar5,param_1 + 0xc00,0);
+            if ((*(char *)(uVar3 + 0x61) != '\x14') &&
+               (*(long *)((*(ulong *)(uVar3 + 0x48) & 0xfffffffffffffffe) + 0x60) == 0)) {
+              FUN_10032c9cc(uVar3,param_1 + 0xc08,param_5,3);
+            }
+            FUN_10032c9cc(uVar1,param_1 + 0xbe8,&local_60,3);
+          }
+        }
+        FUN_100340aa8(uVar1,*(undefined8 *)(&DAT_100a69b50 + lVar4 * 0x10));
+        FUN_100340924(uVar1,param_3);
+        uVar5 = FUN_10074b28c(uVar1);
+        FUN_10036699c(param_1,uVar5,param_1 + 0xc28,1);
+      }
+    }
+  }
+  return;
+}
+
+ (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /core.bundle (HeadlessAnalyzer)  
