@@ -1,0 +1,23 @@
+== play cookies:
+[{"name":"PHPSESSID","value":"e39a2207e171b0997875ec6d7f9eee6a","domain":"www.sploder.net","path":"/","secure":false,"httpOnly":false,"hostOnly":true,"expires":0}]
+== ppg cookies:
+[{"name":"PHPSESSID","value":"2060213fa5df20488bddb91409101e5a","domain":"www.sploder.net","path":"/","secure":false,"httpOnly":false,"hostOnly":true,"expires":0}]
+== play ei:
+[shim] ei ifaces: instance_private=0x10f0c3870 var_deprecated=0x10f5eb828 flash_messageloop=0x10f0c4af8
+[shim] ei eval function __flash__arrayToXML(obj) {
+[shim] ei eval -> (null)
+[shim] ei eval try { __flash__toXML(window.top.location.href.toString()) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <string>https://www.sploder.net/games/play.php?&amp;s=113_1645</string>
+== ppg ei:
+[shim] ei ifaces: instance_private=0x10f383870 var_deprecated=0x10f8ab828 flash_messageloop=0x10f384af8
+[shim] ei eval function __flash__arrayToXML(obj) {
+[shim] ei eval -> (null)
+[shim] ei eval function __flash__arrayToXML(obj) {
+[shim] ei eval -> (null)
+[shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] TextureGenBridge constructed")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[shim] ei addcb scrollEvent -> ok
+[shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] Stage available in constructor, setting mainStage")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[shim] ei eval try { __flash__toXML(eval("\r		\r			function setupScrolling(objectID) {\r		    	\r		        var flashObject = document.getElementsByName(objectID)[0];\r		      
+[shim] ei eval -> <undefined/>
