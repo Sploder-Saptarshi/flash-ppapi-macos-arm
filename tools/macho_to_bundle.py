@@ -33,6 +33,7 @@ for i, _ in enumerate(HOOKS):
     b.patch_address(CAVE + 32 * i, list(code) + u32(adrp(16, pc, slot)) + u32(ldrx(16, 16, slot & 0xfff)) + u32(br(16)))
 b.patch_address(0x10043aff4, u32(bimm(0x14000000, 0x10043aff4, CAVE)) + u32(0xD503201F))        # _evalJS stub (mov x0,#0; ret) -> hook
 b.patch_address(0x1000accf0, u32(bimm(0x94000000, 0x1000accf0, CAVE + 32)))                      # blr host->callOut(xml) -> bl hook
+b.patch_address(0x1000ad854, u32(bimm(0x14000000, 0x1000ad854, CAVE + 32)))                      # AS3 call: tail 'br x2' (host vtable+0x440 callOut) -> callout hook (x0=host, x1=xml)
 b.patch_address(0x1000ad618, u32(bimm(0x94000000, 0x1000ad618, CAVE + 64)))                      # blr host->addCallback(name) -> bl hook
 b.patch_address(0x1000acc8c, u32(0x52800021))                                                   # ExternalInterface.available: mov w1,#0 -> #1
 

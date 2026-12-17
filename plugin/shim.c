@@ -100,8 +100,45 @@ static char *ei_exec(Inst *S, const char *js) {
   return out;
 }
 static const char *EI_HELPERS = "if(!window.__flash__addCallback){window.__flash__addCallback=function(i,n){i[n]=function(){return eval(i.CallFunction(\"<invoke name=\\\"\"+n+\"\\\" returntype=\\\"javascript\\\">\"+__flash__argumentsToXML(arguments,0)+\"</invoke>\"));};};window.__flash__removeCallback=function(i,n){i[n]=null;};}";
+
+#define JSSTR(...) #__VA_ARGS__
+/* AS3 callOut: the core hands us the <invoke> XML itself; decode, call the page function, encode the result */
+static const char *EI_INVOKE = JSSTR(
+(function(xml){
+  function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function enc(v){
+    if(v===null)return "<null/>"; if(v===undefined)return "<undefined/>";
+    switch(typeof v){case "number":return "<number>"+v+"</number>";case "string":return "<string>"+esc(v)+"</string>";case "boolean":return v?"<true/>":"<false/>";}
+    var o="",k;
+    if(Array.isArray(v)){for(k=0;k<v.length;k++)o+="<property id=\""+k+"\">"+enc(v[k])+"</property>";return "<array>"+o+"</array>";}
+    for(k in v){try{o+="<property id=\""+esc(k).replace(/"/g,"&quot;")+"\">"+enc(v[k])+"</property>";}catch(e){}}
+    return "<object>"+o+"</object>";
+  }
+  function dec(n){
+    switch(n.nodeName){
+      case "number":return Number(n.textContent);case "string":return n.textContent;case "true":return true;case "false":return false;
+      case "null":return null;case "undefined":return undefined;
+      case "array":{var a=[];for(var c=n.firstElementChild;c;c=c.nextElementSibling)a[Number(c.getAttribute("id"))]=dec(c.firstElementChild);return a;}
+      case "object":{var o={};for(var c=n.firstElementChild;c;c=c.nextElementSibling)o[c.getAttribute("id")]=dec(c.firstElementChild);return o;}
+    }
+    return undefined;
+  }
+  try{
+    var d=(new DOMParser()).parseFromString(xml,"text/xml").documentElement, name=d.getAttribute("name"), args=[];
+    var ae=d.getElementsByTagName("arguments")[0];
+    if(ae)for(var c=ae.firstElementChild;c;c=c.nextElementSibling)args.push(dec(c));
+    var parts=name.split("."), ctx=window, f=window;
+    for(var i=0;i<parts.length;i++){ctx=f;f=f[parts[i]];}
+    return enc(f.apply(ctx,args));
+  }catch(e){return "<undefined/>";}
+})
+);
 static char *ei_handle(Inst *S, uint32_t kind, const char *data) {
   if (kind == EIK_EVAL) { LOG("ei eval %.160s", data); char *r = ei_exec(S, data); LOG("ei eval -> %.160s", r ? r : "(null)"); return r; }
+  if (kind == EIK_CALLOUT) {
+    char *q = js_quote(data); size_t n = strlen(EI_INVOKE) + strlen(q) + 8; char *js = malloc(n);
+    snprintf(js, n, "%s(%s)", EI_INVOKE, q); char *r = ei_exec(S, js); LOG("ei callout %.160s -> %.160s", data, r ? r : "(null)"); free(q); free(js); return r;
+  }
   if (kind == EIK_OBJID) return S->objid[0] ? strdup(S->objid) : NULL;
   if (kind == EIK_ADDCB) {
     char *qn = js_quote(data), *qi = js_quote(S->objid); char js[4096];
