@@ -91,7 +91,9 @@ static void pump_input(void) {
       if (e.c == 2 && e.type != EV_MMOVE) et = e.type == EV_MDOWN ? NSEventTypeRightMouseDown : NSEventTypeRightMouseUp;
       if (e.type == EV_MDOWN) g_down = 1; if (e.type == EV_MUP) g_down = 0;
       NSEvent *ev = [NSEvent mouseEventWithType:et location:g_last modifierFlags:mods(e.d) timestamp:ts windowNumber:w.windowNumber context:nil eventNumber:0 clickCount:1 pressure:e.type == EV_MDOWN ? 1 : 0];
-      [w sendEvent:ev];
+      /* NSWindow's own dispatch swallows synthetic clicks in a headless app; call the core window's handlers directly */
+      switch (et) { case NSEventTypeLeftMouseDown: [w mouseDown:ev]; break; case NSEventTypeLeftMouseUp: [w mouseUp:ev]; break; case NSEventTypeLeftMouseDragged: [w mouseDragged:ev]; break;
+        case NSEventTypeRightMouseDown: [w rightMouseDown:ev]; break; case NSEventTypeRightMouseUp: [w rightMouseUp:ev]; break; default: [w sendEvent:ev]; }
     } else if (e.type == EV_WHEEL) {
       CGEventRef c = CGEventCreateScrollWheelEvent(NULL, kCGScrollEventUnitLine, 2, (int)(e.b / 100), (int)(e.a / 100));
       NSEvent *ev = [NSEvent eventWithCGEvent:c]; CFRelease(c); [w sendEvent:ev];
