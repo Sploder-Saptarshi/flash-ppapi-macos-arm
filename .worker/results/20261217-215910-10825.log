@@ -1,0 +1,8 @@
+== play cookies:
+[{"name":"PHPSESSID","value":"b3d9a313a11018dab49251c21014ed1c","domain":"www.sploder.net","path":"/","secure":false,"httpOnly":false,"hostOnly":true,"expires":0}]
+== ppg cookies:
+[{"name":"PHPSESSID","value":"d3f1a1cc5449c225f0280858d9499b2e","domain":"www.sploder.net","path":"/","secure":false,"httpOnly":false,"hostOnly":true,"expires":0}]
+== play ei:
+[shim] ei ifaces: instance_private=0x10ec3b870 var_deprecated=0x10f163828 flash_messageloop=0x10ec3caf8
+== ppg ei:
+[shim] ei ifaces: instance_private=0x10eb17870 var_deprecated=0x10f03f828 flash_messageloop=0x10eb18af8

@@ -1,0 +1,95 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:89324) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] Deprecated API for given entry type.
+[89324:1217/215938.141219:INFO:CONSOLE(1)] "Deprecated API for given entry type.", source: https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 (1)
+[shim] ei ifaces: instance_private=0x10ec3b870 var_deprecated=0x10f163828 flash_messageloop=0x10ec3caf8
+[shim] url_util=0x10ec3ce60 var=0x10edf4748
+[shim] init core=0x10efc5fe0 g2d=0x10ec3b430 img=0x10ec3b5e8 inst=0x10ec3b888 view=0x10ec3c4f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=-1151046503 src=(null) flashvars=(null)
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInstanceObject inst=-1151046503 S=0x0 vdep=0x10f163828
+[shim] DidCreate inst=2021960101 src=/swf/contest.swf flashvars=g=1645
+[shim] resolved url=https://www.sploder.net/swf/contest.swf?g=1645
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] GetInstanceObject inst=2021960101 S=0x144834800 vdep=0x10f163828
+[shim] broker connect result=0
+[shim] DidCreate inst=-1229154511 src=/swf/game2.swf flashvars=s=113_1645&nu=1&beta_version=20&onsplodercom=true&modified=1787009677
+[shim] resolved url=https://www.sploder.net/swf/game2.swf?s=113_1645&nu=1&beta_version=20&onsplodercom=true&modified=1787009677
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] GetInstanceObject inst=-1229154511 S=0x145009c00 vdep=0x10f163828
+[shim] broker connect result=0
+[shim] DidCreate inst=497850101 src=/swf/events7.swf flashvars=PHPSESSID=
+[shim] resolved url=https://www.sploder.net/swf/events7.swf?PHPSESSID=
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] GetInstanceObject inst=497850101 S=0x14381f200 vdep=0x10f163828
+[shim] broker connect result=0
+[shim] view inst=2021960101 150x30
+[shim] view inst=-1229154511 640x480
+[shim] view inst=497850101 260x480
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[89324:1217/215938.370464:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] FPS inst=2021960101 mode=1 core=2.5 delivered=2.5 create=0.06ms copy=0.01ms flushlat=105.0ms
+[shim] FPS inst=497850101 mode=1 core=4.0 delivered=4.0 create=0.21ms copy=0.05ms flushlat=74.8ms
+[shim] FPS inst=-1229154511 mode=1 core=6.9 delivered=6.9 create=0.02ms copy=0.08ms flushlat=72.6ms
+[shim] FPS inst=2021960101 mode=1 core=2142939542.2 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=497850101 mode=1 core=0.5 delivered=4.5 create=0.00ms copy=0.04ms flushlat=19.0ms
+[shim] FPS inst=-1229154511 mode=1 core=0.0 delivered=7.0 create=0.00ms copy=0.09ms flushlat=45.1ms
+[shim] FPS inst=2021960101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=497850101 mode=1 core=2144601299.4 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1229154511 mode=1 core=9.0 delivered=16.0 create=0.00ms copy=0.10ms flushlat=30.7ms
+[shim] FPS inst=2021960101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=497850101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1229154511 mode=1 core=2146450126.3 delivered=10.0 create=0.00ms copy=0.16ms flushlat=60.1ms
+[shim] FPS inst=2021960101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=497850101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1229154511 mode=1 core=2.5 delivered=12.4 create=0.00ms copy=0.07ms flushlat=58.8ms
+[shim] FPS inst=2021960101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=497850101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1229154511 mode=1 core=2138755385.8 delivered=11.0 create=0.00ms copy=0.12ms flushlat=82.1ms
+[shim] FPS inst=2021960101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=497850101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1229154511 mode=1 core=3.0 delivered=14.0 create=0.00ms copy=0.07ms flushlat=42.8ms
+[shim] FPS inst=2021960101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=497850101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1229154511 mode=1 core=2144030686.1 delivered=13.5 create=0.00ms copy=0.08ms flushlat=56.2ms
+[shim] FPS inst=2021960101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=497850101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1229154511 mode=1 core=1.5 delivered=15.0 create=0.00ms copy=0.07ms flushlat=57.2ms
+[shim] FPS inst=497850101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1229154511 mode=1 core=2133901363.8 delivered=12.9 create=0.00ms copy=0.19ms flushlat=59.1ms
+[shim] FPS inst=2021960101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=497850101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1229154511 mode=1 core=3.5 delivered=16.5 create=0.00ms copy=0.10ms flushlat=53.3ms
+[shim] FPS inst=2021960101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=497850101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1229154511 mode=1 core=2139682362.1 delivered=12.5 create=0.00ms copy=0.12ms flushlat=66.9ms
+[shim] FPS inst=2021960101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=497850101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1229154511 mode=1 core=4.4 delivered=16.8 create=0.00ms copy=0.10ms flushlat=39.6ms
+[shim] FPS inst=2021960101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=497850101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1229154511 mode=1 core=2142860421.1 delivered=11.5 create=0.00ms copy=0.07ms flushlat=64.6ms
+[shim] FPS inst=2021960101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] view inst=497850101 260x480
+[shim] view inst=2021960101 150x30
+[shim] view inst=-1229154511 640x480

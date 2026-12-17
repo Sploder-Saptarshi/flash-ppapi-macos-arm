@@ -1,0 +1,488 @@
+<html xmlns="http://www.w3.org/1999/xhtml"><head>
+    <link rel="stylesheet" type="text/css" href="/css/sploder_v2p22.min.css">
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/swfobject/2.2/swfobject.js"></script><title>Sploder</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta http-equiv="expires" content="0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="description" content="Free game creators, graphics and games created and shared by an energetic community of talented game makers and players. Make your own games using our platformer game maker, physics puzzle game maker, retro arcade creator and more.">
+<meta name="robots" content="follow">
+
+<script src="/includes/music.js"></script><link rel="stylesheet" href="/css/addressbar.css" type="text/css">
+<link rel="stylesheet" type="text/css" href="/css/scrollbar.css">
+<link rel="canonical" href="/">
+<link rel="alternate nofollow" type="application/rss+xml" title="RSS" href="/gamefeed.php">
+<link href="https://fonts.googleapis.com/css?family=Raleway:800,700,500" rel="stylesheet" type="text/css">
+
+<script type="text/javascript">
+var userid = "demo";
+
+var page_start_time = (new Date()).getTime();
+
+
+
+var popUpWin = 0;
+
+function popUpWindow(URLStr, left, top, width, height)
+
+{
+
+
+
+    if (popUpWin)
+
+    {
+
+        if (!popUpWin.closed) popUpWin.close();
+
+    }
+
+    popUpWin = open(URLStr, '_blank',
+        'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=' +
+        width + ',height=' + height + ',left=' + left + ', top=' + top + ',screenX=' + left + ',screenY=' +
+        top + '');
+
+}
+
+
+function getPhotos() {
+
+    //popUpWindow("php/uploadform.php?PHPSESSID=", Math.floor(screen.width / 2) - 275, Math.floor(screen.height / 2) -
+    //    225, 550, 450);
+
+}
+
+
+
+function launchHelp() {
+
+    popUpWindow("help_inline.php?&inLauncher=1", Math.floor(screen.width / 2) - 275, Math.floor(screen.height / 2) -
+        225, 550, 450);
+
+}
+
+
+
+function playMovie(movieID, userID, creationDate, wide) {
+
+    if ((wide == null) | (wide < 660)) {
+
+        wide = 660;
+
+    } else if (wide > screen.width) {
+
+        wide = screen.width - 20;
+
+    }
+
+    popUpWindow("/php/player.php?m=" + movieID + "&u=" + userID + "&c=" + creationDate, Math.floor(screen
+        .width / 2) - (wide / 2), Math.floor(screen.height / 2) - 200, wide, 400);
+
+}
+
+
+
+function playPubMovie(pubkey, wide) {
+
+    if ((wide == null) | (wide < 660)) {
+
+        wide = 660;
+
+    } else if (wide > screen.width) {
+
+        wide = screen.width - 20;
+
+    }
+
+    popUpWindow("publish.php?s=" + pubkey + "#kickdown", Math.floor(screen.width / 2) - (wide / 2), Math
+        .floor(screen.height / 2) - 270, wide, 540);
+
+}
+
+
+
+function updateMovie(value) {
+
+    var InternetExplorer = navigator.appName.indexOf("Microsoft") != -1;
+
+    if (InternetExplorer) {
+
+        document.creator.SetVariable("/browsermanager:callvalue", value);
+
+        document.creator.TPlay("browsermanager");
+
+    } else {
+
+        document.creator.SetVariable("/browsermanager:callvalue", value);
+
+        document.creator.TPlay("browsermanager");
+
+    }
+
+}
+
+var flashvars = {
+    v: "15",
+    copyaction: "false",
+        PHPSESSID: "demo",
+    userid: "demo",
+    username: "demo",
+    creationdate: "20070102003743"
+
+    };
+
+var params = {
+    menu: "false",
+    quality: "high",
+    scale: "noscale",
+    salign: "tl",
+    bgcolor: "#333333",
+    base: ""
+};
+    var attributes = {
+    v: "1"
+    };
+
+    // Ensure ExternalInterface is allowed and wmode is opaque for HTML overlay
+    params.allowScriptAccess = "always";
+    params.wmode = "opaque";
+
+    swfobject.embedSWF("../swf/creator5_b22.swf", "flashcontent", "860", "600", "10.2", "/swfobject/expressInstall.swf",
+    flashvars, params);
+
+    </script><style type="text/css" media="screen">#flashcontent {visibility:hidden}</style>
+    <script type="text/javascript">window.rpcinfo = "Making a Physics Puzzle Game";</script>
+    <script>
+    </script>
+    <script>
+    // --- Ruffle Texture Bridge (on parent page, same as PhysicsLoader.js) ---
+    var _textureBridgeReady = false;
+    var _textureBridgeCallbacks = [];
+
+    function initTextureBridge() {
+      if (window.__textureBridge) return;
+
+      var bridge = {
+        ready: false,
+        _swfElement: null,
+        _pending: [],
+        bridgeCount: 0,
+        localCount: 0
+      };
+
+      bridge.renderTexture = function(jsonAttribs) {
+        bridge.bridgeCount++;
+        if (!bridge.ready || !bridge._swfElement) {
+          return JSON.stringify({ error: "Bridge not ready" });
+        }
+        try {
+          return bridge._swfElement.renderTexture(jsonAttribs);
+        } catch (e) {
+          return JSON.stringify({ error: String(e) });
+        }
+      };
+
+      bridge.onBridgeReady = function() {
+        bridge.ready = true;
+        _textureBridgeReady = true;
+        for (var i = 0; i < _textureBridgeCallbacks.length; i++) {
+          try { _textureBridgeCallbacks[i](); } catch(e) {}
+        }
+        _textureBridgeCallbacks = [];
+      };
+
+      bridge.onTextureReady = function(callbackId, result) {};
+      bridge.onTextureError = function(callbackId, errorMsg) {};
+
+      window.__textureBridge = bridge;
+
+      var container = document.createElement("div");
+      container.id = "ruffle-texture-bridge-container";
+      container.style.cssText = "position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;";
+      document.body.appendChild(container);
+
+      var swfHtml = '<embed id="TextureGenBridge" src="/swf/TextureGenBridge.swf" width="1" height="1" allowScriptAccess="always" wmode="transparent" type="application/x-shockwave-flash"></embed>';
+      container.innerHTML = swfHtml;
+
+      var pollCount = 0;
+      var pollInterval = setInterval(function() {
+        pollCount++;
+        var swfEl = document.getElementById("TextureGenBridge");
+        if (swfEl) {
+          bridge._swfElement = swfEl;
+        }
+        if (pollCount > 200) {
+          clearInterval(pollInterval);
+        }
+      }, 100);
+    }
+
+    function ensureTextureBridgeReady(callback) {
+      if (window.__textureBridge && window.__textureBridge.ready) {
+        callback();
+      } else {
+        _textureBridgeCallbacks.push(callback);
+      }
+    }
+
+    // ---- HTML5 Test Mode ----
+    // Preload iframe created on page load — hidden until first "Test"
+    var _testOverlay = null;
+    var _testIframe = null;
+    var _testCreatorContainer = null;
+
+    // End-test handler
+    window.__sploderEndTest = function() {
+      if (_testIframe && _testIframe.contentWindow.__sploderStopTest) {
+        try { _testIframe.contentWindow.__sploderStopTest(); } catch (_) {}
+      }
+      if (_testOverlay) _testOverlay.style.display = "none";
+    };
+
+    function createTestIframe() {
+      if (_testIframe) return;
+
+      _testCreatorContainer = document.getElementById("creatorcontainer");
+      if (!_testCreatorContainer) _testCreatorContainer = document.body;
+      _testCreatorContainer.style.position = "relative";
+
+      _testOverlay = document.createElement("div");
+      _testOverlay.id = "html5-test-overlay";
+      _testOverlay.style.cssText = "position:absolute;top:90px;left:180px;width:640px;height:480px;z-index:99999;display:none;";
+
+      _testIframe = document.createElement("iframe");
+      _testIframe.id = "html5-test-iframe";
+      _testIframe.style.cssText = "width:640px;height:480px;border:none;display:block;";
+
+      _testIframe.srcdoc = [
+        '<!DOCTYPE html><html><head>',
+        '<base href="/make/physics/">',
+        '<style>',
+        'body{margin:0;overflow:hidden;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;}',
+        '#game-container{width:640px;height:480px;position:relative;}',
+        '#html5-preloader{position:absolute;top:0;left:0;width:640px;height:480px;background:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:Arial,sans-serif;z-index:10;}',
+        '#html5-load-label{color:#666;font-size:14px;margin-bottom:20px;}',
+        '#html5-progress{width:200px;border:1px solid #262626;border-radius:2px;padding:2px;background:#000;overflow:hidden;}',
+        '#html5-load-bar{width:0%;height:3px;background:#ff00cc;}',
+
+        '</style></head><body>',
+
+        '<div style="position:relative;width:640px;height:480px;">',
+        '<div id="html5-preloader" style="display:none;"><div id="html5-load-label">Loading</div><div id="html5-progress"><div id="html5-load-bar"></div></div></div>',
+        '<div id="game-container"></div>',
+        '</div>',
+        '<script>',
+        'try {',
+        '  var _b = parent.__textureBridge;',
+        '  if (_b && typeof _b.renderTexture === "function") {',
+        '    window.__ruffleBridge = _b;',
+        '  }',
+        '} catch(e) {}',
+        '<\/script>',
+        '<script>',
+        'window.__sploderTestMode = true;',
+        'window.__sploderPreloadMode = true;',
+        'window.__flashvars = {};',
+        'window.__sploderPreloaderUpdate=function(p,lbl){var pb=document.getElementById("html5-load-bar");if(pb)pb.style.width=Math.round(p*100)+"%";if(typeof lbl==="string"){var l=document.getElementById("html5-load-label");if(l)l.textContent=lbl;}else if(p>=1){var l=document.getElementById("html5-load-label");if(l)l.textContent="Building UI";}};',
+        'window.__sploderPreloaderDone=function(){var po=document.getElementById("html5-preloader");if(po){po.style.transition="opacity 0.5s";po.style.opacity="0";setTimeout(function(){po.style.display="none";},600);}};',
+        '<\/script>',
+        '<script src="/make/physics/lib/nape.js"><\/script>',
+        '<script type="module" src="/make/physics/dist/bundle.js"><\/script>',
+
+        '</body></html>'
+      ].join('\n');
+
+      _testOverlay.appendChild(_testIframe);
+      _testCreatorContainer.appendChild(_testOverlay);
+    }
+
+    // Called by AS3 creator via ExternalInterface when "Test" button is pressed
+    window.onCreatorTest = function(xmlData) {
+      if (!_testIframe) createTestIframe();
+      _testOverlay.style.display = "block";
+
+      if (_testIframe.contentWindow.__sploderReadyForTest) {
+        _testIframe.contentWindow.__sploderStartTest(xmlData);
+      } else {
+        _testIframe.contentWindow.__sploderTestLevelData = xmlData;
+      }
+
+      // Shift keyboard focus to the iframe so game input works immediately
+      try { _testIframe.contentWindow.focus(); } catch (_) {}
+      try { _testIframe.focus(); } catch (_) {}
+    };
+
+    // Create iframe early on page load so engine preloads while user edits
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() {
+        initTextureBridge();
+        createTestIframe();
+      });
+    } else {
+      initTextureBridge();
+      createTestIframe();
+    }
+    </script>
+
+
+
+</head>
+
+<body id="creator" class="physics"><div class="topnav">
+
+    <div class="search-container">
+        <form action="/php/url.php" method="post">
+                        <input class="urlmessage" style="" type="text" value="https://www.sploder.net/make/ppg.php" name="url">
+            <input style="" value="https://www.sploder.net/make/ppg.php?" type="hidden" name="back">
+                        
+        </form>
+        <br><br><br>
+    </div>
+</div>
+
+
+
+    
+<div id="main" style="width:980px;">
+    <div id="header">
+        <div id="title">
+            <h1><a href="/" title="Sploder"><img src="/chrome/logo.png"><span class="hide">Games at Sploder</span></a></h1>
+        </div>
+        <div id="tools">            <ul>
+
+                <li id="parentslink">
+
+
+
+                </li>
+
+                <li>
+                    <a href="/accounts/login.php">Log in</a>
+
+                </li>
+                <li id="signup">
+
+                    |&nbsp; <a target="_blank" href="/accounts/register.php">Sign up</a>
+
+                </li>
+
+            </ul>
+                            </div>
+        <ul id="topnav">
+            <li id="nav1"><a href="/games/featured.php">Play Games</a></li>
+            <li id="nav2"><a href="/make/index.php">Make a Game</a></li>
+            <li id="nav3"><a href="/games/challenges.php">Challenges</a></li>
+            <li id="nav4"><a href="/games/members.php">Members</a></li>
+            <li id="nav5"><a href="/games/contest.php">Contest</a></li>
+        </ul>
+    </div>
+    <div style="margin: auto; text-align: center;">
+        <!-- Sploder Home Page Top Banner -->
+    </div><br>
+    <div id="page">
+        <div id="subnav">
+    <ul class="nav_games">
+        <li><a href="/">Home</a></li>
+        <li><a href="/games/featured.php">Featured</a></li> 
+					<!--<li><a href="/games/boosts/">Boosts</a></li> -->
+        <li><a href="/games/newest.php">Newest</a></li>
+        <li><a href="/games/reviews.php">Reviews</a></li>
+        <!--<li><a href="/games/reviews/">Reviews</a></li>
+					<li><a href="/games/tournaments/">Tournaments</a></li> -->
+        <li><a href="/graphics/">Graphics</a></li>
+        <!--
+					<li><a href="/games/favorites/">Favorites</a></li>
+					<li><a href="/games/web/">Web</a></li> -->
+        <li><a href="/games/tags.php">Tags</a></li>
+        <!-- <li><a href="/games/epic/">The EGL</a></li> -->
+        <li><a href="/games/search.php">Search</a></li>
+    </ul>
+    <ul class="nav_members">
+        <li><a href="/">Home</a></li>
+        <li><a href="/members/all.php">Member List</a></li>
+        <!-- <li><a href="/games/groups/">Groups</a></li> -->
+        <li><a href="/staff.php">Staff</a></li>
+        <!-- <li><a href="/members/contest/">Member of the Day</a></li>
+					<li><a href="/members/hall-of-fame/">Hall of Fame</a></li> -->
+        <li><a href="/messages/">Latest Comments</a></li>
+    </ul>
+    <ul class="nav_creators">
+        <li><a href="/">Home</a></li>
+        <li><a href="/make/arcade.php">Arcade Creator</a></li>
+        <li><a href="/make/plat.php">Platformer Creator</a></li>
+        <li><a href="/make/ppg.php">Physics Creator</a></li>
+        <li><a href="/make/graphics.php">Graphics Editor</a></li>
+        <li><a href="/make/shooter.php">Classic Creator</a></li>
+        <li><a href="/make/algo.php">3d Adventure Creator</a></li>
+        <li><a href="https://sploder.com" target="_blank">The New Sploder.com</a></li>
+    </ul>
+</div>
+
+        <div id="content">
+            <h3>Physics Puzzle Game Maker</h3>
+            <div id="creatorcontainer" style="height: 600px; width: 860px; position: relative;">
+                <object type="application/x-shockwave-flash" data="../swf/creator5_b22.swf" width="860" height="600" id="flashcontent" style="visibility: visible;"><param name="menu" value="false"><param name="quality" value="high"><param name="scale" value="noscale"><param name="salign" value="tl"><param name="bgcolor" value="#333333"><param name="base" value=""><param name="allowScriptAccess" value="always"><param name="wmode" value="opaque"><param name="flashvars" value="v=15&amp;copyaction=false&amp;PHPSESSID=demo&amp;userid=demo&amp;username=demo&amp;creationdate=20070102003743"></object>
+            <div id="html5-test-overlay" style="position: absolute; top: 90px; left: 180px; width: 640px; height: 480px; z-index: 99999; display: none;"><iframe id="html5-test-iframe" srcdoc="<!DOCTYPE html><html><head>
+<base href=&quot;/make/physics/&quot;>
+<style>
+body{margin:0;overflow:hidden;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;}
+#game-container{width:640px;height:480px;position:relative;}
+#html5-preloader{position:absolute;top:0;left:0;width:640px;height:480px;background:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:Arial,sans-serif;z-index:10;}
+#html5-load-label{color:#666;font-size:14px;margin-bottom:20px;}
+#html5-progress{width:200px;border:1px solid #262626;border-radius:2px;padding:2px;background:#000;overflow:hidden;}
+#html5-load-bar{width:0%;height:3px;background:#ff00cc;}
+</style></head><body>
+<div style=&quot;position:relative;width:640px;height:480px;&quot;>
+<div id=&quot;html5-preloader&quot; style=&quot;display:none;&quot;><div id=&quot;html5-load-label&quot;>Loading</div><div id=&quot;html5-progress&quot;><div id=&quot;html5-load-bar&quot;></div></div></div>
+<div id=&quot;game-container&quot;></div>
+</div>
+<script>
+try {
+  var _b = parent.__textureBridge;
+  if (_b &amp;&amp; typeof _b.renderTexture === &quot;function&quot;) {
+    window.__ruffleBridge = _b;
+  }
+} catch(e) {}
+</script>
+<script>
+window.__sploderTestMode = true;
+window.__sploderPreloadMode = true;
+window.__flashvars = {};
+window.__sploderPreloaderUpdate=function(p,lbl){var pb=document.getElementById(&quot;html5-load-bar&quot;);if(pb)pb.style.width=Math.round(p*100)+&quot;%&quot;;if(typeof lbl===&quot;string&quot;){var l=document.getElementById(&quot;html5-load-label&quot;);if(l)l.textContent=lbl;}else if(p>=1){var l=document.getElementById(&quot;html5-load-label&quot;);if(l)l.textContent=&quot;Building UI&quot;;}};
+window.__sploderPreloaderDone=function(){var po=document.getElementById(&quot;html5-preloader&quot;);if(po){po.style.transition=&quot;opacity 0.5s&quot;;po.style.opacity=&quot;0&quot;;setTimeout(function(){po.style.display=&quot;none&quot;;},600);}};
+</script>
+<script src=&quot;/make/physics/lib/nape.js&quot;></script>
+<script type=&quot;module&quot; src=&quot;/make/physics/dist/bundle.js&quot;></script>
+</body></html>" style="width: 640px; height: 480px; border: none; display: block;"></iframe></div></div>
+
+            <div class="spacer">&nbsp;</div>
+        </div>
+        <div id="sidebar">
+            <br><br><br>
+            <div class="spacer">&nbsp;</div>
+        </div>
+        <div class="spacer">&nbsp;</div>
+        <div id="footer">
+
+    <div class="spacer">&nbsp;</div>
+</div>
+<div class="spacer">&nbsp;</div>
+</div>
+</div>
+<div id="bottomnav">
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/legal/termsofservice.php">Terms of Service</a></li>
+        <li><a href="/credits.php">Credits</a></li>
+        <li><a href="/legal/privacypolicy.php">Privacy Policy</a></li>
+        <li><a href="https://discord.com/invite/cHGz362sdC/" target="_blank">Discord</a></li>
+    </ul><br><br><i>We are not affiliated with Sploder.com | All assets are the property of neurofuzzy<br>Backend Copyright © 2026 Saptarshi
+    </i>
+    <div style="position: fixed; right: 0.7vw; bottom: 0.7vw; font-size: 0.8vw; opacity: 50%; z-index: 1000; text-align: right; cursor: default; user-select: none;">
+    <span title="Page Execution Time">0.000s</span><br>
+    <span title="Peak Memory Usage">0.46 MB</span><br>
+    <span title="Version">stable v1.4</span>
+</div></div><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;9f9371d9424141fbaeffbf7c1305a4ac&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+
+<div id="ruffle-texture-bridge-container" style="position: absolute; left: -9999px; top: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none;"><embed id="TextureGenBridge" src="/swf/TextureGenBridge.swf" width="1" height="1" allowscriptaccess="always" wmode="transparent" type="application/x-shockwave-flash"></div></body></html>
