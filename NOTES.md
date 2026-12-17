@@ -150,3 +150,15 @@ then hook 14,100 (true), 14,1 (objectID), 14,2 addCallback, 14,4 callOut(xml)->x
 creator5_b22.swf (ppg editor: ScrollHelper, Creator.endCreatorTest) and TextureGenBridge.swf call
 `ExternalInterface.available/addCallback/call/objectID`; contest/events7/game2 do not. It is
 guarded by `available`, so the editor runs but without JS<->AS features.
+
+## ExternalInterface (native, no Rosetta) — implemented
+
+Core (Ghidra vmaddrs, base 0x100000000) is patched by `tools/macho_to_bundle.py` at conversion time:
+- Class 14 native dispatcher `FUN_1000acbc0` (ASnative table 0x100a69b48): 0 `_initJS`, 2 `_addCallback`, 3 `_evalJS` (→ browser-eval stub `FUN_10043aff4`), 4 `_callOut` (host vtable +0x440), `available` accessor (default case).
+- `available` → true (`mov w1,#1` @0x1000acc8c).
+- Script-access gate `FUN_100377820` (page-domain/sandbox check, always false for standalone) bypassed at its EI call sites (`mov x0,#1`), plus wrapper `FUN_1000ad588`.
+- Hooks via a 32-byte-stride trampoline cave at 0x100002000 (zero slack after load commands) jumping through pointers stored by the host into unused zero-fill at 0x100b76000: evalJS stub, callOut call-site (0x1000accf0), addCallback notify (0x1000ad618, passes player/node).
+- Host (`host/host.m`): hooks block on `shm->ei` (EiBox) until the plugin answers; page→AS calls are run on the core thread (flush hook / while waiting) by walking the AS2 callback list (`FUN_10037b82c(player)+0x10`, next +0x58, name +0x40) and calling node vtable[3](node, xml, node).
+- Shim: EVAL → `PPB_Instance_Private::ExecuteScript`; ADDCB → defines `__flash__addCallback` and installs `embed[name]` that calls `embed.CallFunction(xml)` (scriptable instance object from `PPP_Instance_Private::GetInstanceObject`, `PPB_Var_Deprecated` + `PPP_Class_Deprecated`). Direct mode polls shm; broker mode forwards M_EI_REQ/RSP/IN/INRSP (20–23) and uses `PPB_Flash_MessageLoop` for the synchronous page→AS call.
+- Verified on the Apple Silicon runner (Electron 11.5.0 arm64): `tests/ei.sh` (direct) and `tests/ei_sandbox.sh` (Chromium sandbox + autostarted broker): `ExternalInterface.call("hello",42)` → page returns 43; `addCallback("fromJS")` → `embed.fromJS(7)` returns 14.
+- Not yet: `_objectID` (returns undefined), AS3 EI path (FUN_1000ac1dc/ad7f4) untested, `callOut` XML fallback (returns null).
