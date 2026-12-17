@@ -1,0 +1,16 @@
+== base []
+FPS inst=1668857 mode=1 core=52.1 delivered=11.8 create=0.00ms copy=0.13ms flushlat=66.9ms
+FPS inst=1668857 mode=1 core=50.9 delivered=14.5 create=0.00ms copy=0.11ms flushlat=62.7ms
+FPS inst=1668857 mode=1 core=45.6 delivered=12.9 create=0.00ms copy=0.11ms flushlat=64.4ms
+== novsync [--disable-frame-rate-limit --disable-gpu-vsync]
+FPS inst=263150201 mode=1 core=57.9 delivered=39.9 create=0.00ms copy=0.12ms flushlat=2.2ms
+FPS inst=263150201 mode=1 core=53.4 delivered=33.5 create=0.00ms copy=0.12ms flushlat=2.0ms
+FPS inst=263150201 mode=1 core=55.0 delivered=40.5 create=0.00ms copy=0.11ms flushlat=2.2ms
+== nogpu [--disable-gpu --disable-software-rasterizer]
+FPS inst=-985900891 mode=1 core=50.1 delivered=10.4 create=0.00ms copy=0.07ms flushlat=86.1ms
+FPS inst=-985900891 mode=1 core=47.4 delivered=11.0 create=0.00ms copy=0.08ms flushlat=75.1ms
+FPS inst=-985900891 mode=1 core=50.4 delivered=18.0 create=0.00ms copy=0.10ms flushlat=42.7ms
+== gpuras [--enable-gpu-rasterization --ignore-gpu-blocklist]
+FPS inst=-1307945299 mode=1 core=51.9 delivered=12.5 create=0.00ms copy=0.13ms flushlat=79.2ms
+FPS inst=-1307945299 mode=1 core=50.9 delivered=13.5 create=0.00ms copy=0.12ms flushlat=69.0ms
+FPS inst=-1307945299 mode=1 core=44.4 delivered=14.5 create=0.00ms copy=0.09ms flushlat=52.1ms
