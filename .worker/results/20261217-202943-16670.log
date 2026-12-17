@@ -1,0 +1,12 @@
+  File "/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/abcscan.py", line 60, in <module>
+    r,strs,mn,methods=parse(c)
+                      ~~~~~^^^
+  File "/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/abcscan.py", line 30, in parse
+    l=r.u30(); strs.append(d[r.p:r.p+l].decode('utf8','replace')); r.p+=l
+  File "/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/abcscan.py", line 17, in u30
+    b=s.d[s.p]; s.p+=1; v|=(b&0x7f)<<sh; sh+=7
+      ~~~^^^^^
+IndexError: index out of range
+callOut file off 0x95559b
+header cands ['0x8ececc']
+0x8ececc parse fail index out of range
