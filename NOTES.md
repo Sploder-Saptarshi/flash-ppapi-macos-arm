@@ -162,3 +162,7 @@ Core (Ghidra vmaddrs, base 0x100000000) is patched by `tools/macho_to_bundle.py`
 - Shim: EVAL → `PPB_Instance_Private::ExecuteScript`; ADDCB → defines `__flash__addCallback` and installs `embed[name]` that calls `embed.CallFunction(xml)` (scriptable instance object from `PPP_Instance_Private::GetInstanceObject`, `PPB_Var_Deprecated` + `PPP_Class_Deprecated`). Direct mode polls shm; broker mode forwards M_EI_REQ/RSP/IN/INRSP (20–23) and uses `PPB_Flash_MessageLoop` for the synchronous page→AS call.
 - Verified on the Apple Silicon runner (Electron 11.5.0 arm64): `tests/ei.sh` (direct) and `tests/ei_sandbox.sh` (Chromium sandbox + autostarted broker): `ExternalInterface.call("hello",42)` → page returns 43; `addCallback("fromJS")` → `embed.fromJS(7)` returns 14.
 - Not yet: `_objectID` (returns undefined), AS3 EI path (FUN_1000ac1dc/ad7f4) untested, `callOut` XML fallback (returns null).
+
+### Top-level .swf document (checked)
+Opening a .swf directly in Electron 11 creates the instance via DidCreate (src = the file) and the shim plays it, but Chromium's plugin-document embed is laid out 1000x150 (window width × default 150px height) — the same layout the original x86 PPAPI Flash gets in this Chromium, so it is host-page CSS, not a shim gap. Embedders that want full-window: `webContents.insertCSS('embed{height:100vh!important}')`.
+Test hygiene: `tests/electron_shim.sh` now disables the macOS crash dialog (stale "Flash Player quit unexpectedly" dialogs from earlier crashes covered screenshots).
