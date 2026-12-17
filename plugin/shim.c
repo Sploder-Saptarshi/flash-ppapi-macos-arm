@@ -19,6 +19,8 @@
 #include "ppapi/c/ppb_image_data.h"
 #include "ppapi/c/ppb_instance.h"
 #include "ppapi/c/ppb_view.h"
+#include "ppapi/c/ppb_var.h"
+#include "ppapi/c/dev/ppb_url_util_dev.h"
 #include "ppapi/c/ppp.h"
 #include "ppapi/c/ppp_instance.h"
 #include "../shared/frame.h"
@@ -33,49 +35,59 @@ static const struct PPB_View_1_2 *view_if;
 static FILE *logf_;
 #define LOG(...) do { if (!logf_) logf_ = fopen(getenv("SHIM_LOG") ? getenv("SHIM_LOG") : "/tmp/shim.log", "a"); if (logf_) { fprintf(logf_, __VA_ARGS__); fputc('\n', logf_); fflush(logf_); } } while (0)
 
-static struct {
+typedef struct Inst {
   PP_Instance inst; PP_Resource g; struct PP_Size size; pid_t child; FrameShm *shm;
   uint32_t last_seq; int flushing; char shmpath[PATH_MAX]; int active;
-} S;
+  double t0; uint32_t seq0, delivered;
+} Inst;
+#define MAXI 16
+static Inst *insts[MAXI];
+static Inst *find(PP_Instance i) { for (int k = 0; k < MAXI; k++) if (insts[k] && insts[k]->inst == i) return insts[k]; return NULL; }
+static const struct PPB_Var_1_2 *var_if;
+static const struct PPB_URLUtil_Dev_0_7 *url_if;
 
 static void tick(void *u, int32_t r);
-static void schedule(int ms) { core->CallOnMainThread(ms, PP_MakeCompletionCallback(tick, NULL), 0); }
-
-static void flushed(void *u, int32_t r) { S.flushing = 0; }
-
+static void schedule(Inst *I, int ms) { core->CallOnMainThread(ms, PP_MakeCompletionCallback(tick, I), 0); }
+static void flushed(void *u, int32_t r) { ((Inst *)u)->flushing = 0; }
 static double now_s(void){ struct timespec t; clock_gettime(CLOCK_MONOTONIC,&t); return t.tv_sec+t.tv_nsec*1e-9; }
-static double t0; static uint32_t seq0, delivered;
+
 static void tick(void *u, int32_t r) {
-  if (!S.active) return;
-  if (S.shm) { double t=now_s(); if (!t0) { t0=t; seq0=atomic_load(&S.shm->seq);} else if (t-t0>=2) { uint32_t q=atomic_load(&S.shm->seq); LOG("FPS core=%.1f delivered=%.1f", (q-seq0)/(t-t0), delivered/(t-t0)); t0=t; seq0=q; delivered=0; } }
-  if (!S.shm) {
-    int fd = open(S.shmpath, O_RDWR);
-    if (fd >= 0) { S.shm = mmap(NULL, sizeof(FrameShm), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0); close(fd); if (S.shm == MAP_FAILED) S.shm = NULL; }
+  Inst *S = u;
+  if (!S->active) { free(S); return; }
+  if (S->shm) { double t=now_s(); if (!S->t0) { S->t0=t; S->seq0=atomic_load(&S->shm->seq);} else if (t-S->t0>=2) { uint32_t q=atomic_load(&S->shm->seq); LOG("FPS inst=%d core=%.1f delivered=%.1f", (int)S->inst, (q-S->seq0)/(t-S->t0), S->delivered/(t-S->t0)); S->t0=t; S->seq0=q; S->delivered=0; } }
+  if (!S->shm) {
+    int fd = open(S->shmpath, O_RDWR);
+    if (fd >= 0) { S->shm = mmap(NULL, sizeof(FrameShm), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0); close(fd); if (S->shm == MAP_FAILED) S->shm = NULL; }
   }
-  if (S.shm && S.g && !S.flushing) {
-    uint32_t seq = atomic_load(&S.shm->seq);
-    if (seq != S.last_seq && S.shm->w && S.shm->h) {
-      S.last_seq = seq;
-      uint32_t w = S.shm->w, h = S.shm->h, stride = S.shm->stride;
-      const uint8_t *src = S.shm->pixels[seq & 1];
-      struct PP_Size sz = {S.size.width, S.size.height};
-      PP_Resource im = img->Create(S.inst, img->GetNativeImageDataFormat(), &sz, PP_FALSE);
+  if (S->shm && S->g && !S->flushing) {
+    uint32_t seq = atomic_load(&S->shm->seq);
+    if (seq != S->last_seq && S->shm->w && S->shm->h) {
+      S->last_seq = seq;
+      uint32_t w = S->shm->w, h = S->shm->h, stride = S->shm->stride;
+      const uint8_t *src = S->shm->pixels[seq & 1];
+      struct PP_Size sz = S->size;
+      PP_Resource im = img->Create(S->inst, img->GetNativeImageDataFormat(), &sz, PP_FALSE);
       struct PP_ImageDataDesc d;
       if (im && img->Describe(im, &d)) {
         uint8_t *dst = img->Map(im);
         uint32_t cw = w < (uint32_t)sz.width ? w : (uint32_t)sz.width, ch = h < (uint32_t)sz.height ? h : (uint32_t)sz.height;
         for (uint32_t y = 0; y < ch; y++)  // GL is bottom-up
           memcpy(dst + (size_t)y * d.stride, src + (size_t)(h - 1 - y) * stride, (size_t)cw * 4);
-        g2d->ReplaceContents(S.g, im);
-        S.flushing = 1; delivered++;
-        if (g2d->Flush(S.g, PP_MakeCompletionCallback(flushed, NULL)) != PP_OK_COMPLETIONPENDING) S.flushing = 0;
+        g2d->ReplaceContents(S->g, im);
+        S->flushing = 1; S->delivered++;
+        if (g2d->Flush(S->g, PP_MakeCompletionCallback(flushed, S)) != PP_OK_COMPLETIONPENDING) S->flushing = 0;
       }
       core->ReleaseResource(im);
     }
   }
-  schedule(4);
+  schedule(S, 4);
 }
 
+static void append_q(char *url, size_t n, const char *fv) {
+  if (!fv || !*fv) return;
+  strncat(url, strchr(url, '?') ? "&" : "?", n - strlen(url) - 1);
+  strncat(url, fv, n - strlen(url) - 1);
+}
 static void bundle_path(char *out) {
   Dl_info di; dladdr((void *)&bundle_path, &di);
   char p[PATH_MAX]; strncpy(p, di.dli_fname, sizeof p - 1); p[sizeof p - 1] = 0;
@@ -83,36 +95,52 @@ static void bundle_path(char *out) {
 }
 
 static PP_Bool DidCreate(PP_Instance i, uint32_t argc, const char *argn[], const char *argv[]) {
-  const char *src = NULL;
-  for (uint32_t k = 0; k < argc; k++) if (!strcasecmp(argn[k], "src")) src = argv[k];
-  LOG("DidCreate src=%s", src ? src : "(null)");
-  S.inst = i; S.active = 1; S.last_seq = 0;
-  snprintf(S.shmpath, sizeof S.shmpath, "/tmp/flashshim-%d-%d", getpid(), (int)i);
-  unlink(S.shmpath);
-  if (src && !strncmp(src, "file://", 7)) src += 7;
+  const char *src = NULL, *fv = NULL;
+  for (uint32_t k = 0; k < argc; k++) {
+    if (!strcasecmp(argn[k], "src")) src = argv[k];
+    if (!strcasecmp(argn[k], "flashvars")) fv = argv[k];
+  }
+  LOG("DidCreate inst=%d src=%s flashvars=%s", (int)i, src ? src : "(null)", fv ? fv : "(null)");
+  if (!src || !*src) return PP_TRUE;  // nothing to play (probe instance)
+  char url[8192]; snprintf(url, sizeof url, "%s", src);
+  if (url_if && var_if) {  // absolute URL of the plugin source
+    struct PP_Var v = url_if->GetPluginInstanceURL(i, NULL);
+    if (v.type == PP_VARTYPE_STRING) { uint32_t n; const char *c = var_if->VarToUtf8(v, &n); if (c && n && n < sizeof url) { memcpy(url, c, n); url[n] = 0; } var_if->Release(v); }
+    else LOG("GetPluginInstanceURL gave type %d", (int)v.type);
+  }
+  if (!strncmp(url, "file://", 7)) memmove(url, url + 7, strlen(url) - 6);
+  else append_q(url, sizeof url, fv);
+  LOG("resolved url=%s", url);
+  Inst *S = calloc(1, sizeof *S); S->inst = i; S->active = 1;
+  for (int k = 0; k < MAXI; k++) if (!insts[k]) { insts[k] = S; break; }
+  snprintf(S->shmpath, sizeof S->shmpath, "/tmp/flashshim-%d-%d", getpid(), (int)i);
+  unlink(S->shmpath);
   char mac[PATH_MAX]; bundle_path(mac);
   char exe[PATH_MAX], coreb[PATH_MAX];
   snprintf(exe, sizeof exe, "%s/Flash Player", mac);
   snprintf(coreb, sizeof coreb, "%s/core.bundle", mac);
-  char *args[] = {exe, coreb, S.shmpath, (char *)(src ? src : ""), NULL};
-  int rc = posix_spawn(&S.child, exe, NULL, NULL, args, environ);
-  LOG("spawn %s rc=%d pid=%d", exe, rc, (int)S.child);
-  schedule(4);
+  char *args[] = {exe, coreb, S->shmpath, url, NULL};
+  int rc = posix_spawn(&S->child, exe, NULL, NULL, args, environ);
+  LOG("spawn rc=%d pid=%d", rc, (int)S->child);
+  schedule(S, 4);
   return PP_TRUE;
 }
 static void DidDestroy(PP_Instance i) {
-  S.active = 0; if (S.child > 0) { kill(S.child, SIGTERM); S.child = 0; }
-  if (S.shm) { munmap(S.shm, sizeof(FrameShm)); S.shm = NULL; }
-  unlink(S.shmpath);
+  Inst *S = find(i); if (!S) return;
+  for (int k = 0; k < MAXI; k++) if (insts[k] == S) insts[k] = NULL;
+  S->active = 0; if (S->child > 0) kill(S->child, SIGTERM);
+  if (S->shm) munmap(S->shm, sizeof(FrameShm));
+  unlink(S->shmpath);  // S freed by its next tick
 }
 static void DidChangeView(PP_Instance i, PP_Resource view) {
+  Inst *S = find(i); if (!S) return;
   struct PP_Rect r; if (!view_if->GetRect(view, &r)) return;
-  LOG("view %dx%d", r.size.width, r.size.height);
-  if (S.g && r.size.width == S.size.width && r.size.height == S.size.height) return;
-  if (S.g) core->ReleaseResource(S.g);
-  S.size = r.size;
-  S.g = g2d->Create(i, &S.size, PP_TRUE);
-  inst_if->BindGraphics(i, S.g);
+  LOG("view inst=%d %dx%d", (int)i, r.size.width, r.size.height);
+  if (S->g && r.size.width == S->size.width && r.size.height == S->size.height) return;
+  if (S->g) core->ReleaseResource(S->g);
+  S->size = r.size;
+  S->g = g2d->Create(i, &S->size, PP_TRUE);
+  inst_if->BindGraphics(i, S->g);
 }
 static void DidChangeFocus(PP_Instance i, PP_Bool f) {}
 static PP_Bool HandleDocumentLoad(PP_Instance i, PP_Resource l) { return PP_FALSE; }
@@ -122,7 +150,8 @@ __attribute__((visibility("default"))) int32_t PPP_InitializeModule(PP_Module m,
   g_get = g;
   core = g(PPB_CORE_INTERFACE_1_0); g2d = g(PPB_GRAPHICS_2D_INTERFACE_1_1); img = g(PPB_IMAGEDATA_INTERFACE_1_0);
   inst_if = g(PPB_INSTANCE_INTERFACE_1_0); view_if = g(PPB_VIEW_INTERFACE_1_2);
-  LOG("init core=%p g2d=%p img=%p inst=%p view=%p", core, g2d, img, inst_if, view_if);
+  var_if = g(PPB_VAR_INTERFACE_1_2); url_if = g(PPB_URLUTIL_DEV_INTERFACE_0_7);
+  LOG("url_util=%p var=%p", url_if, var_if); LOG("init core=%p g2d=%p img=%p inst=%p view=%p", core, g2d, img, inst_if, view_if);
   return core && g2d && img && inst_if && view_if ? PP_OK : PP_ERROR_NOINTERFACE;
 }
 __attribute__((visibility("default"))) void PPP_ShutdownModule(void) {}
