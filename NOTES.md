@@ -173,3 +173,9 @@ Delivered fps is limited by Chromium's vsync/BeginFrame pacing in the headless r
 ### ExternalInterface `_objectID` (native idx 1) — implemented
 Dispatcher `FUN_1000acbc0` index 1 used to return undefined (`0x1000ad2f4`). Patched to a conditional cave (CAVE+128, `tools/macho_to_bundle.py`): if `ctx[7]==1` it calls host hook slot 3 (`hk_objid` → `EIK_OBJID` round-trip to the shim, which returns the embed `id`/`name` captured at DidCreate), then stores the string with `FUN_1002a5ff0` like the evalJS path; otherwise falls through to the original "undefined" return. Verified (direct mode): `ASnative(14,1)()` → page receives `flashobj`.
 Broker/sandbox mode verified too: OBJID=flashobj, FROMJS result=14.
+
+## ExternalInterface in AS3 — implemented
+- AS3 natives: `_evalJS` FUN_1000aba40, `_callOut` FUN_1000ac080 (tail `br` at 0x1000ad854 patched to the callout cave), `available` FUN_1000ad868 (patched `mov x0,#1; ret`), `get objectID` FUN_1000ad580 (patched to objid cave), `_addCallback` FUN_1000ab8bc → FUN_1000ada60/ad598.
+- AS3 callbacks live in the same list as AS2 (player-state+0x10, next +0x58, name +0x40); invoke via node vtable[3] = FUN_1000ac1dc(node, xml, node, 0) — the 4th arg must be 0.
+- The core does not flush on a static stage, so the host also services page→AS calls from a main-thread run-loop timer.
+- Verified with tests/ei3.sh: available=true, objectID, call, addCallback, and page `embed.fromJS(7)` → `FROMJS result=14`.
