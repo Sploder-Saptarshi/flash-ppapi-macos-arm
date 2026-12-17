@@ -31,8 +31,8 @@ X
 cp work/fps.html work/x86/el/fps.html; cp work/fps.html work/el/fps.html
 pkill -f Electron; pkill -f "Flash Player.app"
 echo "== x86 Pepper under Rosetta"
-(cd work/x86/el && arch -x86_64 env PAGE="$PWD/fps.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=14000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
-sleep 8; screencapture -x $OUT/x86.png; sleep 8; grep -a "FPS\|arch\|rror" $OUT/x86.log | head
+(cd work/x86/el && arch -x86_64 env PAGE="$PWD/fps.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=30000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
+sleep 14; screencapture -x $OUT/x86.png; sleep 20; pgrep -fl "Electron" | head -3; grep -a "FPS\|arch\|rror\|ppapi\|plugin" $OUT/x86.log | head
 pkill -f Electron; sleep 2
 echo "== our arm64"
 BUILD_ONLY=1 bash tests/electron_shim.sh > $OUT/build.log 2>&1
