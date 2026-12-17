@@ -29,6 +29,10 @@ static void hooked_flush(id self, SEL _cmd) {
   orig_flush(self, _cmd);
 }
 
+static void hide_windows(NSNotification *n) {
+  NSWindow *w = n.object; [w setAlphaValue:0]; [w setIgnoresMouseEvents:YES];
+  [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
+}
 int main(int argc, char **argv) {
   // argv: host <core.bundle> <shm path> <swf>
   if (argc < 4) { fprintf(stderr, "usage\n"); return 2; }
@@ -39,6 +43,8 @@ int main(int argc, char **argv) {
   Method m = class_getInstanceMethod([NSOpenGLContext class], @selector(flushBuffer));
   orig_flush = (void *)method_getImplementation(m);
   method_setImplementation(m, (IMP)hooked_flush);
+  if (!getenv("FLASH_SHOW"))
+    [[NSNotificationCenter defaultCenter] addObserverForName:NSWindowDidUpdateNotification object:nil queue:nil usingBlock:^(NSNotification *n){ hide_windows(n); }];
   void *h = dlopen(argv[1], RTLD_NOW);
   if (!h) { fprintf(stderr, "dlopen: %s\n", dlerror()); return 3; }
   int (*cm)(int, char **) = dlsym(h, "main");

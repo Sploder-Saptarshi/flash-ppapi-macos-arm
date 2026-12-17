@@ -11,6 +11,7 @@
 #include <string.h>
 #include <sys/mman.h>
 #include <unistd.h>
+#include <time.h>
 #include "ppapi/c/pp_errors.h"
 #include "ppapi/c/ppb.h"
 #include "ppapi/c/ppb_core.h"
@@ -42,8 +43,11 @@ static void schedule(int ms) { core->CallOnMainThread(ms, PP_MakeCompletionCallb
 
 static void flushed(void *u, int32_t r) { S.flushing = 0; }
 
+static double now_s(void){ struct timespec t; clock_gettime(CLOCK_MONOTONIC,&t); return t.tv_sec+t.tv_nsec*1e-9; }
+static double t0; static uint32_t seq0, delivered;
 static void tick(void *u, int32_t r) {
   if (!S.active) return;
+  if (S.shm) { double t=now_s(); if (!t0) { t0=t; seq0=atomic_load(&S.shm->seq);} else if (t-t0>=2) { uint32_t q=atomic_load(&S.shm->seq); LOG("FPS core=%.1f delivered=%.1f", (q-seq0)/(t-t0), delivered/(t-t0)); t0=t; seq0=q; delivered=0; } }
   if (!S.shm) {
     int fd = open(S.shmpath, O_RDWR);
     if (fd >= 0) { S.shm = mmap(NULL, sizeof(FrameShm), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0); close(fd); if (S.shm == MAP_FAILED) S.shm = NULL; }
@@ -63,7 +67,7 @@ static void tick(void *u, int32_t r) {
         for (uint32_t y = 0; y < ch; y++)  // GL is bottom-up
           memcpy(dst + (size_t)y * d.stride, src + (size_t)(h - 1 - y) * stride, (size_t)cw * 4);
         g2d->ReplaceContents(S.g, im);
-        S.flushing = 1;
+        S.flushing = 1; delivered++;
         if (g2d->Flush(S.g, PP_MakeCompletionCallback(flushed, NULL)) != PP_OK_COMPLETIONPENDING) S.flushing = 0;
       }
       core->ReleaseResource(im);
