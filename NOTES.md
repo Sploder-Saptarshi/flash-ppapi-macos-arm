@@ -27,3 +27,9 @@
 3. Load the shim in an arm64 Electron build that still supports PPAPI (Chromium removed PPAPI; needs an old Electron/Chromium
    with the pepper plugin loader, or a custom host implementing the PPB side).
 Each step is substantial reverse-engineering work; step 1 is the first CI-testable milestone.
+
+## Milestone 1 (verified in CI run 50135912999): standalone -> loadable arm64 bundle
+`tools/macho_to_bundle.py` (lief) thins the arm64 slice, sets MH_BUNDLE, clears PIE, removes LC_MAIN, LC_LOAD_DYLINKER and the
+old signature. After `codesign -s -`, `tests/loadtest.c` (`dlopen` + `dlsym("main")`) succeeds on macos-15 and macos-26 arm64 runners.
+So the 35.0.0.60 core can live inside a host process. Next: drive `main` / its NSApplication + window setup from a host,
+find the hook points (window/NSView creation, GL context, audio, networking, SWF loading) and replace them with PPB-backed shims.
