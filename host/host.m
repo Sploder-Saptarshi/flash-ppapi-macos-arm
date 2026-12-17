@@ -66,6 +66,8 @@ static void pump_input(void) {
     [NSApp activateIgnoringOtherApps:YES];
     for (NSWindow *x in NSApp.windows) fprintf(stderr, "[host] window %s title=%s %s\n", object_getClassName(x), x.title.UTF8String, NSStringFromRect(x.frame).UTF8String);
     NSView *fv = g_fpview; if (fv) [w makeFirstResponder:fv];
+    for (Class c = object_getClass(fv); c && c != [NSObject class]; c = class_getSuperclass(c)) { unsigned nm; Method *ms = class_copyMethodList(c, &nm);
+      for (unsigned i = 0; i < nm; i++) { const char *sn = sel_getName(method_getName(ms[i])); if (strcasestr(sn, "key") || strcasestr(sn, "mouse") || strcasestr(sn, "flags") || strcasestr(sn, "first")) fprintf(stderr, "[host] %s %s\n", class_getName(c), sn); } free(ms); }
     fprintf(stderr, "[host] fv=%p active=%d key=%d fr=%s\n", fv, NSApp.isActive, w.isKeyWindow, object_getClassName(w.firstResponder)); }
   [w setAcceptsMouseMovedEvents:YES]; if (!w.isKeyWindow) [w makeKeyAndOrderFront:nil];
   NSSize sz = g_fpview.bounds.size; double vw = g_shm->view_w ?: sz.width, vh = g_shm->view_h ?: sz.height;
