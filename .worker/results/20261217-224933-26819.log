@@ -1,0 +1,34 @@
+wrote work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS/core.bundle
+work/plug/Flash.plugin: replacing existing signature
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+[shim] ei ifaces: instance_private=0x1137c7870 var_deprecated=0x113cef828 flash_messageloop=0x1137c8af8
+[host] ei hooks installed slide=0x9494000
+[host] ei objectID
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+[shim] ei eval function __flash__arrayToXML(obj) {
+[shim] ei eval -> (null)
+[host] ei evalJS(try { __flash__toXML(objid("x")) ; } catch (e) { "<undefined/>"; })
+[shim] ei eval try { __flash__toXML(objid("x")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <number>1</number>
+[page] OBJID=x
+[34009:1217/224945.247088:INFO:CONSOLE(2)] "OBJID=x", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/el/ei.html (2)
+[host] ei evalJS(try { __flash__toXML(hello(42)) ; } catch (e) { "<undefined/>"; })
+[shim] ei eval try { __flash__toXML(hello(42)) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <number>43</number>
+[host] ei addCallback(fromJS) player=0x700102f000 node=0x7001044040 vt=0x109f01118
+[page] JS hello(42) called
+[shim] GetInstanceObject inst=1682516757 S=0x148021e00 vdep=0x113cef828
+[shim] ei addcb fromJS -> ok
+[page] FROMJS typeof=function
+[shim] ei CallFunction <invoke name="fromJS" returntype="javascript"><arguments><number>7</number></arguments></invoke>
+ei ifaces: instance_private=0x1137c7870 var_deprecated=0x113cef828 flash_messageloop=0x1137c8af8
+ei eval function __flash__arrayToXML(obj) {
+ei eval -> (null)
+ei eval try { __flash__toXML(objid("x")) ; } catch (e) { "<undefined/>"; }
+ei eval -> <number>1</number>
+ei eval try { __flash__toXML(hello(42)) ; } catch (e) { "<undefined/>"; }
+ei eval -> <number>43</number>
+ei addcb fromJS -> ok
+ei CallFunction <invoke name="fromJS" returntype="javascript"><arguments><number>7</number></arguments></invoke>
+[shim] spawn rc=0 pid=34020
+tail: /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-224933-26819.files/broker.log: No such file or directory
