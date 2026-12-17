@@ -29,8 +29,15 @@ static void hooked_flush(id self, SEL _cmd) {
   orig_flush(self, _cmd);
 }
 
+static NSView *find_fpview(NSView *v) {
+  if ([NSStringFromClass([v class]) containsString:@"FPContentView"]) return v;
+  for (NSView *c in v.subviews) { NSView *r = find_fpview(c); if (r) return r; }
+  return nil;
+}
+static NSView *g_fpview;
 static NSWindow *flash_window(void) {
-  for (NSWindow *w in NSApp.windows) if (![w isKindOfClass:[NSPanel class]] && w.contentView.bounds.size.width > 1) return w;
+  if (g_fpview && g_fpview.window) return g_fpview.window;
+  for (NSWindow *w in NSApp.windows) { NSView *v = find_fpview(w.contentView); if (v) { g_fpview = v; return w; } }
   return nil;
 }
 static const struct { int vk, mac; } kmap[] = {
@@ -57,12 +64,11 @@ static void pump_input(void) {
   static int once; 
   if (!once) { once = 1;
     [NSApp activateIgnoringOtherApps:YES];
-    NSView *fv = nil; NSMutableArray *q = [NSMutableArray arrayWithObject:w.contentView];
-    while (q.count) { NSView *v = q.firstObject; [q removeObjectAtIndex:0]; fprintf(stderr, "[host] view %s %s\n", object_getClassName(v), NSStringFromRect(v.frame).UTF8String); if (!fv && [NSStringFromClass([v class]) containsString:@"FPContentView"]) fv = v; [q addObjectsFromArray:v.subviews]; }
-    if (fv) [w makeFirstResponder:fv];
+    for (NSWindow *x in NSApp.windows) fprintf(stderr, "[host] window %s title=%s %s\n", object_getClassName(x), x.title.UTF8String, NSStringFromRect(x.frame).UTF8String);
+    NSView *fv = g_fpview; if (fv) [w makeFirstResponder:fv];
     fprintf(stderr, "[host] fv=%p active=%d key=%d fr=%s\n", fv, NSApp.isActive, w.isKeyWindow, object_getClassName(w.firstResponder)); }
   [w setAcceptsMouseMovedEvents:YES]; if (!w.isKeyWindow) [w makeKeyAndOrderFront:nil];
-  NSSize sz = w.contentView.bounds.size; double vw = g_shm->view_w ?: sz.width, vh = g_shm->view_h ?: sz.height;
+  NSSize sz = g_fpview.bounds.size; double vw = g_shm->view_w ?: sz.width, vh = g_shm->view_h ?: sz.height;
   for (; t != h; t++) {
     InEv e = g_shm->ring[t % RING_N];
     NSTimeInterval ts = [NSProcessInfo processInfo].systemUptime;
