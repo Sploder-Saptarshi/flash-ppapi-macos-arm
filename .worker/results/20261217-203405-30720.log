@@ -1,0 +1,12 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-17 20:32:45.803 E  kernel[0:3185f] [com.apple.sandbox.reporting:violation] Sandbox: WeatherWidget(538) deny(1) file-read-data /Library/Preferences/com.apple.networkextension.uuidcache.plist
+2026-12-17 20:33:22.533 E  kernel[0:62954] [com.apple.sandbox.reporting:violation] Sandbox: nsattributedstringagent(3850) deny(1) mach-lookup com.apple.CARenderServer
+2026-12-17 20:33:36.954 E  kernel[0:64e4d] [com.apple.sandbox.reporting:violation] Sandbox: nsattributedstringagent(3850) deny(1) mach-lookup com.apple.CARenderServer
+2026-12-17 20:34:02.951 E  kernel[0:65c52] [com.apple.sandbox.reporting:violation] 1 duplicate report for Sandbox: nsattributedstringagent(3850) deny(1) mach-lookup com.apple.CARenderServer
+2026-12-17 20:34:02.951 E  kernel[0:65c52] [com.apple.sandbox.reporting:violation] Sandbox: parsecd(459) deny(1) mach-lookup com.apple.apsd
+2026-12-17 20:34:12.876 E  kernel[0:64e4d] [com.apple.sandbox.reporting:violation] Sandbox: nsattributedstringagent(3850) deny(1) mach-lookup com.apple.CARenderServer
+2026-12-17 20:34:28.823 Df log[81948:674d8] [com.apple.log:] log run noninteractively, parent: 81327 (bash), args: 'log' 'show' '--last' '2m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "Sandbox:" AND eventMessage CONTAINS "deny"'
+ls: /tmp/shim.log: No such file or directory
+-rw-------  1 runner  wheel  25165888 Dec 17 19:29 /tmp/flashshim-17869--531078179
+-rw-------  1 runner  wheel  25165888 Dec 17 19:29 /tmp/flashshim-17869-1731796877
+-rw-------  1 runner  wheel  25165888 Dec 17 19:29 /tmp/flashshim-17869-591386221
