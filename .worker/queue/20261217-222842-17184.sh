@@ -1,0 +1,1 @@
+DEC="1000ac080,1000ac17c,1000ac1c0,1000ac51c,1000ac5ec,1000ac63c,1000ac6c8,1000ac95c,1000aca50,1000ad4e4,1000ad580,1000ad868,1000ad880,1000aba40" N=900 bash tools/ghidra_dec.sh | grep -av "^    /opt\|^openjdk\|^OpenJDK"
