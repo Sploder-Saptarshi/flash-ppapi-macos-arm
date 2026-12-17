@@ -1,0 +1,117 @@
+(lldb) process attach --pid 43980
+Process 43980 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = signal SIGSTOP
+    frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+libsystem_kernel.dylib`mach_msg2_trap:
+->  0x18305cc34 <+8>: ret    
+
+libsystem_kernel.dylib`macx_swapon:
+    0x18305cc38 <+0>: mov    x16, #-0x30               ; =-48 
+    0x18305cc3c <+4>: svc    #0x80
+    0x18305cc40 <+8>: ret    
+Target 0: (Flash Player) stopped.
+Executable binary set to "/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS/Flash Player".
+Architecture set to: arm64-apple-macosx-.
+(lldb) bt all
+* thread #1, queue = 'com.apple.main-thread', stop reason = signal SIGSTOP
+  * frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+    frame #1: 0x000000018306f5a4 libsystem_kernel.dylib`mach_msg2_internal + 76
+    frame #2: 0x00000001830659c0 libsystem_kernel.dylib`mach_msg_overwrite + 480
+    frame #3: 0x000000018305cfc0 libsystem_kernel.dylib`mach_msg + 24
+    frame #4: 0x000000018315e158 CoreFoundation`__CFRunLoopServiceMachPort + 160
+    frame #5: 0x000000018315ca44 CoreFoundation`__CFRunLoopRun + 1188
+    frame #6: 0x000000018322f508 CoreFoundation`_CFRunLoopRunSpecificWithOptions + 532
+    frame #7: 0x000000018ff59560 HIToolbox`RunCurrentEventLoopInMode + 320
+    frame #8: 0x000000018ff5c8bc HIToolbox`ReceiveNextEventCommon + 488
+    frame #9: 0x00000001900e614c HIToolbox`_BlockUntilNextEventMatchingListInMode + 48
+    frame #10: 0x0000000187c473d0 AppKit`_DPSBlockUntilNextEventMatchingListInMode + 228
+    frame #11: 0x000000018759b084 AppKit`_DPSNextEvent + 576
+    frame #12: 0x000000018813096c AppKit`-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] + 688
+    frame #13: 0x0000000188130678 AppKit`-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] + 72
+    frame #14: 0x00000001877c3398 AppKit`-[NSApplication _doModalLoop:peek:] + 216
+    frame #15: 0x00000001877c1fc0 AppKit`__35-[NSApplication runModalForWindow:]_block_invoke_2 + 56
+    frame #16: 0x00000001877c1f6c AppKit`__35-[NSApplication runModalForWindow:]_block_invoke + 108
+    frame #17: 0x00000001877c1838 AppKit`_NSTryRunModal + 100
+    frame #18: 0x00000001877c16f0 AppKit`-[NSApplication runModalForWindow:] + 292
+    frame #19: 0x0000000109c6cc28 core.bundle`___lldb_unnamed_symbol_100448c00 + 40
+    frame #20: 0x0000000109c6cda0 core.bundle`___lldb_unnamed_symbol_100448d3c + 100
+    frame #21: 0x0000000109c5ed10 core.bundle`___lldb_unnamed_symbol_10043ac34 + 220
+    frame #22: 0x0000000109b8f95c core.bundle`___lldb_unnamed_symbol_10036b890 + 204
+    frame #23: 0x0000000109adc750 core.bundle`___lldb_unnamed_symbol_1002b7bf4 + 2908
+    frame #24: 0x0000000109b56ae8 core.bundle`___lldb_unnamed_symbol_100332908 + 480
+    frame #25: 0x0000000109b55f20 core.bundle`___lldb_unnamed_symbol_100331cd0 + 592
+    frame #26: 0x0000000109be135c core.bundle`___lldb_unnamed_symbol_1003bd288 + 212
+    frame #27: 0x0000000109c4ed50 core.bundle`___lldb_unnamed_symbol_10042aa94 + 700
+    frame #28: 0x0000000109b93f7c core.bundle`___lldb_unnamed_symbol_10036fcb8 + 708
+    frame #29: 0x0000000109b94308 core.bundle`___lldb_unnamed_symbol_100370194 + 372
+    frame #30: 0x0000000109c2a480 core.bundle`___lldb_unnamed_symbol_100406150 + 816
+    frame #31: 0x0000000109c2aa3c core.bundle`___lldb_unnamed_symbol_100406a08 + 52
+    frame #32: 0x0000000187d7bc18 AppKit`-[NSApplication _doOpenFile:ok:tryTemp:] + 316
+    frame #33: 0x000000018758e8c0 AppKit`-[NSApplication finishLaunching] + 1584
+    frame #34: 0x00000001877a6f1c AppKit`_NSApplicationBeginRunning + 184
+    frame #35: 0x000000018758e048 AppKit`-[NSApplication run] + 124
+    frame #36: 0x00000001875667b0 AppKit`NSApplicationMain + 880
+    frame #37: 0x000000010072cf00 Flash Player`main + 1192
+    frame #38: 0x0000000182cd54e4 dyld`start + 6992
+  thread #2, name = 'com.apple.NSEventThread'
+    frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+    frame #1: 0x000000018306f5a4 libsystem_kernel.dylib`mach_msg2_internal + 76
+    frame #2: 0x00000001830659c0 libsystem_kernel.dylib`mach_msg_overwrite + 480
+    frame #3: 0x000000018305cfc0 libsystem_kernel.dylib`mach_msg + 24
+    frame #4: 0x000000018315e158 CoreFoundation`__CFRunLoopServiceMachPort + 160
+    frame #5: 0x000000018315ca44 CoreFoundation`__CFRunLoopRun + 1188
+    frame #6: 0x000000018322f508 CoreFoundation`_CFRunLoopRunSpecificWithOptions + 532
+    frame #7: 0x00000001876bccac AppKit`_NSEventThread + 184
+    frame #8: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+  thread #3
+    frame #0: 0x000000018305e9f0 libsystem_kernel.dylib`__workq_kernreturn + 8
+  thread #4, name = 'BackgroundThread'
+    frame #0: 0x000000018306050c libsystem_kernel.dylib`__psynch_cvwait + 8
+    frame #1: 0x00000001830a1128 libsystem_pthread.dylib`_pthread_cond_wait + 980
+    frame #2: 0x0000000109c069b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x00000001098433f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x0000000109c06720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x0000000109c06788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x0000000109c06498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #7: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+  thread #5, name = 'BackgroundThread'
+    frame #0: 0x000000018306050c libsystem_kernel.dylib`__psynch_cvwait + 8
+    frame #1: 0x00000001830a1128 libsystem_pthread.dylib`_pthread_cond_wait + 980
+    frame #2: 0x0000000109c069b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x00000001098433f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x0000000109c06720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x0000000109c06788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x0000000109c06498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #7: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+  thread #6, name = 'BackgroundThread'
+    frame #0: 0x000000018306050c libsystem_kernel.dylib`__psynch_cvwait + 8
+    frame #1: 0x00000001830a1128 libsystem_pthread.dylib`_pthread_cond_wait + 980
+    frame #2: 0x0000000109c069b8 core.bundle`___lldb_unnamed_symbol_1003e28f0 + 200
+    frame #3: 0x00000001098433f0 core.bundle`___lldb_unnamed_symbol_10001f370 + 128
+    frame #4: 0x0000000109c06720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x0000000109c06788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x0000000109c06498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #7: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+  thread #7, name = 'caulk.messenger.shared:17'
+    frame #0: 0x000000018305cbb0 libsystem_kernel.dylib`semaphore_wait_trap + 8
+    frame #1: 0x000000018fa01e00 caulk`caulk::semaphore::timed_wait(double) + 224
+    frame #2: 0x000000018fa01cac caulk`caulk::concurrent::details::worker_thread::run() + 32
+    frame #3: 0x000000018fa0194c caulk`void* caulk::thread_proxy<std::__1::tuple<caulk::thread::attributes, void (caulk::concurrent::details::worker_thread::*)(), std::__1::tuple<caulk::concurrent::details::worker_thread*>>>(void*) + 96
+    frame #4: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+  thread #8, name = 'caulk.messenger.shared:high'
+    frame #0: 0x000000018305cbb0 libsystem_kernel.dylib`semaphore_wait_trap + 8
+    frame #1: 0x000000018fa01e00 caulk`caulk::semaphore::timed_wait(double) + 224
+    frame #2: 0x000000018fa01cac caulk`caulk::concurrent::details::worker_thread::run() + 32
+    frame #3: 0x000000018fa0194c caulk`void* caulk::thread_proxy<std::__1::tuple<caulk::thread::attributes, void (caulk::concurrent::details::worker_thread::*)(), std::__1::tuple<caulk::concurrent::details::worker_thread*>>>(void*) + 96
+    frame #4: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+  thread #9, name = 'CoreLoop'
+    frame #0: 0x000000018306050c libsystem_kernel.dylib`__psynch_cvwait + 8
+    frame #1: 0x00000001830a1128 libsystem_pthread.dylib`_pthread_cond_wait + 980
+    frame #2: 0x0000000109c0697c core.bundle`___lldb_unnamed_symbol_1003e28f0 + 140
+    frame #3: 0x0000000109b9b2c4 core.bundle`___lldb_unnamed_symbol_10037709c + 552
+    frame #4: 0x0000000109c06720 core.bundle`___lldb_unnamed_symbol_1003e26a4 + 124
+    frame #5: 0x0000000109c06788 core.bundle`___lldb_unnamed_symbol_1003e2770 + 24
+    frame #6: 0x0000000109c06498 core.bundle`___lldb_unnamed_symbol_1003e2464 + 52
+    frame #7: 0x00000001830a0c58 libsystem_pthread.dylib`_pthread_start + 136
+(lldb) detach
+Process 43980 detached
