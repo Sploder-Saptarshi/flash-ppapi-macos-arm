@@ -1,0 +1,4 @@
+.worker/queue/20261217-214421-31735.sh: line 3: 45659 Alarm clock: 14         ( FLASH_TRACE=1 FLASH_CORE="$PWD/$H/core.bundle" FLASH_SHM=/tmp/eishm perl -e 'alarm 6; exec @ARGV' "$H/Flash Player" "$PWD/work/ei.swf" > $OUT/host.log 2>&1 )
+[host] ei hooks installed slide=0xd194000
+pixel 100 100 BGRA 00ff00ff seq 86
+pixel 60 60 BGRA 00ff00ff seq 86
