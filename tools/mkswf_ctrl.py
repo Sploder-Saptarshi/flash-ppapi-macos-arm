@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Control-test SWF (AS2, hand-assembled): arrow keys move a green square, Space enlarges it,
+"""Control-test SWF (AS2, hand-assembled): arrow keys move a green square (held: 4px/frame via Key.isDown; each press: 20px via Key listener), Space enlarges it,
 mouse button down turns it red, a blue 20px marker follows the mouse.  usage: mkswf_ctrl.py out.swf"""
 import struct, sys
 def tag(code, body):
@@ -28,10 +28,14 @@ frame = (setvar('c', n(43520) + getvar('pressed') + n(16668160) + MUL + ADD) + s
          + move('x', 37, -4) + move('x', 39, 4) + move('y', 38, -4) + move('y', 40, 4)
          + rect(sq, getvar('x'), getvar('y'), getvar('sz'), getvar('c'))
          + rect(mk, getvar('_xmouse'), getvar('_ymouse'), n(20), n(255)))
+EQ = act(0x49)
+def kd(code, var, d): return if_(callm(getvar('Key'), 'getCode', [], pop=False) + n(code) + EQ, setvar(var, getvar(var) + n(abs(d)) + (ADD if d > 0 else SUB)))
+onkey = kd(37, 'x', -20) + kd(39, 'x', 20) + kd(38, 'y', -20) + kd(40, 'y', 20)   # discrete steps via Key listener too
 prog = (setvar('x', n(100)) + setvar('y', n(100)) + setvar('pressed', n(0))
         + callm(root, 'createEmptyMovieClip', [s('sq'), n(1)]) + callm(root, 'createEmptyMovieClip', [s('mk'), n(2)])
         + root + s('onEnterFrame') + func(frame) + act(0x4F)
         + root + s('onMouseDown') + func(setvar('pressed', n(1))) + act(0x4F)
+        + root + s('onKeyDown') + func(onkey) + act(0x4F) + callm(getvar('Key'), 'addListener', [root])
         + root + s('onMouseUp') + func(setvar('pressed', n(0))) + act(0x4F))
 def rectb(x0, x1, y0, y1, nb):
     bits = [(nb >> (4 - i)) & 1 for i in range(5)]
