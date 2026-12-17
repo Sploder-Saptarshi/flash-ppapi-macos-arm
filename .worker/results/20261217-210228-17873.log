@@ -1,0 +1,86 @@
+APP=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app
+pid=26011
+--- sample 1
+    frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+  * frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+    frame #1: 0x000000018306f5a4 libsystem_kernel.dylib`mach_msg2_internal + 76
+    frame #2: 0x00000001830659c0 libsystem_kernel.dylib`mach_msg_overwrite + 480
+    frame #3: 0x000000018305cfc0 libsystem_kernel.dylib`mach_msg + 24
+    frame #4: 0x000000018315e158 CoreFoundation`__CFRunLoopServiceMachPort + 160
+    frame #5: 0x000000018315ca44 CoreFoundation`__CFRunLoopRun + 1188
+    frame #6: 0x000000018322f508 CoreFoundation`_CFRunLoopRunSpecificWithOptions + 532
+    frame #7: 0x000000018ff59560 HIToolbox`RunCurrentEventLoopInMode + 320
+    frame #8: 0x000000018ff5c8bc HIToolbox`ReceiveNextEventCommon + 488
+    frame #9: 0x00000001900e614c HIToolbox`_BlockUntilNextEventMatchingListInMode + 48
+    frame #10: 0x0000000187c473d0 AppKit`_DPSBlockUntilNextEventMatchingListInMode + 228
+    frame #11: 0x000000018759b084 AppKit`_DPSNextEvent + 576
+--- sample 2
+    frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+  * frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+    frame #1: 0x000000018306f5a4 libsystem_kernel.dylib`mach_msg2_internal + 76
+    frame #2: 0x00000001830659c0 libsystem_kernel.dylib`mach_msg_overwrite + 480
+    frame #3: 0x000000018305cfc0 libsystem_kernel.dylib`mach_msg + 24
+    frame #4: 0x000000018315e158 CoreFoundation`__CFRunLoopServiceMachPort + 160
+    frame #5: 0x000000018315ca44 CoreFoundation`__CFRunLoopRun + 1188
+    frame #6: 0x000000018322f508 CoreFoundation`_CFRunLoopRunSpecificWithOptions + 532
+    frame #7: 0x000000018ff59560 HIToolbox`RunCurrentEventLoopInMode + 320
+    frame #8: 0x000000018ff5c8bc HIToolbox`ReceiveNextEventCommon + 488
+    frame #9: 0x00000001900e614c HIToolbox`_BlockUntilNextEventMatchingListInMode + 48
+    frame #10: 0x0000000187c473d0 AppKit`_DPSBlockUntilNextEventMatchingListInMode + 228
+    frame #11: 0x000000018759b084 AppKit`_DPSNextEvent + 576
+--- sample 3
+    frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+  * frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+    frame #1: 0x000000018306f5a4 libsystem_kernel.dylib`mach_msg2_internal + 76
+    frame #2: 0x00000001830659c0 libsystem_kernel.dylib`mach_msg_overwrite + 480
+    frame #3: 0x000000018305cfc0 libsystem_kernel.dylib`mach_msg + 24
+    frame #4: 0x000000018315e158 CoreFoundation`__CFRunLoopServiceMachPort + 160
+    frame #5: 0x000000018315ca44 CoreFoundation`__CFRunLoopRun + 1188
+    frame #6: 0x000000018322f508 CoreFoundation`_CFRunLoopRunSpecificWithOptions + 532
+    frame #7: 0x000000018ff59560 HIToolbox`RunCurrentEventLoopInMode + 320
+    frame #8: 0x000000018ff5c8bc HIToolbox`ReceiveNextEventCommon + 488
+    frame #9: 0x00000001900e614c HIToolbox`_BlockUntilNextEventMatchingListInMode + 48
+    frame #10: 0x0000000187c473d0 AppKit`_DPSBlockUntilNextEventMatchingListInMode + 228
+    frame #11: 0x000000018759b084 AppKit`_DPSNextEvent + 576
+--- sample 4
+    frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+  * frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+    frame #1: 0x000000018306f5a4 libsystem_kernel.dylib`mach_msg2_internal + 76
+    frame #2: 0x00000001830659c0 libsystem_kernel.dylib`mach_msg_overwrite + 480
+    frame #3: 0x000000018305cfc0 libsystem_kernel.dylib`mach_msg + 24
+    frame #4: 0x000000018315e158 CoreFoundation`__CFRunLoopServiceMachPort + 160
+    frame #5: 0x000000018315ca44 CoreFoundation`__CFRunLoopRun + 1188
+    frame #6: 0x000000018322f508 CoreFoundation`_CFRunLoopRunSpecificWithOptions + 532
+    frame #7: 0x000000018ff59560 HIToolbox`RunCurrentEventLoopInMode + 320
+    frame #8: 0x000000018ff5c8bc HIToolbox`ReceiveNextEventCommon + 488
+    frame #9: 0x00000001900e614c HIToolbox`_BlockUntilNextEventMatchingListInMode + 48
+    frame #10: 0x0000000187c473d0 AppKit`_DPSBlockUntilNextEventMatchingListInMode + 228
+    frame #11: 0x000000018759b084 AppKit`_DPSNextEvent + 576
+--- sample 5
+    frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+  * frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+    frame #1: 0x000000018306f5a4 libsystem_kernel.dylib`mach_msg2_internal + 76
+    frame #2: 0x00000001830659c0 libsystem_kernel.dylib`mach_msg_overwrite + 480
+    frame #3: 0x000000018305cfc0 libsystem_kernel.dylib`mach_msg + 24
+    frame #4: 0x000000018315e158 CoreFoundation`__CFRunLoopServiceMachPort + 160
+    frame #5: 0x000000018315ca44 CoreFoundation`__CFRunLoopRun + 1188
+    frame #6: 0x000000018322f508 CoreFoundation`_CFRunLoopRunSpecificWithOptions + 532
+    frame #7: 0x000000018ff59560 HIToolbox`RunCurrentEventLoopInMode + 320
+    frame #8: 0x000000018ff5c8bc HIToolbox`ReceiveNextEventCommon + 488
+    frame #9: 0x00000001900e614c HIToolbox`_BlockUntilNextEventMatchingListInMode + 48
+    frame #10: 0x0000000187c473d0 AppKit`_DPSBlockUntilNextEventMatchingListInMode + 228
+    frame #11: 0x000000018759b084 AppKit`_DPSNextEvent + 576
+--- sample 6
+    frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+  * frame #0: 0x000000018305cc34 libsystem_kernel.dylib`mach_msg2_trap + 8
+    frame #1: 0x000000018306f5a4 libsystem_kernel.dylib`mach_msg2_internal + 76
+    frame #2: 0x00000001830659c0 libsystem_kernel.dylib`mach_msg_overwrite + 480
+    frame #3: 0x000000018305cfc0 libsystem_kernel.dylib`mach_msg + 24
+    frame #4: 0x000000018315e158 CoreFoundation`__CFRunLoopServiceMachPort + 160
+    frame #5: 0x000000018315ca44 CoreFoundation`__CFRunLoopRun + 1188
+    frame #6: 0x000000018322f508 CoreFoundation`_CFRunLoopRunSpecificWithOptions + 532
+    frame #7: 0x000000018ff59560 HIToolbox`RunCurrentEventLoopInMode + 320
+    frame #8: 0x000000018ff5c8bc HIToolbox`ReceiveNextEventCommon + 488
+    frame #9: 0x00000001900e614c HIToolbox`_BlockUntilNextEventMatchingListInMode + 48
+    frame #10: 0x0000000187c473d0 AppKit`_DPSBlockUntilNextEventMatchingListInMode + 228
+    frame #11: 0x000000018759b084 AppKit`_DPSNextEvent + 576
