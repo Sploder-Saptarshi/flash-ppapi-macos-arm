@@ -1,0 +1,23 @@
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+(node:19661) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 34.0 r0
+[19661:1217/231815.573588:INFO:CONSOLE(2)] "PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 34.0 r0", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/fps.html (2)
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[19661:1217/231815.646468:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+NOT SANDBOXED
+[page] Uncaught TypeError: e.getCount is not a function
+[19661:1217/231820.616873:INFO:CONSOLE(3)] "Uncaught TypeError: e.getCount is not a function", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/fps.html (3)
