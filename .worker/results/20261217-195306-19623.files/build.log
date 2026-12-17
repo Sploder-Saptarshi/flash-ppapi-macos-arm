@@ -1,0 +1,5 @@
+host/host.m:105:263: error: call to undeclared library function 'objc_msgSend' with type 'id (id, SEL, ...)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  105 |       if (g_fpview) { if (e.type == EV_KDOWN) { /* interpretKeyEvents (text input system) does nothing headless: feed the core's key entry point directly */ unsigned ch0 = ch.length ? [ch characterAtIndex:0] : 0; ((void(*)(id, SEL, unsigned, unsigned, unsigned))objc_msgSend)(g_fpview, sel_registerName("sendFlashKey:keyCode:modifiers:"), ch0, mk, 0); } else [g_fpview keyUp:ev]; } else [w sendEvent:ev];
+      |                                                                                                                                                                                                                                                                       ^
+host/host.m:105:263: note: include the header <objc/message.h> or explicitly provide a declaration for 'objc_msgSend'
+1 error generated.

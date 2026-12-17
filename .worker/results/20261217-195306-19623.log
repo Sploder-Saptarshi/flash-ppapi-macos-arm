@@ -1,0 +1,7 @@
+host/host.m:105:263: note: include the header <objc/message.h> or explicitly provide a declaration for 'objc_msgSend'
+1 error generated.
+input inst=-2010462467 type=7 S=0x12c023600 shm=0x108920000
+input inst=-2010462467 type=7 S=0x12c023600 shm=0x108920000
+input inst=-2010462467 type=8 S=0x12c023600 shm=0x108920000
+input inst=-2010462467 type=8 S=0x12c023600 shm=0x108920000
+view inst=-2010462467 400x300
