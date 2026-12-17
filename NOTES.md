@@ -57,3 +57,14 @@ opens the window and renders the SWF (red 400x300) exactly like the shipped app
 Outside a bundle (plain `runcore`) no window appears: mainBundle context is required.
 Next: PPAPI shim that is the .plugin's executable, hosts the core in-process, redirects the
 FP_FPContentView GL surface to a shared IOSurface/PBO readback feeding PPB_Graphics2D/3D.
+
+## Milestone 4: end-to-end Pepper plugin (verified, macos-26 arm64 runner)
+`tests/electron_shim.sh` builds `Flash.plugin` (plugin/shim.c = PPP_* shim; host/host.m = child host that loads the
+converted core and hooks `-[NSOpenGLContext flushBuffer]` to glReadPixels into shared memory, shared/frame.h).
+Electron 11.5.0 arm64 `--ppapi-flash-path` loads it, shim spawns the hosted native arm64 core, frames are copied
+to PPB_ImageData -> PPB_Graphics2D. Static red SWF and animated SWF (tools/mkswf_anim.py) display in the Electron page.
+Headers: third_party/ppapi (Chromium 87.0.4280.141 ppapi/c).
+Perf on the headless runner (software GL, ~20 rAF/s ceiling for plain Chromium): core flush 49/s standalone-equivalent,
+~10-14 frames/s delivered through Graphics2D, i.e. limited by Chromium's compositor here, not by the core
+(tests/bench.sh). Needs a real-GPU machine for a true parity number.
+TODO: input events (PPP_InputEvent -> NSEvent injection in host), PPB_URLLoader for http SWFs, resize, sandbox.
