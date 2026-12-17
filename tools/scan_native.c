@@ -11,10 +11,14 @@ int main(int argc,char**argv){
   const struct mach_header_64*mh=0; intptr_t slide=0;
   for(uint32_t i=0;i<_dyld_image_count();i++){const char*n=_dyld_get_image_name(i); if(strstr(n,"core.bundle")){mh=(void*)_dyld_get_image_header(i);slide=_dyld_get_image_vmaddr_slide(i);}}
   printf("mh=%p slide=%lx\n",mh,(long)slide);
-  unsigned long sz; uint8_t*cs=getsectiondata(mh,"__TEXT","__cstring",&sz);
   const char*needle="ExternalInterface\0""8_initJS"; uint8_t*p=0;
-  for(unsigned long i=0;i+30<sz;i++) if(!memcmp(cs+i,needle,26)){p=cs+i;break;}
-  printf("cstring=%p sz=%lx str=%p (off in img %lx)\n",cs,sz,p,(unsigned long)((uint8_t*)p-(uint8_t*)mh));
+  { const struct load_command*l=(void*)(mh+1);
+    for(uint32_t i=0;i<mh->ncmds&&!p;i++,l=(void*)((char*)l+l->cmdsize)){
+      if(l->cmd!=LC_SEGMENT_64)continue; const struct segment_command_64*s=(void*)l;
+      if(!strncmp(s->segname,"__LINKEDIT",10)||!strncmp(s->segname,"__PAGEZERO",10))continue;
+      uint8_t*b=(uint8_t*)(s->vmaddr+slide);
+      for(uint64_t o=0;o+26<s->filesize&&!p;o++) if(!memcmp(b+o,needle,26)){p=b+o;printf("found in %s\n",s->segname);} } }
+  printf("str=%p (img+%lx)\n",p,(unsigned long)(p-(uint8_t*)mh));
   if(!p)return 2;
   uint8_t*lst=p+18; // member list string "8_initJS,..."
   const struct load_command*lc=(void*)(mh+1);
