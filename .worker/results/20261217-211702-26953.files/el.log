@@ -1,0 +1,27 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:54977) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[shim] url_util=0x110aace60 var=0x110c64748
+[shim] init core=0x110e35fe0 g2d=0x110aab430 img=0x110aab5e8 inst=0x110aab888 view=0x110aac4f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=-1776146243 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[shim] view inst=-1776146243 400x300
+[shim] broker connect result=0
+[shim] FPS inst=-1776146243 mode=1 core=9.0 delivered=9.0 create=0.82ms copy=0.05ms flushlat=17.9ms
+[shim] FPS inst=-1776146243 mode=1 core=2.0 delivered=10.9 create=0.00ms copy=0.03ms flushlat=28.5ms
+[shim] FPS inst=-1776146243 mode=1 core=2.5 delivered=13.4 create=0.00ms copy=0.03ms flushlat=67.5ms
+[shim] FPS inst=-1776146243 mode=1 core=2.5 delivered=16.0 create=0.00ms copy=0.03ms flushlat=51.0ms
+[shim] FPS inst=-1776146243 mode=1 core=2133400005.9 delivered=13.9 create=0.00ms copy=0.03ms flushlat=66.9ms
+[shim] FPS inst=-1776146243 mode=1 core=2136398939.1 delivered=10.9 create=0.00ms copy=0.03ms flushlat=83.8ms
+[shim] view inst=-1776146243 400x300
