@@ -1,0 +1,3 @@
+      43 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261217-214527-612.files/dec_raw.txt
+    /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/ghidra
+ERROR Abort due to error: ghidra.framework.store.LockException: Unable to lock project! /Users/runner/gproj/fp (HeadlessAnalyzer)  
