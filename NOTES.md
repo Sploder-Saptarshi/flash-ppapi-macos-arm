@@ -133,3 +133,15 @@ M_FRAME=10 {w,h,top-down BGRA}. Broker spawns the host, bridges shm<->TCP, lates
 semantics, kills host on disconnect. Verified (tests/sandbox.sh, tests/sandbox_ctrl.sh):
 rendering works with sandbox ON; mouse-down marker appears; input events reach host.
 Test envs: SANDBOX=1 (keep sandbox), BROKER=1 (start broker). Loopback only.
+
+### ExternalInterface: AS2 bootstrap found (tools/as2dis.py)
+The player's global AS2 bootstrap is plain bytecode in core.bundle: ActionConstantPool at file
+0x9531a2 (572 strings), code from 0x9558b0 (disassemble: dump bytes via tools/dump_as2.sh,
+`python3 -I tools/as2dis.py <b64>`). It binds ExternalInterface with
+`ASSetNative(flash.external.ExternalInterface, 14, "8_initJS,8_objectID,8_addCallback,8_evalJS,8_callOut,...")`
+(natives class 14, idx 0..8) and `ASSetNativeAccessor(..., 14, "8available", 100)`, i.e.
+`available` = native (14,100); `addCallback()` bails when `available` is false. So the missing
+piece is the C++ native table entries for class 14 (stubbed/false in the standalone). Next: locate
+the (class,idx)->fn dispatch for ASnative (runtime lldb bp on ASnative(14,100) via a probe SWF),
+then hook 14,100 (true), 14,1 (objectID), 14,2 addCallback, 14,4 callOut(xml)->xml and call
+`_callIn` for host->AS calls. Sandbox ON + broker (loopback) verified for Sploder play/ppg + cookies.
