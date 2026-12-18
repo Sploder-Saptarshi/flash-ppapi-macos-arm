@@ -9,7 +9,16 @@ find /tmp/ppdmg2 -maxdepth 5 | head -30
 PK=$(find /tmp/ppdmg2 -name "*.pkg" | head -1); echo "pkg=$PK"
 pkgutil --expand-full "$PK" pkgx 2>&1 | tail -2; find pkgx -iname "*Pepper*" | head
 L=$(find pkgx /tmp/ppdmg2 -name "PepperFlashPlayer.plugin.lzma" | head -1); echo "lzma=$L"
-python3 ../../tools/extract_ppapi.py "$L" pp.macho; file pp.macho
+python3 ../../tools/extract_ppapi.py "$L" pp.macho; python3 - <<'PY'
+import struct
+d=open('pp.macho','rb').read(); ncmds=struct.unpack_from('<I',d,16)[0]; off=32; end=0
+for _ in range(ncmds):
+    c,sz=struct.unpack_from('<II',d,off)
+    if c==0x19: fo,fs=struct.unpack_from('<QQ',d,off+40); end=max(end,fo+fs)
+    off+=sz
+print('mach-o end',end,'of',len(d)); open('pp.macho','wb').write(d[:end])
+PY
+file pp.macho
 P=$PWD/PepperFlashPlayer.plugin; mkdir -p $P/Contents/MacOS; cp pp.macho $P/Contents/MacOS/PepperFlashPlayer; chmod +x $P/Contents/MacOS/PepperFlashPlayer
 cat > $P/Contents/Info.plist <<'X'
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict>
