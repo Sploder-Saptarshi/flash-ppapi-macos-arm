@@ -1,0 +1,6 @@
+total 0
+drwxr-xr-x   3 runner  staff    96 Dec 18 01:09 .
+drwxr-x---+ 43 runner  staff  1376 Dec 18 01:09 ..
+-rw-r--r--   1 runner  staff     0 Dec 18 01:09 import.log
+ls: /opt/homebrew/Cellar/ghidra: No such file or directory
+notinstalled
