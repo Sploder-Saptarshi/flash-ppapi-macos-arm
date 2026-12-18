@@ -1,0 +1,306 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /Users/runner/Library/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /Users/runner/Library/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (970 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+WARN  OS Truststore load failed: X509 trusted CA certificates not found (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2174 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/FileFormats/ghidra_scripts
+    /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/ghidra
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/8051/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/BSim/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Swift/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/PDB/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/BytePatterns/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/PyGhidra/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Base/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: /Users/runner/gproj/fp (HeadlessAnalyzer)  
+INFO  Opening project: /Users/runner/gproj/fp (HeadlessProject)  
+INFO  REPORT: Processing project file: /core.bundle (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: Decomp.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/ghidra/Decomp.java (HeadlessAnalyzer)  
+INFO  Decomp.java> === FUN_1003ef450 @ 1003ef450 === (GhidraScript)  
+INFO  Decomp.java> 
+undefined8 * FUN_1003ef450(undefined8 *param_1,undefined8 param_2,int param_3)
+
+{
+  undefined8 *puVar1;
+  void *pvVar2;
+  bool bVar3;
+  shmatt_t sVar4;
+  uid_t uVar5;
+  int iVar6;
+  undefined4 *puVar7;
+  long lVar8;
+  void *pvVar9;
+  ulong uVar10;
+  uint uVar11;
+  long *plVar12;
+  int *piVar13;
+  __shmid_ds_new local_a0;
+  long local_48;
+  
+  local_48 = *(long *)PTR____stack_chk_guard_100a68190;
+  *param_1 = &DAT_100aced70;
+  FUN_10010e010(param_1,&DAT_100acea60,param_2);
+  puVar1 = param_1 + 6;
+  FUN_10010bbfc(puVar1,&DAT_100acea70);
+  *param_1 = &DAT_100ace8f0;
+  param_1[6] = &DAT_100ace9e8;
+  plVar12 = param_1 + 8;
+  *plVar12 = 0;
+  param_1[9] = 0;
+  param_1[10] = 0xffffffffffffffff;
+  param_1[0xb] = 0;
+  *(undefined1 *)(param_1 + 0xc) = 0;
+  puVar7 = (undefined4 *)FUN_100755d50(4,0,1);
+  *puVar7 = 0;
+  param_1[0xb] = puVar7;
+  *(char *)(param_1 + 0xc) = (char)param_3;
+  if (param_3 == 0) {
+    _pthread_setspecific(*(pthread_key_t *)(DAT_100b64970 + 0x2b0),(void *)0x0);
+  }
+  else {
+    _pthread_setspecific(*(pthread_key_t *)(DAT_100b64970 + 0x428),(void *)0x0);
+  }
+  if (*(char *)(param_1 + 0xc) == '\0') {
+    lVar8 = _sem_open(DAT_100b3c928,0x200);
+    uVar11 = 0;
+    param_1[10] = lVar8;
+  }
+  else {
+    uVar5 = _getuid();
+    uVar11 = uVar5 + (uVar5 << 0xf ^ 0xffffffff);
+    uVar11 = (uVar11 ^ uVar11 >> 10) * 9;
+    uVar11 = (uVar11 ^ uVar11 >> 6) * 0x4005;
+    uVar11 = uVar11 ^ uVar11 >> 0x10;
+    if (uVar11 == 0) {
+      uVar11 = 1;
+    }
+    _snprintf((char *)&local_a0,0x14,"%u",uVar11);
+    lVar8 = _sem_open(&local_a0,0x200);
+    param_1[10] = lVar8;
+  }
+  if (lVar8 == -1) goto LAB_1003ef76c;
+  iVar6 = _sem_wait();
+  if (iVar6 == -1) {
+    bVar3 = false;
+  }
+  else {
+    piVar13 = (int *)param_1[0xb];
+    if (*(char *)(param_1 + 0xc) == '\0') {
+      iVar6 = _shmget(0x53414e44,0xfc10,0x3b6);
+      if (iVar6 == -1) goto LAB_1003ef6e8;
+      local_a0.shm_internal = (void *)0x0;
+      local_a0.shm_ctime._4_4_ = 0;
+      local_a0._40_8_ = 0;
+      local_a0.shm_lpid = 0;
+      local_a0.shm_cpid = 0;
+      local_a0.shm_dtime._4_4_ = 0;
+      local_a0.shm_ctime._0_4_ = 0;
+      local_a0._48_8_ = 0;
+      local_a0.shm_perm.cuid = 0;
+      local_a0.shm_perm.cgid = 0;
+      local_a0.shm_perm.uid = 0;
+      local_a0.shm_perm.gid = 0;
+      local_a0.shm_segsz = 0;
+      local_a0.shm_perm.mode = 0;
+      local_a0.shm_perm._seq = 0;
+      local_a0.shm_perm._key = 0;
+      _shmctl(iVar6,2,&local_a0);
+LAB_1003ef66c:
+      sVar4 = local_a0.shm_nattch;
+      *piVar13 = iVar6;
+      iVar6 = 0x1b6;
+      if (*(char *)(param_1 + 0xc) != '\0') {
+        iVar6 = 0x180;
+      }
+      pvVar9 = _shmat(*(int *)param_1[0xb],(void *)0x0,iVar6);
+      pvVar2 = (void *)0x0;
+      if (pvVar9 != (void *)0xffffffffffffffff) {
+        pvVar2 = pvVar9;
+      }
+      *plVar12 = (long)pvVar2;
+      if (pvVar2 != (void *)0x0) {
+        FUN_10010bdc0(puVar1,pvVar2,sVar4 == 0);
+        uVar10 = FUN_10010bde8(puVar1);
+        if ((uVar10 & 1) == 0) {
+          _shmdt((void *)*plVar12);
+          FUN_10010bdc0(puVar1,0,0);
+          *plVar12 = 0;
+        }
+      }
+      bVar3 = true;
+    }
+    else {
+      iVar6 = _shmget(uVar11,0xfc10,0x380);
+      if (iVar6 != -1) {
+        local_a0.shm_internal = (void *)0x0;
+        local_a0.shm_ctime._4_4_ = 0;
+        local_a0._40_8_ = 0;
+        local_a0.shm_lpid = 0;
+        local_a0.shm_cpid = 0;
+        local_a0.shm_dtime._4_4_ = 0;
+        local_a0.shm_ctime._0_4_ = 0;
+        local_a0._48_8_ = 0;
+        local_a0.shm_perm.cuid = 0;
+        local_a0.shm_perm.cgid = 0;
+        local_a0.shm_perm.uid = 0;
+        local_a0.shm_perm.gid = 0;
+        local_a0.shm_segsz = 0;
+        local_a0.shm_perm.mode = 0;
+        local_a0.shm_perm._seq = 0;
+        local_a0.shm_perm._key = 0;
+        _shmctl(iVar6,2,&local_a0);
+        goto LAB_1003ef66c;
+      }
+LAB_1003ef6e8:
+      bVar3 = false;
+    }
+    _sem_post(param_1[10]);
+  }
+  if (*plVar12 == 0) {
+    piVar13 = ___error();
+    if (*piVar13 == 0x18) {
+      *(undefined4 *)((long)param_1 + 0x2c) = 1;
+      *(undefined1 *)(param_1 + 5) = 1;
+    }
+    if (bVar3) {
+      piVar13 = (int *)param_1[0xb];
+      local_a0.shm_internal = (void *)0x0;
+      local_a0.shm_ctime._4_4_ = 0;
+      local_a0._40_8_ = 0;
+      local_a0.shm_lpid = 0;
+      local_a0.shm_cpid = 0;
+      local_a0.shm_dtime._4_4_ = 0;
+      local_a0.shm_ctime._0_4_ = 0;
+      local_a0._48_8_ = 0;
+      local_a0.shm_perm.cuid = 0;
+      local_a0.shm_perm.cgid = 0;
+      local_a0.shm_perm.uid = 0;
+      local_a0.shm_perm.gid = 0;
+      local_a0.shm_segsz = 0;
+      local_a0.shm_perm.mode = 0;
+      local_a0.shm_perm._seq = 0;
+      local_a0.shm_perm._key = 0;
+      _shmctl(*piVar13,2,&local_a0);
+      if (local_a0.shm_nattch == 0) {
+        _shmctl(*piVar13,0,(__shmid_ds_new *)0x0);
+        *piVar13 = 0;
+      }
+    }
+    if (param_1[10] != 0) {
+      _sem_close();
+      param_1[10] = 0;
+    }
+  }
+LAB_1003ef76c:
+  if (*(long *)PTR____stack_chk_guard_100a68190 != local_48) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail();
+  }
+  return param_1;
+}
+
+ (GhidraScript)  
+INFO  Decomp.java> === FUN_1004240d8 @ 1004240d8 === (GhidraScript)  
+INFO  Decomp.java> 
+bool FUN_1004240d8(void)
+
+{
+  long lVar1;
+  
+  lVar1 = _sem_open("SandboxingDetectionTest",0x200);
+  if (lVar1 != -1) {
+    _sem_close();
+  }
+  return lVar1 == -1;
+}
+
+ (GhidraScript)  
+INFO  Decomp.java> === FUN_1003efa38 @ 1003efa38 === (GhidraScript)  
+INFO  Decomp.java> 
+void * FUN_1003efa38(long param_1)
+
+{
+  int iVar1;
+  void *pvVar2;
+  pthread_key_t pVar3;
+  ulong uVar4;
+  pthread_key_t *ppVar5;
+  
+  if ((*(long *)(param_1 + 0x40) == 0) || (*(long *)(param_1 + 0x58) == 0)) {
+    return (void *)0x0;
+  }
+  if (*(char *)(param_1 + 0x60) == '\0') {
+    pvVar2 = _pthread_getspecific(*(pthread_key_t *)(DAT_100b64970 + 0x2b0));
+    if ((int)pvVar2 < 1) {
+      if ((*(long *)(param_1 + 0x50) == 0) || (iVar1 = _sem_wait(), iVar1 == -1)) {
+        pVar3 = *(pthread_key_t *)(DAT_100b64970 + 0x2b0);
+        pvVar2 = (void *)0x0;
+      }
+      else {
+        uVar4 = FUN_1003ef3c0();
+        *(ulong *)(param_1 + 0x48) = uVar4 & 0xffffffff;
+        pVar3 = *(pthread_key_t *)(DAT_100b64970 + 0x2b0);
+        pvVar2 = (void *)0x1;
+      }
+    }
+    else {
+      pvVar2 = (void *)(long)((int)pvVar2 + 1);
+      pVar3 = *(pthread_key_t *)(DAT_100b64970 + 0x2b0);
+    }
+    _pthread_setspecific(pVar3,pvVar2);
+    ppVar5 = (pthread_key_t *)(DAT_100b64970 + 0x2b0);
+  }
+  else {
+    pvVar2 = _pthread_getspecific(*(pthread_key_t *)(DAT_100b64970 + 0x428));
+    if ((int)pvVar2 < 1) {
+      if ((*(long *)(param_1 + 0x50) == 0) || (iVar1 = _sem_wait(), iVar1 == -1)) {
+        pVar3 = *(pthread_key_t *)(DAT_100b64970 + 0x428);
+        pvVar2 = (void *)0x0;
+      }
+      else {
+        uVar4 = FUN_1003ef3c0();
+        *(ulong *)(param_1 + 0x48) = uVar4 & 0xffffffff;
+        pVar3 = *(pthread_key_t *)(DAT_100b64970 + 0x428);
+        pvVar2 = (void *)0x1;
+      }
+    }
+    else {
+      pvVar2 = (void *)(long)((int)pvVar2 + 1);
+      pVar3 = *(pthread_key_t *)(DAT_100b64970 + 0x428);
+    }
+    _pthread_setspecific(pVar3,pvVar2);
+    ppVar5 = (pthread_key_t *)(DAT_100b64970 + 0x428);
+  }
+  pvVar2 = _pthread_getspecific(*ppVar5);
+  return pvVar2;
+}
+
+ (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /core.bundle (HeadlessAnalyzer)  
