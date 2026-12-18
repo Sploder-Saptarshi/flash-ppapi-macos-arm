@@ -1,0 +1,35 @@
+host pid=74026
+20
+   1        0x1ab99e000 -        0x1ab99e512  com.apple.audio.units.AudioUnit (1.14 - 1.14) <9FA70ACC-428D-3929-8412-0D9C183A9BA3> /System/Library/Frameworks/AudioUnit.framework/Versions/A/AudioUnit
+   1           1022 HALC_IOThread::Entry(void*)  (in CoreAudio) + 88  [0x191bcd38c]
+   1             1022 invocation function for block in HALC_ProxyIOContext::HALC_ProxyIOContext(unsigned int, unsigned int)  (in CoreAudio) + 172  [0x191a0eb04]
+   1               11 HALC_ProxyIOContext::IOWorkLoop()  (in CoreAudio) + 10448  [0x191a11a70]
+   1               1011 HALC_ProxyIOContext::IOWorkLoop()  (in CoreAudio) + 4952  [0x191a104f8]
+Audio:
+
+    Devices:
+
+        Apple Virtual Sound Device:
+
+          Default Input Device: Yes
+          Input Channels: 2
+          Manufacturer: Apple Inc.
+          Current SampleRate: 48000
+          Transport: Built-in
+          Input Source: Microphone
+
+        Apple Virtual Sound Device:
+
+          Default Output Device: Yes
+          Default System Output Device: Yes
+          Manufacturer: Apple Inc.
+          Output Channels: 2
+          Current SampleRate: 48000
+2026-12-18 00:40:43.931 Df coreaudiod[201:597f3] [com.apple.coreaudio:AMCP]   HALS_IOContext_Legacy_Impl.cpp:4808  AllowNegotiateAdaptInSetComposition: useCaseID = 0, isServerBuild = true, isIsolatedU
+2026-12-18 00:40:43.934 Df coreaudiod[201:5b545] [com.apple.coreaudio:AMCP]   HALS_IOContext_Legacy_Impl.cpp:4808  AllowNegotiateAdaptInSetComposition: useCaseID = 0, isServerBuild = true, isIsolatedU
+2026-12-18 00:40:43.937 Df coreaudiod[201:597f3] [com.apple.coreaudio:AMCP]   HALS_IOContext_Legacy_Impl.cpp:4808  AllowNegotiateAdaptInSetComposition: useCaseID = 0, isServerBuild = true, isIsolatedU
+2026-12-18 00:40:43.939 Df coreaudiod[201:597f3] [com.apple.coreaudio:AMCP]   HALS_IOContext_Legacy_Impl.cpp:4808  AllowNegotiateAdaptInSetComposition: useCaseID = 0, isServerBuild = true, isIsolatedU
+2026-12-18 00:40:43.941 Df coreaudiod[201:5b545] [com.apple.coreaudio:AMCP]   HALS_IOContext_Legacy_Impl.cpp:4808  AllowNegotiateAdaptInSetComposition: useCaseID = 0, isServerBuild = true, isIsolatedU
+2026-12-18 00:40:43.943 Df coreaudiod[201:597f3] [com.apple.coreaudio:AMCP]   HALS_IOContext_Legacy_Impl.cpp:4808  AllowNegotiateAdaptInSetComposition: useCaseID = 0, isServerBuild = true, isIsolatedU
+2026-12-18 00:40:43.945 Df coreaudiod[201:5afeb] [com.apple.Accessibility:AXHearingHalPlugin] IsHidden: 1
+2026-12-18 00:40:43.947 Df coreaudiod[201:5b545] [com.apple.Accessibility:AXHearingHalPlugin] IsHidden: 1
