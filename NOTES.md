@@ -238,3 +238,6 @@ Page JS `document.querySelector('object').scrollEvent(-1)` on the real ppg.php e
 
 ### x86 baseline retry (--no-sandbox --single-process)
 x86_64 Electron 11.5.0 under Rosetta on the GitHub runner exits with SIGSEGV before loading any page, so no x86 fps/behaviour baseline is obtainable on this runner (arm64 side measured fine). A real Apple Silicon Mac with Rosetta is needed for that comparison.
+
+### Context menu (user-observed)
+User reports the right-click context menu looks the same as / very similar to the standalone player's; no difference vs the non-ARM version noticed. Treated as acceptable parity.
