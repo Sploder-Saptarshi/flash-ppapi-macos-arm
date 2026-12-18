@@ -224,3 +224,9 @@ Page JS `document.querySelector('object').scrollEvent(-1)` on the real ppg.php e
 ### x86 Pepper "update" overlay: what is known (attempt 11, fs_usage trace)
 `fs_usage -f filesys,network` while the x86 plugin shows "Please update to the latest version": the plugin process only stats its own bundle and `Pepper Data/Shockwave Flash/WritableRoot/#SharedObjects/*/macromedia.com/support/flashplayer/sys/settings.so`; no mms.cfg, no Adobe hosts, no network. So the "Adobe Flash Player is too old / update" decision is internal to the closed plugin (the same UI string block also holds the region/licensing/enterprise-error messages), and is not driven by files, network or (apparently) the clock (2026 clock -> "region" message; 2020 clocks, builds 465 and 330 -> "update"). Defeating it needs a disassembly-level patch of the x86 binary (27 MB; strings at file offset 0x11eb20d in 32.0.0.330) - not done.
 - x86 run (fixed mount, 465): plugin registers as Shockwave Flash 32.0 r0, but x86 Electron GPU+network service crash under Rosetta, no beacons; retry with in-process GPU/network.
+
+## x86 baseline outcome (final)
+- Earlier x86 attempts 5-11 were invalid: a stale dmg mount made all of them load the CN build. Fixed (fresh mountpoint).
+- With the real global 32.0.0.465 plugin under Rosetta (clock 2020-12-20), Electron registers "Shockwave Flash 32.0 r0" and the embed loads, then the renderer is killed ("NOT SANDBOXED ... Renderer process killed"), no macOS crash report is produced; GPU/network service crashes appear under Rosetta. No x86 fps could be obtained on the CI runner.
+- Worker stalls came from a git rebase race (queue push vs result push); tools/worker.sh now recovers (sync_branch).
+- arm64 (EI-free beacon SWF, 60 fps stage): ~45-59 fps steady after a slow first sample.
