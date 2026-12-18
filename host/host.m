@@ -14,6 +14,23 @@
 #include <limits.h>
 #include <stdlib.h>
 
+/* LocalConnection diagnostics: the core uses a SysV shm segment + POSIX semaphore; interpose to log (FLASH_TRACE). */
+#include <semaphore.h>
+#include <sys/shm.h>
+#include <stdarg.h>
+#include <errno.h>
+#define LCI(new_, old_) __attribute__((used)) static struct { const void *n; const void *o; } _lci_##old_ __attribute__((section("__DATA,__interpose"))) = { (const void *)(unsigned long)&new_, (const void *)(unsigned long)&old_ }
+static sem_t *lc_sem_open(const char *n, int fl, ...) {
+  va_list ap; va_start(ap, fl); int mode = va_arg(ap, int); unsigned val = va_arg(ap, unsigned); va_end(ap);
+  sem_t *r = sem_open(n, fl, (mode_t)mode, val); int e = errno;
+  if (getenv("FLASH_TRACE")) fprintf(stderr, "[host] lc sem_open(%s, 0x%x, mode=%o, val=%u) -> %p errno=%d\n", n, fl, mode, val, (void *)r, r == SEM_FAILED ? e : 0);
+  errno = e; return r; }
+static int lc_shmget(key_t k, size_t sz, int fl) { int r = shmget(k, sz, fl); int e = errno;
+  if (getenv("FLASH_TRACE")) fprintf(stderr, "[host] lc shmget(key=0x%x, %zu, 0%o) -> %d errno=%d\n", (unsigned)k, sz, fl, r, r < 0 ? e : 0); errno = e; return r; }
+static void *lc_shmat(int id, const void *a, int fl) { void *r = shmat(id, a, fl); int e = errno;
+  if (getenv("FLASH_TRACE")) fprintf(stderr, "[host] lc shmat(%d, 0%o) -> %p errno=%d\n", id, fl, r, r == (void *)-1 ? e : 0); errno = e; return r; }
+LCI(lc_sem_open, sem_open); LCI(lc_shmget, shmget); LCI(lc_shmat, shmat);
+
 static FrameShm *g_shm;
 static void (*orig_flush)(id, SEL);
 
