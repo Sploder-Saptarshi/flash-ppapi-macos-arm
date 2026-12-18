@@ -1,0 +1,69 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:35488) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[shim] ei ifaces: instance_private=0x1132fb870 var_deprecated=0x113823828 flash_messageloop=0x1132fcaf8
+[shim] url_util=0x1132fce60 var=0x1134b4748
+[shim] init core=0x113685fe0 g2d=0x1132fb430 img=0x1132fb5e8 inst=0x1132fb888 view=0x1132fc4f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=-1139205495 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_self.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_self.swf
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] broker connect result=0
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[35488:1218/035946.797051:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] view inst=-1139205495 200x100
+[shim] ei eval function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</p
+[shim] ei eval -> (null)
+[shim] ei eval try { __flash__toXML(console.log("LC self connected")) ; } catch (e) { "<undefined/>"; }
+[page] LC self connected
+[35488:1218/035947.251178:INFO:CONSOLE(1)] "LC self connected", source:  (1)
+[shim] ei eval -> <undefined/>
+[shim] FPS inst=-1139205495 mode=1 core=3.0 delivered=3.0 create=0.05ms copy=0.02ms flushlat=33.9ms
+[shim] ei eval try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self send issued
+[35488:1218/035949.367913:INFO:CONSOLE(1)] "LC self send issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self status level=error
+[35488:1218/035949.513982:INFO:CONSOLE(1)] "LC self status level=error", source:  (1)
+[shim] FPS inst=-1139205495 mode=1 core=2140556803.2 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] ei eval try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self send issued
+[35488:1218/035951.554440:INFO:CONSOLE(1)] "LC self send issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self status level=error
+[35488:1218/035951.578587:INFO:CONSOLE(1)] "LC self status level=error", source:  (1)
+[shim] FPS inst=-1139205495 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] ei eval try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self send issued
+[35488:1218/035953.590621:INFO:CONSOLE(1)] "LC self send issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self status level=error
+[35488:1218/035953.672379:INFO:CONSOLE(1)] "LC self status level=error", source:  (1)
+[shim] FPS inst=-1139205495 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1139205495 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-1139205495 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] view inst=-1139205495 200x100

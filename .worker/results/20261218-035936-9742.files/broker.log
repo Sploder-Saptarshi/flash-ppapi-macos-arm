@@ -1,0 +1,52 @@
+[broker] listening on 127.0.0.1:47625 host dir /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS
+[broker] client 0 spawn rc=0 pid=35613 url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_self.swf 0x0
+[host] ei hooks installed slide=0xd7e0000
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei evalJS(try { __flash__toXML(console.log("LC self connected")) ; } catch (e) { "<undefined/>"; })
+[host] resize 400x300 -> 200x100
+[host] ei evalJS(try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; })
+[broker] listening on 127.0.0.1:47625 host dir /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS
+[broker] client 0 spawn rc=0 pid=36106 url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_recv2.swf 0x0
+[broker] client 1 spawn rc=0 pid=36107 url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_send2.swf 200x100
+[host] ei hooks installed slide=0x90e4000
+[host] ei hooks installed slide=0xa158000
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei evalJS(try { __flash__toXML(console.log("LC recv connected domain=localhost")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send listening domain=localhost")) ; } catch (e) { "<undefined/>"; })
+[host] resize 400x300 -> 200x100
+[host] resize 400x300 -> 200x100
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #1 issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #2 issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #3 issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #4 issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })

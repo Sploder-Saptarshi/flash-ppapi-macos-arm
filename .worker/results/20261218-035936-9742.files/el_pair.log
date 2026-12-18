@@ -1,0 +1,99 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:36097) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[36097:1218/040005.814609:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] ei ifaces: instance_private=0x10f04f870 var_deprecated=0x10f577828 flash_messageloop=0x10f050af8
+[shim] url_util=0x10f050e60 var=0x10f208748
+[shim] init core=0x10f3d9fe0 g2d=0x10f04f430 img=0x10f04f5e8 inst=0x10f04f888 view=0x10f0504f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=81189101 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_recv2.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_recv2.swf
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] DidCreate inst=2113151717 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_send2.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_send2.swf
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] broker connect result=0
+[shim] view inst=81189101 200x100
+[shim] view inst=2113151717 200x100
+[shim] broker connect result=0
+[shim] ei eval function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</p
+[shim] ei eval -> (null)
+[shim] ei eval function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</p
+[shim] ei eval -> (null)
+[shim] ei eval try { __flash__toXML(console.log("LC recv connected domain=localhost")) ; } catch (e) { "<undefined/>"; }
+[shim] [page] LC recv connected domain=localhost
+ei eval -> <undefined/>
+[shim] ei eval try { __flash__toXML(console.log("LC send listening domain=localhost")) ; } catch (e) { "<undefined/>"; }
+[36097:1218/040006.380721:INFO:CONSOLE(1)] "LC recv connected domain=localhost", source:  (1)
+[page] LC send listening domain=localhost
+[36097:1218/040006.381197:INFO:CONSOLE(1)] "LC send listening domain=localhost", source:  (1)
+[shim] ei eval -> <undefined/>
+[shim] FPS inst=81189101 mode=1 core=1.5 delivered=1.5 create=0.31ms copy=0.04ms flushlat=46.8ms
+[shim] FPS inst=2113151717 mode=1 core=1.5 delivered=1.5 create=1.02ms copy=0.04ms flushlat=61.4ms
+[shim] ei eval try { __flash__toXML(console.log("LC send #1 issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC send #1 issued
+[36097:1218/040008.432887:INFO:CONSOLE(1)] "LC send #1 issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC send status level=error
+[36097:1218/040008.525947:INFO:CONSOLE(1)] "LC send status level=error", source:  (1)
+[shim] FPS inst=81189101 mode=1 core=2144466382.3 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=2113151717 mode=1 core=2117736855.8 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] ei eval try { __flash__toXML(console.log("LC send #2 issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC send #2 issued
+[36097:1218/040010.545258:INFO:CONSOLE(1)] "LC send #2 issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; }
+[page] LC send status level=error
+[shim] ei eval -> <undefined/>
+[36097:1218/040010.552896:INFO:CONSOLE(1)] "LC send status level=error", source:  (1)
+[shim] FPS inst=81189101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=2113151717 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] ei eval try { __flash__toXML(console.log("LC send #3 issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC send #3 issued
+[36097:1218/040012.588486:INFO:CONSOLE(1)] "LC send #3 issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC send status level=error
+[36097:1218/040012.594554:INFO:CONSOLE(1)] "LC send status level=error", source:  (1)
+[shim] FPS inst=81189101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=2113151717 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] ei eval try { __flash__toXML(console.log("LC send #4 issued")) ; } catch (e) { "<undefined/>"; }
+[page] LC send #4 issued
+[shim] ei eval -> <undefined/>
+[36097:1218/040014.685416:INFO:CONSOLE(1)] "LC send #4 issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC send status level=error
+[36097:1218/040014.707669:INFO:CONSOLE(1)] "LC send status level=error", source:  (1)
+[shim] FPS inst=81189101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=2113151717 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=81189101 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=2113151717 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] view inst=81189101 200x100
+[shim] view inst=2113151717 200x100
