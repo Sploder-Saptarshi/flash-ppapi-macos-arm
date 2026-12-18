@@ -1,0 +1,13 @@
+=== LC_PROBE=1
+   1 [page] LC self connected
+   3 [page] LC self send issued
+   3 [page] LC self status level=error
+  34 [host] lcprobe player=0x700102f000 [0x156]=0x7000201c58 [0x158]=0x0
+=== LC_PROBE=2
+   1 [page] LC self connected
+   1 [page] LC self send issued
+   3 [page] LC self status level=error
+   1 [shim] [page] LC self send issued
+   1 [shim] ei eval -> <undefined/>[page] LC self send issued
+  34 [host] lcprobe player=0x700102f000 [0x156]=0x7000201c58 [0x158]=0x0
+  34 [host] lcprobe player=0x700102f000 [0x156]=0x700046c230 [0x158]=0x0
