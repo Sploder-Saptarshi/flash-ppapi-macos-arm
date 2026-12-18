@@ -44,10 +44,12 @@ setTimeout(go, 4000);
 X
 cp work/fps.html work/x86/el/fps.html; cp work/fps.html work/el/fps.html
 pkill -f Electron; pkill -f "Flash Player.app"; pkill -f 'http.server 8123'; (cd work && nohup python3 -m http.server 8123 --bind 127.0.0.1 >$OUT/http.log 2>&1 &); sleep 1; cp work/fps.html work/fps_http.html; sed -i '' "s#file://$PWD/work/fps3.swf#http://127.0.0.1:8123/fps3.swf#" work/fps_http.html
-echo "== x86 Pepper under Rosetta"
+echo "== x86 Pepper under Rosetta (clock set to 2020 to dodge the EOL kill switch)"
+sudo systemsetup -setusingnetworktime off 2>&1 | tail -1; sudo date 061512002020.00; date
 (cd work/x86/el && arch -x86_64 env EL_FLAGS="--enable-logging=stderr --disable-gpu --disable-gpu-compositing" FLASH_VER=32.0.0.465 ELECTRON_ENABLE_LOGGING=1 PAGE="http://127.0.0.1:8123/fps_http.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=45000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
 sleep 10; : > $OUT/http.mark; ps aux | grep -i "[E]lectron" | cut -c1-200 | head -12 > $OUT/x86.ps; sleep 4; screencapture -x $OUT/x86.png; sleep 25; grep -a 'fps=' $OUT/http.log | cut -c1-120 > $OUT/x86.fps; cat $OUT/x86.ps; arch -x86_64 file work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer; codesign -dv work/x86/PepperFlashPlayer.plugin 2>&1 | head -5; otool -L work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer | head -12; grep -a -i "PLUGINS\|FPS\|arch\|rror\|ppapi\|plugin\|pepper\|flash" $OUT/x86.log | cut -c1-240 | head -40; ls -t ~/Library/Logs/DiagnosticReports | head -3; for f in $(ls -t ~/Library/Logs/DiagnosticReports/* | head -1); do head -30 "$f"; done
 pkill -f Electron; sleep 2
+sudo systemsetup -setusingnetworktime on 2>&1 | tail -1; sudo sntp -sS time.apple.com 2>&1 | tail -1; date
 : > $OUT/http.log
 echo "== our arm64"
 BUILD_ONLY=1 bash tests/electron_shim.sh > $OUT/build.log 2>&1
