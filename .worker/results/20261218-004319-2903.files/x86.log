@@ -1,0 +1,782 @@
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+(node:86287) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[86293:1218/004334.819284:VERBOSE1:gles2_cmd_decoder.cc(3854)] GL_EXT_packed_depth_stencil supported.
+[86302:1218/004334.835945:INFO:cpu_info.cc(53)] Available number of cores: 3
+[86300:1218/004335.044782:VERBOSE1:network_delegate.cc(32)] NetworkDelegate::NotifyBeforeURLRequest: http://127.0.0.1:8123/fps_http.html
+[86293:1218/004335.101617:VERBOSE1:gles2_cmd_decoder.cc(3854)] GL_EXT_packed_depth_stencil supported.
+[86300:1218/004335.133143:VERBOSE1:simple_index_file.cc(583)] Simple Cache Index is being restored from disk.
+[86302:1218/004335.330112:VERBOSE1:script_context.cc(273)] Created context:
+  extension id:           (none)
+  frame:                  0x70007e22b0
+  URL:                    
+  context_type:           WEB_PAGE
+  effective extension id: (none)
+  effective context type: WEB_PAGE
+[86302:1218/004335.331214:VERBOSE1:script_context.cc(273)] Created context:
+  extension id:           (none)
+  frame:                  0x0
+  URL:                    
+  context_type:           UNSPECIFIED
+  effective extension id: (none)
+  effective context type: UNSPECIFIED
+[86302:1218/004335.332559:VERBOSE1:dispatcher.cc(373)] Num tracked contexts: 1
+[page] PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 34.0 r0
+[86287:1218/004335.531850:INFO:CONSOLE(2)] "PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 34.0 r0", source: http://127.0.0.1:8123/fps_http.html (2)
+[86302:1218/004335.573976:VERBOSE1:html_plugin_element.cc(647)] EMBED Plugin URL: "http://127.0.0.1:8123/fps3.swf"
+[86302:1218/004335.574140:VERBOSE1:html_plugin_element.cc(648)] Loaded URL: "http://127.0.0.1:8123/fps3.swf"
+NOT SANDBOXED
+[86300:1218/004339.156825:VERBOSE1:network_delegate.cc(32)] NetworkDelegate::NotifyBeforeURLRequest: http://127.0.0.1:8123/fps3.swf
+[86293:1218/004339.193827:VERBOSE1:gles2_cmd_decoder.cc(3854)] GL_EXT_packed_depth_stencil supported.
+[page] %cElectron Security Warning (Insecure Resources) font-weight: bold; This renderer process loads resources using insecure
+  protocols. This exposes users of this app to unnecessary security risks.
+  Consider loading the following resources over HTTPS or FTPS. 
+- http://127.0.0.1:8123/fps3.swf
+  
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[86287:1218/004339.222070:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Resources) font-weight: bold; This renderer process loads resources using insecure
+  protocols. This exposes users of this app to unnecessary security risks.
+  Consider loading the following resources over HTTPS or FTPS. 
+- http://127.0.0.1:8123/fps3.swf
+  
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[86287:1218/004339.234517:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[page] Uncaught Error: Error: An invalid exception was thrown.
+[86287:1218/004340.567623:INFO:CONSOLE(3)] "Uncaught Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (3)
+[86330:1218/004344.195232:VERBOSE1:statistics_recorder.cc(428)] Collections of all histograms
+Histogram: ChildProcess.FieldTrials.CreateFromShmemSuccess recorded 1 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+2  O                                                                         (0 = 0.0%) {100.0%}
+
+Histogram: SharedMemory.MapBlockedForSecurity recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: ThreadPool.DetachDuration.ContentChild.Background recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.DetachDuration.ContentChild.Foreground recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.HeartbeatLatencyMicroseconds.ContentChild.BackgroundTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.HeartbeatLatencyMicroseconds.ContentChild.UserBlockingTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.HeartbeatLatencyMicroseconds.ContentChild.UserVisibleTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksBeforeDetach.ContentChild.Background recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksBeforeDetach.ContentChild.Foreground recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksRunWhileQueuing.ContentChild.BackgroundTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksRunWhileQueuing.ContentChild.UserBlockingTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksRunWhileQueuing.ContentChild.UserVisibleTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.TaskLatencyMicroseconds.ContentChild.BackgroundTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.TaskLatencyMicroseconds.ContentChild.UserBlockingTaskPriority recorded 2 samples, mean = 485.0 (flags = 0x1)
+0    ... 
+263  ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+317  ... 
+674  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+814  ... 
+
+Histogram: ThreadPool.TaskLatencyMicroseconds.ContentChild.UserVisibleTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: V8.Initializer.LoadV8Snapshot.Result recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: V8.Initializer.OpenV8File.Result recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+
+[86300:1218/004405.102339:VERBOSE1:statistics_recorder.cc(428)] Collections of all histograms
+Histogram: API.StorageAccess.AllowedRequests recorded 4 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (4 = 100.0%) {0.0%}
+2  ... 
+
+Histogram: AsyncDNS.ConfigChange recorded 1 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+2  O                                                                         (0 = 0.0%) {100.0%}
+
+Histogram: AsyncDNS.ConfigParseDuration recorded 1 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+2  ... 
+
+Histogram: AsyncDNS.ConfigParsePosix recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: AsyncDNS.HostParseResult recorded 1 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+2  O                                                                         (0 = 0.0%) {100.0%}
+
+Histogram: AsyncDNS.HostsChange recorded 1 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+2  O                                                                         (0 = 0.0%) {100.0%}
+
+Histogram: AsyncDNS.HostsParseDuration recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: AsyncDNS.ServerCount recorded 1 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+2  ... 
+
+Histogram: AsyncDNS.WatchStatus recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: ChildProcess.FieldTrials.CreateFromShmemSuccess recorded 1 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+2  O                                                                         (0 = 0.0%) {100.0%}
+
+Histogram: Cookie.CookieSourceScheme recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: Cookie.Count recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: Cookie.ExpirationDurationMinutes recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: Cookie.PriorityBlockingTime recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Cookie.PriorityLoadCount recorded 1 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+2  ... 
+
+Histogram: Cookie.Startup.NumberOfCookiesDeleted recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Cookie.Startup.TimeSpentDeletingCookies recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Cookie.TimeBlockedOnLoad recorded 1 samples, mean = 83.0 (flags = 0x1)
+0   ... 
+77  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+95  ... 
+
+Histogram: Cookie.TimeInitializeDB recorded 1 samples, mean = 80.0 (flags = 0x1)
+0   ... 
+77  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+95  ... 
+
+Histogram: Cookie.TimeKeyLoadDBQueueWait recorded 1 samples, mean = 82.0 (flags = 0x1)
+0   ... 
+77  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+95  ... 
+
+Histogram: Cookie.TimeKeyLoadTotalWait recorded 1 samples, mean = 85.0 (flags = 0x1)
+0   ... 
+77  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+95  ... 
+
+Histogram: Cookie.TimeLoad recorded 1 samples, mean = 82.0 (flags = 0x1)
+0   ... 
+77  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+95  ... 
+
+Histogram: Cookie.TimeLoadDBQueueWait recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Cookie.Type recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: HttpCache.AccessToDone recorded 2 samples, mean = 32.0 (flags = 0x1)
+0   ... 
+10  ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+12  ... 
+48  -----------------------------O                                            (1 = 50.0%) {50.0%}
+57  ... 
+
+Histogram: HttpCache.AccessToDone.SentRequest recorded 2 samples, mean = 32.0 (flags = 0x1)
+0   ... 
+10  ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+12  ... 
+48  -----------------------------O                                            (1 = 50.0%) {50.0%}
+57  ... 
+
+Histogram: HttpCache.AfterSend.NotCached recorded 2 samples, mean = 27.0 (flags = 0x1)
+0   ... 
+8   ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+10  ... 
+40  -----------------------------O                                            (1 = 50.0%) {50.0%}
+48  ... 
+
+Histogram: HttpCache.BeforeSend recorded 2 samples, mean = 4.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 50.0%)
+1  ... 
+8  ------------------------------------O                                     (1 = 50.0%) {50.0%}
+10 ... 
+
+Histogram: HttpCache.BeforeSend.NotCached recorded 2 samples, mean = 4.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 50.0%)
+1  ... 
+8  ------------------------------------O                                     (1 = 50.0%) {50.0%}
+10 ... 
+
+Histogram: HttpCache.EntryLockWait recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: HttpCache.HardReset recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: HttpCache.NetworkIsolationKeyPresent2 recorded 2 samples, mean = 2.0 (flags = 0x1)
+0  ... 
+2  ------------------------------------------------------------------------O (2 = 100.0%) {0.0%}
+3  O                                                                         (0 = 0.0%) {100.0%}
+
+Histogram: HttpCache.ParallelWritingPattern recorded 2 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (2 = 100.0%) {0.0%}
+2  ... 
+
+Histogram: HttpCache.Pattern recorded 2 samples, mean = 2.0 (flags = 0x1)
+0  ... 
+2  ------------------------------------------------------------------------O (2 = 100.0%) {0.0%}
+3  ... 
+
+Histogram: HttpCache.Pattern.MainFrameHTML recorded 1 samples, mean = 2.0 (flags = 0x1)
+0  ... 
+2  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+3  ... 
+
+Histogram: NQE.CachedNetworkQualityAvailable recorded 2 samples, mean = 0.5 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 50.0%)
+1  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+2  O                                                                         (0 = 0.0%) {100.0%}
+
+Histogram: NQE.EffectiveConnectionType.OnECTComputation recorded 6 samples, mean = 5.0 (flags = 0x1)
+0  ... 
+5  ------------------------------------------------------------------------O (6 = 100.0%) {0.0%}
+6  O                                                                         (0 = 0.0%) {100.0%}
+
+Histogram: NQE.Kbps.ObservationSource recorded 2 samples, mean = 3.5
+0  ... 
+3  ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+4  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+5  ... 
+
+Histogram: NQE.Kbps.OnECTComputation recorded 4 samples, mean = 1528.0 (flags = 0x1)
+0     ... 
+1347  ------------------------------------------------------------------------O (4 = 100.0%) {0.0%}
+1774  ... 
+
+Histogram: NQE.Prefs.ReadCount recorded 2 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (2 = 100.0%) {0.0%}
+2  O                                                                         (0 = 0.0%) {100.0%}
+
+Histogram: NQE.Prefs.ReadSize recorded 1 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+2  ... 
+
+Histogram: NQE.Prefs.WriteCount recorded 2 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (2 = 100.0%) {0.0%}
+2  O                                                                         (0 = 0.0%) {100.0%}
+
+Histogram: NQE.RTT.ObservationSource recorded 4 samples, mean = 5.0 (flags = 0x1)
+0  ... 
+3  ------------------------------------------------------------------------O (1 = 25.0%) {0.0%}
+4  ------------------------------------------------------------------------O (1 = 25.0%) {25.0%}
+5  O                                                                         (0 = 0.0%) {50.0%}
+6  ------------------------------------------------------------------------O (1 = 25.0%) {50.0%}
+7  ------------------------------------------------------------------------O (1 = 25.0%) {75.0%}
+8  ... 
+
+Histogram: NQE.RTT.OnECTComputation recorded 6 samples, mean = 118.3 (flags = 0x1)
+0    ... 
+81   ------------------------------------------------------------------------O (4 = 66.7%) {0.0%}
+96   ... 
+160  ------------------------------------O                                     (2 = 33.3%) {66.7%}
+190  ... 
+
+Histogram: NQE.TransportRTT.OnECTComputation recorded 5 samples, mean = 69.8 (flags = 0x1)
+0    ... 
+29   ------------------------------------------------------------------------O (3 = 60.0%) {0.0%}
+34   ... 
+114  ------------------------------------------------O                         (2 = 40.0%) {60.0%}
+135  ... 
+
+Histogram: Net.AlternativeServiceTypeForRequest recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: Net.Certificate.IgnoreCertificateErrorsSPKIListPresent recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Net.Certificate.IgnoreErrors recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: Net.CountOfQuicServerInfos recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Net.DNS.Request.TotalTime recorded 6 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (6 = 100.0%)
+10 ... 
+
+Histogram: Net.DNS.UpgradeConfig.Ineligible.DohSpecified recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Net.DNS.UpgradeConfig.Ineligible.UnhandledOptions recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Net.DNS_Resolution_And_TCP_Connection_Latency2 recorded 2 samples, mean = 1.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 50.0%)
+1  O                                                                         (0 = 0.0%) {50.0%}
+2  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+3  ... 
+
+Histogram: Net.HttpJob.PrefilterBytesRead recorded 2 samples, mean = 2611.0 (flags = 0x1)
+0     ... 
+488   ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+700   ... 
+4246  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+6089  ... 
+
+Histogram: Net.HttpJob.PrefilterBytesRead.Net recorded 2 samples, mean = 2611.0 (flags = 0x1)
+0     ... 
+488   ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+700   ... 
+4246  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+6089  ... 
+
+Histogram: Net.HttpJob.TotalTime recorded 2 samples, mean = 30.5 (flags = 0x1)
+0   ... 
+8   ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+10  ... 
+48  -----------------------------O                                            (1 = 50.0%) {50.0%}
+57  ... 
+
+Histogram: Net.HttpJob.TotalTimeNotCached recorded 2 samples, mean = 30.5 (flags = 0x1)
+0   ... 
+8   ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+10  ... 
+48  -----------------------------O                                            (1 = 50.0%) {50.0%}
+57  ... 
+
+Histogram: Net.HttpJob.TotalTimeSuccess recorded 2 samples, mean = 30.5 (flags = 0x1)
+0   ... 
+8   ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+10  ... 
+48  -----------------------------O                                            (1 = 50.0%) {50.0%}
+57  ... 
+
+Histogram: Net.HttpJob.TotalTimeSuccess.Priority4 recorded 1 samples, mean = 9.0 (flags = 0x1)
+0  ... 
+8  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+10 ... 
+
+Histogram: Net.HttpJob.TotalTimeSuccess.Priority5 recorded 1 samples, mean = 52.0 (flags = 0x1)
+0   ... 
+48  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+57  ... 
+
+Histogram: Net.HttpResponseCode recorded 2 samples, mean = 200.0 (flags = 0x1)
+0    ... 
+200  ------------------------------------------------------------------------O (2 = 100.0%) {0.0%}
+201  ... 
+
+Histogram: Net.HttpServerProperties.CountOfServers recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Net.HttpTimeToFirstByte recorded 2 samples, mean = 69.0 (flags = 0x1)
+0    ------------------------------------------------------------------------O (1 = 50.0%)
+10   ... 
+113  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+139  ... 
+
+Histogram: Net.KeepaliveStatisticsRecorder.PeakInflightRequests2 recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Net.KeepaliveStatisticsRecorder.PeakInflightRequestsPerTopLevelFrame recorded 8 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (8 = 100.0%)
+1  ... 
+
+Histogram: Net.MainFrameNoStore recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Net.NetworkConfigWatcherMac.SCDynamicStore.NumRetry recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Net.NumQuicSessionsAtShutdown recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: Net.QuicSession.CloseAllSessionsError recorded 2 samples (flags = 0x1)
+3  ------------------------------------------------------------------------O (2 = 100.0%)
+
+Histogram: Net.RedirectChainLength recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: Net.TCP_Connection_Latency recorded 2 samples, mean = 0.5 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 50.0%)
+1  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+2  ... 
+
+Histogram: Net.TCP_Connection_Latency_IPv4_No_Race recorded 2 samples, mean = 0.5 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 50.0%)
+1  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+2  ... 
+
+Histogram: Net.TcpConnectAttempt.Latency.Success recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+10 ... 
+
+Histogram: Net.TcpConnectAttempt.LatencyPercentRTT.Success recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: Net.URLRequest.ReferrerHasInformativePath.CrossOrigin recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Net.URLRequest.ReferrerHasInformativePath.SameOrigin recorded 1 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+2  O                                                                         (0 = 0.0%) {100.0%}
+
+Histogram: Net.URLRequest.ReferrerPolicyForRequest.CrossOrigin recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Net.URLRequest.ReferrerPolicyForRequest.SameOrigin recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: NetworkService.ConcerningRequestHeader.PresentOnStart recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: NetworkService.CrossOriginResourcePolicy.Result recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: NetworkService.URLLoader.RequestInitiatorOriginLockCompatibility recorded 2 samples, mean = 1.5 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 50.0%)
+1  ... 
+3  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+4  ... 
+
+Histogram: ResourceScheduler.ActiveSchedulerClientsCount recorded 8 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (8 = 100.0%)
+1  ... 
+
+Histogram: ResourceScheduler.NumDelayableRequestsInFlightAtStart.NonDelayable recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: ResourceScheduler.PeakDelayableRequestsInFlight.NonDelayable recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: ResourceScheduler.RequestQueuingDuration.Priority4 recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: ResourceScheduler.RequestQueuingDuration.Priority5 recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: ResourceScheduler.RequestsCount.All recorded 2 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (2 = 100.0%) {0.0%}
+2  ... 
+
+Histogram: ResourceScheduler.RequestsCount.Delayable recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: ResourceScheduler.RequestsCount.GlobalAll recorded 2 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (2 = 100.0%) {0.0%}
+2  ... 
+
+Histogram: ResourceScheduler.RequestsCount.GlobalDelayable recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: ResourceScheduler.RequestsCount.GlobalLayoutBlocking recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: ResourceScheduler.RequestsCount.GlobalNonDelayable recorded 2 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (2 = 100.0%) {0.0%}
+2  ... 
+
+Histogram: ResourceScheduler.RequestsCount.NonDelayable recorded 2 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (2 = 100.0%) {0.0%}
+2  ... 
+
+Histogram: ResourceScheduler.RequestsCount.TotalLayoutBlocking recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: Security.SCTAuditing.OptIn.CacheHWM recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: Settings.JsonDataReadSizeKilobytes.Network_Persistent_State recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: SharedMemory.MapBlockedForSecurity recorded 7 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (7 = 100.0%)
+1  ... 
+
+Histogram: SimpleCache.Http.CacheSizeOnInit recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1000... 
+
+Histogram: SimpleCache.Http.ConsistencyResult recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: SimpleCache.Http.CreationToIndex recorded 1 samples, mean = 6.0 (flags = 0x1)
+0  ... 
+6  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+7  ... 
+
+Histogram: SimpleCache.Http.DiskCloseLatency recorded 2 samples, mean = 1.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 50.0%)
+1  O                                                                         (0 = 0.0%) {50.0%}
+2  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+3  ... 
+
+Histogram: SimpleCache.Http.DiskCreateLatency recorded 2 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (2 = 100.0%) {0.0%}
+2  ... 
+
+Histogram: SimpleCache.Http.DiskDoomLatency recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: SimpleCache.Http.DiskWriteLatency recorded 2 samples, mean = 1.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 50.0%)
+1  O                                                                         (0 = 0.0%) {50.0%}
+2  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+3  ... 
+
+Histogram: SimpleCache.Http.EntryCreationTime recorded 2 samples, mean = 3.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+2  ... 
+5  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+6  ... 
+
+Histogram: SimpleCache.Http.HeaderSize recorded 2 samples, mean = 238.0 (flags = 0x1)
+0    ... 
+226  ------------------------------------------------------------------------O (2 = 100.0%) {0.0%}
+268  ... 
+
+Histogram: SimpleCache.Http.IndexCreatedEntryCount recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: SimpleCache.Http.IndexInitializeMethod recorded 1 samples, mean = 2.0 (flags = 0x1)
+0  ... 
+2  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+3  O                                                                         (0 = 0.0%) {100.0%}
+
+Histogram: SimpleCache.Http.IndexNumEntriesOnInit recorded 1 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+2  ... 
+
+Histogram: SimpleCache.Http.IndexNumEntriesOnWrite recorded 2 samples, mean = 1.5 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+2  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+3  ... 
+
+Histogram: SimpleCache.Http.IndexRestoreTime recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+10 ... 
+
+Histogram: SimpleCache.Http.IndexWriteReason recorded 2 samples, mean = 1.5 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+2  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+3  ... 
+
+Histogram: SimpleCache.Http.MaxCacheSizeOnInit recorded 1 samples, mean = 327680.0 (flags = 0x1)
+0       ... 
+297881  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+339058  ... 
+
+Histogram: SimpleCache.Http.OpenEntryIndexState recorded 2 samples, mean = 0.5 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 50.0%)
+1  ------------------------------------------------------------------------O (1 = 50.0%) {50.0%}
+2  ... 
+
+Histogram: SimpleCache.Http.PercentFullOnInit recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: SimpleCache.Http.SyncCloseResult recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: SimpleCache.Http.SyncOpenPlatformFileError recorded 1 samples, mean = 4.0 (flags = 0x1)
+0  ... 
+4  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+5  ... 
+
+Histogram: SimpleCache.Http.SyncOpenResult recorded 1 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+2  ... 
+
+Histogram: SimpleCache.Http.SyncWriteResult recorded 2 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (2 = 100.0%)
+1  ... 
+
+Histogram: Sqlite.Stats2 recorded 1 samples, mean = 9.0 (flags = 0x1)
+0  ... 
+9  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+10 ... 
+
+Histogram: Sqlite.Stats2.Cookie recorded 1 samples, mean = 9.0 (flags = 0x1)
+0  ... 
+9  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+10 ... 
+
+Histogram: ThreadPool.DetachDuration.ContentChild.Background recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.DetachDuration.ContentChild.Foreground recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.HeartbeatLatencyMicroseconds.ContentChild.BackgroundTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.HeartbeatLatencyMicroseconds.ContentChild.UserBlockingTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.HeartbeatLatencyMicroseconds.ContentChild.UserVisibleTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksBeforeDetach.ContentChild.Background recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksBeforeDetach.ContentChild.Foreground recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksRunWhileQueuing.ContentChild.BackgroundTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksRunWhileQueuing.ContentChild.UserBlockingTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksRunWhileQueuing.ContentChild.UserVisibleTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.TaskLatencyMicroseconds.ContentChild.BackgroundTaskPriority recorded 2 samples, mean = 107.0 (flags = 0x1)
+0    ... 
+18   ------------------------------------------------------------------------O (1 = 50.0%) {0.0%}
+22   ... 
+181  ----------------------------------------------------------O               (1 = 50.0%) {50.0%}
+218  ... 
+
+Histogram: ThreadPool.TaskLatencyMicroseconds.ContentChild.UserBlockingTaskPriority recorded 21 samples, mean = 4136.4 (flags = 0x1)
+0      ... 
+27     ------------------O                                                       (1 = 4.8%) {0.0%}
+33     ------------------------------------------------------------------------O (4 = 19.0%) {4.8%}
+40     ------------------------------------------------------O                   (3 = 14.3%) {23.8%}
+48     ------------------O                                                       (1 = 4.8%) {38.1%}
+58     ------------------------------------O                                     (2 = 9.5%) {42.9%}
+70     ... 
+124    ------------------O                                                       (1 = 4.8%) {52.4%}
+150    ------------------------------------O                                     (2 = 9.5%) {57.1%}
+181    ------------------O                                                       (1 = 4.8%) {66.7%}
+218    O                                                                         (0 = 0.0%) {71.4%}
+263    ------------------O                                                       (1 = 4.8%) {71.4%}
+317    O                                                                         (0 = 0.0%) {76.2%}
+383    ------------------O                                                       (1 = 4.8%) {76.2%}
+462    O                                                                         (0 = 0.0%) {81.0%}
+558    ------------------------------------O                                     (2 = 9.5%) {81.0%}
+674    ... 
+983    ------------------O                                                       (1 = 4.8%) {90.5%}
+1187   ... 
+20000  ------------------O                                                       (1 = 4.8%) {95.2%}
+
+Histogram: ThreadPool.TaskLatencyMicroseconds.ContentChild.UserVisibleTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: V8.Initializer.LoadV8Snapshot.Result recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: V8.Initializer.OpenV8File.Result recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+
