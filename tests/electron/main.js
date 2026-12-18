@@ -27,7 +27,7 @@ app.whenReady().then(() => {
   }
   if (process.env.WHEEL) {
     const wc = w.webContents;
-    setTimeout(() => { for (let i = 0; i < 8; i++) setTimeout(() => { wc.sendInputEvent({ type: 'mouseMove', x: 500, y: 350 }); wc.sendInputEvent({ type: 'mouseWheel', x: 500, y: 350, deltaX: 0, deltaY: -120, canScroll: true }); }, i * 150); wc.executeJavaScript("window.dispatchEvent(new Event('scroll')); document.dispatchEvent(new WheelEvent('wheel',{deltaY:100}))").catch(() => {}); }, Number(process.env.WHEEL));
+    setTimeout(() => { for (let i = 0; i < 8; i++) setTimeout(() => { wc.sendInputEvent({ type: 'mouseMove', x: 500, y: 350 }); wc.sendInputEvent({ type: 'mouseWheel', x: 500, y: 350, deltaX: 0, deltaY: -120, canScroll: true }); }, i * 150); wc.executeJavaScript("(function(){var e=document.getElementsByName('flashcontent')[0]; console.log('DIRECT scrollEvent type='+(e&&typeof e.scrollEvent)); try{ if(e&&e.scrollEvent) console.log('DIRECT result='+e.scrollEvent(-1)); }catch(x){console.log('DIRECT err '+x)} })()").catch(() => {}); wc.executeJavaScript("window.dispatchEvent(new Event('scroll')); document.dispatchEvent(new WheelEvent('wheel',{deltaY:100}))").catch(() => {}); }, Number(process.env.WHEEL));
   }
   const wait = Number(process.env.WAIT_MS || 12000);
   setTimeout(async () => {
