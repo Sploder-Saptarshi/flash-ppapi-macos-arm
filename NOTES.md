@@ -207,3 +207,6 @@ Fourth x86 diagnostic (job 20261218-004131-16716): plugin is a valid thin x86_64
 
 ### x86 baseline attempt 5 (HTTP-served page, retrying getCount)
 Served over http://127.0.0.1:8123 the x86 Pepper plugin loads the SWF, but under Rosetta on the headless runner the Electron GPU process crashes ("GPU process has crashed 1 time(s)", network service restarted) before any FPS line is logged. No x86 numbers could be obtained from CI; arm64 numbers (Flash timeline ~44-58 fps, page rAF ~19-31 fps headless) stand alone. A real Mac with a display is needed for a true x86 comparison.
+
+### x86 baseline attempt 6 (--disable-gpu --disable-gpu-compositing)
+No GPU crash this time, but the x86 Pepper (CN 34.0.0.388) `getCount()` still throws "An invalid exception was thrown" on every 1 s retry for 40 s, so no x86 Flash-timeline fps was obtained. Same page on arm64: FPS flash=51.3 pageRAF=21.7. The x86 baseline remains unavailable from CI.
