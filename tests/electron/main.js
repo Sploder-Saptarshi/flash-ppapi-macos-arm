@@ -25,6 +25,10 @@ app.whenReady().then(() => {
     at(13000, () => key('keyDown', 'Space'));
     at(15000, () => { key('keyUp', 'Right'); key('keyUp', 'Space'); });
   }
+  if (process.env.WHEEL) {
+    const wc = w.webContents;
+    setTimeout(() => { for (let i = 0; i < 8; i++) setTimeout(() => { wc.sendInputEvent({ type: 'mouseMove', x: 500, y: 350 }); wc.sendInputEvent({ type: 'mouseWheel', x: 500, y: 350, deltaX: 0, deltaY: -120, canScroll: true }); }, i * 150); wc.executeJavaScript("window.dispatchEvent(new Event('scroll')); document.dispatchEvent(new WheelEvent('wheel',{deltaY:100}))").catch(() => {}); }, Number(process.env.WHEEL));
+  }
   const wait = Number(process.env.WAIT_MS || 12000);
   setTimeout(async () => {
     try { fs.writeFileSync(process.env.DOM_OUT || '/tmp/dom.html', await w.webContents.executeJavaScript('document.documentElement.outerHTML')); } catch (e) { console.log('dom err', e); }
