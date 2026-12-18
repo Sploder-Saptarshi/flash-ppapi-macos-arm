@@ -230,3 +230,8 @@ Page JS `document.querySelector('object').scrollEvent(-1)` on the real ppg.php e
 - With the real global 32.0.0.465 plugin under Rosetta (clock 2020-12-20), Electron registers "Shockwave Flash 32.0 r0" and the embed loads, then the renderer is killed ("NOT SANDBOXED ... Renderer process killed"), no macOS crash report is produced; GPU/network service crashes appear under Rosetta. No x86 fps could be obtained on the CI runner.
 - Worker stalls came from a git rebase race (queue push vs result push); tools/worker.sh now recovers (sync_branch).
 - arm64 (EI-free beacon SWF, 60 fps stage): ~45-59 fps steady after a slow first sample.
+
+## LocalConnection (verified working)
+- Two embeds (receiver `connect("lcx_test")`, sender `send(...)`, reply on `lcx_reply`) and a single-SWF self test all deliver messages with full ping/pong roundtrip (`tests/lc9.sh`, test SWFs `tests/swf/lc_{self,recv,send}_anim.swf`).
+- The earlier `status level=error` failures were a bug in my test SWFs, not the player: the LocalConnection objects were only held in locals, so the AVM garbage-collected them and the core dropped the listener (`FUN_10010e708` skips polling when the manager's listener list is empty). Real content keeps references. No core patch needed; the sem_open mode/value wrapper in `host.m` is harmless.
+- `LC_PROBE=1|2` (with FLASH_TRACE) in host.m logs the core's LocalConnection manager/listeners; `tests/lc_g7.sh` decompiles the poll/register path.
