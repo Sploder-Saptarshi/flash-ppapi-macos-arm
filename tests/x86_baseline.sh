@@ -2,13 +2,13 @@
 # vs. our arm64 plugin in arm64 Electron, same page: Flash timeline rate (getCount) + page rAF rate + screenshot.
 (softwareupdate --install-rosetta --agree-to-license 2>&1 | tail -2); arch -x86_64 /usr/bin/true && echo rosetta-ok
 mkdir -p work/x86 && cd work/x86
-[ -f ../ppapi_330.dmg ] || curl -fsSL --retry 3 -o ../ppapi_330.dmg "https://archive.org/download/flash-player-32.0.0.330-20241223/6e9c37c916c69972fc9900d4882eff8db70971e41de6b3e0790faa0526263e56/install_flash_player_osx_ppapi.dmg"
-echo "6e9c37c916c69972fc9900d4882eff8db70971e41de6b3e0790faa0526263e56  ../ppapi_330.dmg" | shasum -a 256 -c -
-hdiutil attach ../ppapi_330.dmg -mountpoint /tmp/ppdmg2 -nobrowse -quiet 2>/dev/null
-find /tmp/ppdmg2 -maxdepth 5 | head -30
-PK=$(find /tmp/ppdmg2 -name "*.pkg" | head -1); echo "pkg=$PK"
+[ -f ../ppapi_465.dmg ] || curl -fsSL --retry 3 -o ../ppapi_465.dmg "https://archive.org/download/flash-player-32.0.0.465-20241223/849b0c86e194830b3fd24d96855ebbc864907a936ef6870c2be9afacd5dc9581/install_flash_player_osx_ppapi.dmg"
+echo "849b0c86e194830b3fd24d96855ebbc864907a936ef6870c2be9afacd5dc9581  ../ppapi_465.dmg" | shasum -a 256 -c -
+hdiutil detach -force /tmp/ppdmg2 2>/dev/null; hdiutil detach -force /tmp/ppdmg3 2>/dev/null; rm -rf pkgx work/x86/pkgx; hdiutil attach ../ppapi_465.dmg -mountpoint /tmp/ppdmg3 -nobrowse -quiet 2>/dev/null
+find /tmp/ppdmg3 -maxdepth 5 | head -30
+PK=$(find /tmp/ppdmg3 -name "*.pkg" | head -1); echo "pkg=$PK"
 pkgutil --expand-full "$PK" pkgx 2>&1 | tail -2; find pkgx -iname "*Pepper*" | head
-L=$(find pkgx /tmp/ppdmg2 -name "PepperFlashPlayer.plugin.lzma" | head -1); echo "lzma=$L"
+L=$(find pkgx /tmp/ppdmg3 -name "PepperFlashPlayer.plugin.lzma" | head -1); echo "lzma=$L"
 python3 ../../tools/extract_ppapi.py "$L" pp.macho; python3 - <<'PY'
 import struct
 d=open('pp.macho','rb').read(); ncmds=struct.unpack_from('<I',d,16)[0]; off=32; end=0
@@ -45,8 +45,8 @@ X
 cp work/fps.html work/x86/el/fps.html; cp work/fps.html work/el/fps.html
 pkill -f Electron; pkill -f "Flash Player.app"; pkill -f 'http.server 8123'; (cd work && nohup python3 -m http.server 8123 --bind 127.0.0.1 >$OUT/http.log 2>&1 &); sleep 1; cp work/fps.html work/fps_http.html; sed -i '' "s#file://$PWD/work/fps3.swf#http://127.0.0.1:8123/fps3.swf#" work/fps_http.html
 echo "== x86 Pepper under Rosetta (clock set to 2020-12-20 to dodge the EOL kill switch)"
-sudo systemsetup -setusingnetworktime off 2>&1 | tail -1; sudo date 021012002020.00; date
-(cd work/x86/el && arch -x86_64 env EL_FLAGS="--enable-logging=stderr --disable-gpu --disable-gpu-compositing" FLASH_VER=32.0.0.330 ELECTRON_ENABLE_LOGGING=1 PAGE="http://127.0.0.1:8123/fps_http.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=45000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
+sudo systemsetup -setusingnetworktime off 2>&1 | tail -1; sudo date 122012002020.00; date
+(cd work/x86/el && arch -x86_64 env EL_FLAGS="--enable-logging=stderr --disable-gpu --disable-gpu-compositing" FLASH_VER=32.0.0.465 ELECTRON_ENABLE_LOGGING=1 PAGE="http://127.0.0.1:8123/fps_http.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=45000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
 (sudo fs_usage -w -f filesys,network > work/fsu.txt 2>&1 &); sleep 10; : > $OUT/http.mark; ps aux | grep -i "[E]lectron" | cut -c1-200 | head -12 > $OUT/x86.ps; sleep 4; screencapture -x $OUT/x86.png; sleep 25; sudo pkill fs_usage; sleep 1; cp work/fsu.txt $OUT/fsu_all.txt 2>/dev/null; wc -l work/fsu.txt; grep -ai 'macromedia\|adobe\|flash\|mms\|connect\|getaddrinfo\|\.cfg\|license' work/fsu.txt | grep -av 'Electron Framework' | cut -c1-200 | head -150 > $OUT/fsu_f.txt; grep -a 'fps=' $OUT/http.log | cut -c1-120 > $OUT/x86.fps; cat $OUT/x86.ps; arch -x86_64 file work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer; codesign -dv work/x86/PepperFlashPlayer.plugin 2>&1 | head -5; otool -L work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer | head -12; grep -a -i "PLUGINS\|FPS\|arch\|rror\|ppapi\|plugin\|pepper\|flash" $OUT/x86.log | cut -c1-240 | head -40; ls -t ~/Library/Logs/DiagnosticReports | head -3; for f in $(ls -t ~/Library/Logs/DiagnosticReports/* | head -1); do head -30 "$f"; done
 pkill -f Electron; sleep 2
 sudo systemsetup -setusingnetworktime on 2>&1 | tail -1; sudo sntp -sS time.apple.com 2>&1 | tail -1; date
