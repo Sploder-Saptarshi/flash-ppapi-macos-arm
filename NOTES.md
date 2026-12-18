@@ -241,3 +241,6 @@ x86_64 Electron 11.5.0 under Rosetta on the GitHub runner exits with SIGSEGV bef
 
 ### Context menu (user-observed)
 User reports the right-click context menu looks the same as / very similar to the standalone player's; no difference vs the non-ARM version noticed. Treated as acceptable parity.
+
+### AS2 ExternalInterface re-verified on the final build
+`tests/ei.sh` (hand-assembled AS2 SWF, `tools/mkswf_ei.py`), direct and sandbox+broker modes: `ExternalInterface.available` true, `call("hello",42)` -> page returns 43 (`<number>43</number>`), `call("objid",...)` -> 1, `addCallback("fromJS")` registered, page `embed.fromJS(7)` -> 14. Same `_evalJS` path as AS3; `_callOut` still not reached by AS2 either.

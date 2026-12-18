@@ -7,7 +7,7 @@ A native **arm64** PPAPI Flash plugin for macOS, usable from **Electron 11.x** (
 ## What works
 
 - Rendering, mouse, keyboard, mouse wheel, right-click context menu, window resize
-- `ExternalInterface` in both directions (tested with AS3 SWFs): `ExternalInterface.call`, `addCallback`, `embed.myFunction()` from page JS
+- `ExternalInterface` in both directions (tested with both AS2 and AS3 SWFs): `ExternalInterface.call`, `addCallback`, `embed.myFunction()` from page JS
 - `LocalConnection` between several embeds on a page, and within one SWF
 - `SharedObject` persistence (`~/Library/Preferences/Macromedia/Flash Player/#SharedObjects/...`)
 - Networking from SWFs (HTTP/HTTPS, `URLLoader`, `Loader`, ...), with cookies synced with Electron's session (see below)
