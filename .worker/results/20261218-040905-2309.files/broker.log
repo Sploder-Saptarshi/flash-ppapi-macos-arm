@@ -1,0 +1,105 @@
+[broker] listening on 127.0.0.1:47625 host dir /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS
+[broker] client 0 spawn rc=0 pid=73346 url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_self_anim.swf 200x100
+[host] ei hooks installed slide=0xc150000
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei addCallback(lcnoop) player=0x700102f000 node=0x7001041040 vt=0x10cbbd118
+[host] lc sem_open(MacromediaSemaphoreDig, 0x200) -> 0x9 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] lc shmget(key=0x53414e44, 64528, 01666) -> 458752 errno=0
+[host] lc shmat(458752, 0666) -> 0x10ddf0000 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self connected")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] resize 400x300 -> 200x100
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; })
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
+[host] lcprobe player=0x700102f000 [0x156]=0x700047a230 [0x158]=0x0
+[host] lcprobe mgr=0x700047a230 vt0=0x10cc1e8f0 base=0x700047a230 vtb: 1003ef920 1003ef93c 1003efa38 1003efb6c 1003efc50 10010bf00 10010c068 10010c3f8 10010c19c 10010c5c8 10010c648 10010c838 1003efc58 10010c8f0 1003efa24 fffffffff3eaffd0
