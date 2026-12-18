@@ -1,0 +1,1 @@
+DEC="1003efa38,1003efb6c,10010c068,10010c19c,10010c648,10010c838,10010c8f0,1000c9418,10010e5c8" N=900 bash tools/ghidra_dec.sh >/dev/null; grep -av "^INFO\|^WARN\|ghidra_scripts\|^openjdk\|^OpenJDK\|^    /" $OUT/dec_raw.txt | cut -c1-160 > $OUT/dec_clean.txt; wc -l $OUT/dec_clean.txt; ls ~/gproj/fp* | head -3
