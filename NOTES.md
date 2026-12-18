@@ -235,3 +235,6 @@ Page JS `document.querySelector('object').scrollEvent(-1)` on the real ppg.php e
 - Two embeds (receiver `connect("lcx_test")`, sender `send(...)`, reply on `lcx_reply`) and a single-SWF self test all deliver messages with full ping/pong roundtrip (`tests/lc9.sh`, test SWFs `tests/swf/lc_{self,recv,send}_anim.swf`).
 - The earlier `status level=error` failures were a bug in my test SWFs, not the player: the LocalConnection objects were only held in locals, so the AVM garbage-collected them and the core dropped the listener (`FUN_10010e708` skips polling when the manager's listener list is empty). Real content keeps references. No core patch needed; the sem_open mode/value wrapper in `host.m` is harmless.
 - `LC_PROBE=1|2` (with FLASH_TRACE) in host.m logs the core's LocalConnection manager/listeners; `tests/lc_g7.sh` decompiles the poll/register path.
+
+### x86 baseline retry (--no-sandbox --single-process)
+x86_64 Electron 11.5.0 under Rosetta on the GitHub runner exits with SIGSEGV before loading any page, so no x86 fps/behaviour baseline is obtainable on this runner (arm64 side measured fine). A real Apple Silicon Mac with Rosetta is needed for that comparison.
