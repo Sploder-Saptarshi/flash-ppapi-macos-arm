@@ -1,1 +1,1 @@
-ls -la ~/gx86proj/ ; ls /opt/homebrew/Cellar/ghidra 2>&1 | head -2; brew list ghidra >/dev/null 2>&1 && echo installed || echo notinstalled
+for i in $(seq 1 100); do grep -q "Import succeeded\|ANALYZING all memory.*done\|Saving file\|REPORT: Import" ~/gx86proj/import.log && break; sleep 15; done; tail -c 600 ~/gx86proj/import.log; ps aux | grep -c "[a]nalyzeHeadless"
