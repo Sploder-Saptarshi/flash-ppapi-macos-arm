@@ -203,3 +203,4 @@ Third attempt (Mach-O trimmed, codesign clean, `--enable-logging --v=1`, job 202
 
 ### Audio — verified that output is driven (tests/audio.sh)
 AS3 SWF (tools/as3snd, SampleDataEvent 440 Hz sine) in the plugin: a `sample` of the host process shows a live CoreAudio IO thread (`HALC_IOThread` → `HALC_ProxyIOContext::IOWorkLoop`, ~1000/1000 samples in the IO loop) and coreaudiod logs IO contexts against the default output device. The runner only has an Apple virtual sound device, so audibility/sync cannot be judged there, but the player's audio engine runs and renders to the system output natively.
+Fourth x86 diagnostic (job 20261218-004131-16716): plugin is a valid thin x86_64 Mach-O bundle (links only libSystem/libstdc++), ad-hoc signed, Electron x64 helper processes run under Rosetta, but the embed still never gets the plugin's scripting object. Unexplained; baseline remains unavailable.
