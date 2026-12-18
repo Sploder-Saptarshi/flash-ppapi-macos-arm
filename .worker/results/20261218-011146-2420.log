@@ -1,0 +1,12 @@
+s - One Time           0.001 secs
+    Variadic Function Signature Override      11.667 secs
+    x86 Constant Reference Analyzer           89.756 secs
+-----------------------------------------------------
+     Total Time   479 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///Users/runner/gx86/pp.macho (HeadlessAnalyzer)  
+INFO  /pp.macho: file created (runner) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /pp.macho (pp:/pp.macho) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+0
