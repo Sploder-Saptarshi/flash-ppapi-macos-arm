@@ -7,7 +7,7 @@ A native **arm64** PPAPI Flash plugin for macOS, usable from **Electron 11.x** (
 ## What works
 
 - Rendering, mouse, keyboard, mouse wheel, right-click context menu, window resize
-- `ExternalInterface` in both directions (AS3 and AS2): `ExternalInterface.call`, `addCallback`, `embed.myFunction()` from page JS
+- `ExternalInterface` in both directions (tested with AS3 SWFs): `ExternalInterface.call`, `addCallback`, `embed.myFunction()` from page JS
 - `LocalConnection` between several embeds on a page, and within one SWF
 - `SharedObject` persistence (`~/Library/Preferences/Macromedia/Flash Player/#SharedObjects/...`)
 - Networking from SWFs (HTTP/HTTPS, `URLLoader`, `Loader`, ...), with cookies synced with Electron's session (see below)
@@ -18,7 +18,7 @@ Frame rate is close to the original player: ~45–59 fps on a 60 fps stage in ou
 
 ## Requirements
 
-- Apple Silicon Mac (macOS 12+), Xcode command line tools (`xcode-select --install`), `python3`, `curl`, `unzip`
+- Apple Silicon Mac (built and tested on macOS 15 and 26), Xcode command line tools (`xcode-select --install`), `python3`, `curl`, `unzip`
 - Electron **11.5.0 arm64** (`npm i electron@11.5.0`). Newer Electron versions removed PPAPI.
 
 ## Build
@@ -84,7 +84,7 @@ You can skip step 1 and launch with `app.commandLine.appendSwitch('no-sandbox')`
 - **One host process per `<embed>`**, so several Flash objects on a page are independent (as with the original plugin).
 - **Cookies:** the player does its own networking. `flash-cookies.js` mirrors cookies both ways through JSON files in a temp directory (`FLASH_COOKIE_DIR`). Call `attach()` before loading pages.
 - **Port:** set `FLASH_BROKER_PORT` (and the same value for the broker's `start(PLUGIN, { port })`) if 47625 is taken.
-- **Signing/distribution:** the build is ad-hoc signed. If you ship a notarized app, re-sign `Flash.plugin` and everything under it (including `core.bundle`) with your Developer ID, with the same entitlements as your app (it needs library validation disabled because the player is loaded as a bundle).
+- **Signing/distribution:** the build is ad-hoc signed. If you ship a notarized app, re-sign `Flash.plugin` and everything under it (including `core.bundle`) with your Developer ID, (this has not been tested; the ad-hoc build is what we verified).
 - **Debugging:** set `FLASH_TRACE=1` for host/ExternalInterface tracing and `SHIM_STDERR=1` to print plugin logs to stderr. With the sandbox on, host messages go to the broker's output (pass `{ log: '/path/broker.log' }` to `start`).
 
 ## How it works (short version)
@@ -101,4 +101,4 @@ Details, reverse-engineering notes and test scripts are in [`NOTES.md`](NOTES.md
 - Only Electron 11.x (PPAPI) on arm64 macOS.
 - Not yet compared side by side with the x86 Pepper plugin on real hardware: audio sync and exact frame pacing on a real display are unverified.
 - Flash's older `ExternalInterface` XML call path is implemented but not exercised by any test.
-- The right-click menu is the player's own menu, not Chromium's Pepper menu.
+- The right-click menu has been judged similar to the standalone player's by eye only; it is not guaranteed identical to the Pepper plugin's.
