@@ -1,0 +1,73 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:79859) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[79859:1218/041045.364937:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] ei ifaces: instance_private=0x10e927870 var_deprecated=0x10ee4f828 flash_messageloop=0x10e928af8
+[shim] url_util=0x10e928e60 var=0x10eae0748
+[shim] init core=0x10ecb1fe0 g2d=0x10e927430 img=0x10e9275e8 inst=0x10e927888 view=0x10e9284f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=1619811909 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_self_anim.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_self_anim.swf
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] view inst=1619811909 200x100
+[shim] broker connect result=0
+[shim] ei eval function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</p
+[shim] ei eval -> (null)
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInstanceObject inst=1619811909 S=0x12e830c00 vdep=0x10ee4f828
+[shim] ei addcb lcnoop -> ok
+[shim] ei eval try { __flash__toXML(console.log("LC self connected")) ; } catch (e) { "<undefined/>"; }
+[page] LC self connected
+[79859:1218/041045.973368:INFO:CONSOLE(1)] "LC self connected", source:  (1)
+[shim] ei eval -> <undefined/>
+[shim] FPS inst=1619811909 mode=1 core=8.0 delivered=8.0 create=0.02ms copy=0.02ms flushlat=27.5ms
+[shim] ei eval try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self send issued
+[79859:1218/041048.135837:INFO:CONSOLE(1)] "LC self send issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; }
+[page] LC self status level=error
+[shim] ei eval -> <undefined/>
+[79859:1218/041048.258897:INFO:CONSOLE(1)] "LC self status level=error", source:  (1)
+[shim] FPS inst=1619811909 mode=1 core=2.5 delivered=10.4 create=0.00ms copy=0.02ms flushlat=26.3ms
+[shim] ei eval try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; }
+[shim] [page] LC self send issued
+ei eval -> <undefined/>
+[79859:1218/041050.193856:INFO:CONSOLE(1)] "LC self send issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self status level=error
+[79859:1218/041050.201451:INFO:CONSOLE(1)] "LC self status level=error", source:  (1)
+[shim] FPS inst=1619811909 mode=1 core=4.0 delivered=14.4 create=0.00ms copy=0.02ms flushlat=37.1ms
+[shim] ei eval try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self send issued
+[79859:1218/041052.402111:INFO:CONSOLE(1)] "LC self send issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>[page] LC self status level=error
+
+[79859:1218/041052.493354:INFO:CONSOLE(1)] "LC self status level=error", source:  (1)
+[shim] FPS inst=1619811909 mode=1 core=2146498402.7 delivered=12.0 create=0.00ms copy=0.02ms flushlat=47.9ms
+[shim] FPS inst=1619811909 mode=1 core=1.0 delivered=13.0 create=0.00ms copy=0.02ms flushlat=62.7ms
+[shim] FPS inst=1619811909 mode=1 core=2145234367.3 delivered=10.5 create=0.00ms copy=0.02ms flushlat=32.9ms
+[shim] view inst=1619811909 200x100
