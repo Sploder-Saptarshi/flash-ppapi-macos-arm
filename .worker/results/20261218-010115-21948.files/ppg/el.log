@@ -1,0 +1,148 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:51670) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] Deprecated API for given entry type.
+[51670:1218/010145.862085:INFO:CONSOLE(1)] "Deprecated API for given entry type.", source: https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 (1)
+[shim] ei ifaces: instance_private=0x10f5bb870 var_deprecated=0x10fae3828 flash_messageloop=0x10f5bcaf8
+[shim] url_util=0x10f5bce60 var=0x10f774748
+[shim] init core=0x10f945fe0 g2d=0x10f5bb430 img=0x10f5bb5e8 inst=0x10f5bb888 view=0x10f5bc4f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=441492845 src=(null) flashvars=(null)
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInstanceObject inst=441492845 S=0x0 vdep=0x10fae3828
+[shim] DidCreate inst=1732577337 src=../swf/creator5_b22.swf flashvars=v=15&copyaction=false&PHPSESSID=demo&userid=demo&username=demo&creationdate=20070102003743
+[shim] resolved url=https://www.sploder.net/swf/creator5_b22.swf?v=15&copyaction=false&PHPSESSID=demo&userid=demo&username=demo&creationdate=20070102003743
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] GetInstanceObject inst=1732577337 S=0x11f02f800 vdep=0x10fae3828
+[shim] broker connect result=0
+[shim] view inst=1732577337 860x600
+[shim] DidCreate inst=-32363987 src=/swf/TextureGenBridge.swf flashvars=(null)
+[shim] resolved url=https://www.sploder.net/swf/TextureGenBridge.swf
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] view inst=-32363987 1x1
+[shim] broker connect result=0
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[51670:1218/010146.067317:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] FPS inst=1732577337 mode=1 core=0.2 delivered=0.2 create=5156.46ms copy=0.85ms flushlat=0.0ms
+[shim] FPS inst=-32363987 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[page] [RuffleTextureBridge] Bridge not found, fallback to postMessage (strategy 3)
+[51670:1218/010151.876933:INFO:CONSOLE(5893)] "[RuffleTextureBridge] Bridge not found, fallback to postMessage (strategy 3)", source: https://www.sploder.net/make/physics/dist/bundle.js (5893)
+[shim] ei eval function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</p
+[shim] ei eval -> (null)
+[shim] ei eval function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</p
+[shim] ei eval -> (null)
+[shim] ei addcb scrollEvent -> ok
+[shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] TextureGenBridge constructed")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] [TextureGenBridge] TextureGenBridge constructed
+[51670:1218/010151.916881:INFO:CONSOLE(1)] "[TextureGenBridge] TextureGenBridge constructed", source:  (1)
+[shim] ei eval try { __flash__toXML(eval("\r		\r			function setupScrolling(objectID) {\r		    	\r		        var flashObject = document.getElementsByName(objectID)[0];\r		      
+[shim] ei eval -> <undefined/>
+[shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] Stage available in constructor, setting mainStage")) ; } catch (e) { "<undefined/>"; }
+[page] [TextureGenBridge] Stage available in constructor, setting mainStage
+[shim] ei eval -> <undefined/>
+[51670:1218/010151.926370:INFO:CONSOLE(1)] "[TextureGenBridge] Stage available in constructor, setting mainStage", source:  (1)
+[shim] ei eval try { __flash__toXML(setupScrolling("flashcontent")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] ADDED_TO_STAGE fired")) ; } catch (e) { "<undefined/>"; }
+[page] [TextureGenBridge] ADDED_TO_STAGE fired
+[51670:1218/010151.931654:INFO:CONSOLE(1)] "[TextureGenBridge] ADDED_TO_STAGE fired", source:  (1)
+[shim] ei eval -> <undefined/>
+[shim] ei addcb endCreatorTest -> ok
+[shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] Stage references set up")) ; } catch (e) { "<undefined/>"; }
+[page] [TextureGenBridge] Stage references set up
+[51670:1218/010151.940422:INFO:CONSOLE(1)] "[TextureGenBridge] Stage references set up", source:  (1)
+[shim] ei eval -> <undefined/>
+[shim] GetInstanceObject inst=-32363987 S=0x11e815e00 vdep=0x10fae3828
+[shim] ei addcb renderTexture -> ok
+[shim] ei addcb getBridgeVersion -> ok
+[shim] ei addcb clearCache -> ok
+[shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] ExternalInterface callbacks registered. Version=1.0.0")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] [TextureGenBridge] ExternalInterface callbacks registered. Version=1.0.0
+[51670:1218/010151.967942:INFO:CONSOLE(1)] "[TextureGenBridge] ExternalInterface callbacks registered. Version=1.0.0", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] Bridge ready. Callbacks: renderTexture, getBridgeVersion, clearCache")) ; } catch (e) { "<undefined/>"; }
+[page] [TextureGenBridge] Bridge ready. Callbacks: renderTexture, getBridgeVersion, clearCache
+[51670:1218/010151.974636:INFO:CONSOLE(1)] "[TextureGenBridge] Bridge ready. Callbacks: renderTexture, getBridgeVersion, clearCache", source:  (1)
+[shim] ei eval -> <undefined/>
+[shim] ei eval try { __flash__toXML(__textureBridge.onBridgeReady()) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] notifyReady sent to JS")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] [TextureGenBridge] notifyReady sent to JS
+[51670:1218/010151.985648:INFO:CONSOLE(1)] "[TextureGenBridge] notifyReady sent to JS", source:  (1)
+[shim] FPS inst=1732577337 mode=1 core=8.0 delivered=8.5 create=0.00ms copy=0.13ms flushlat=25.6ms
+[shim] FPS inst=-32363987 mode=1 core=1.5 delivered=1.5 create=2.97ms copy=0.01ms flushlat=114.4ms
+[shim] FPS inst=1732577337 mode=1 core=6.5 delivered=15.0 create=0.00ms copy=0.18ms flushlat=27.5ms
+[shim] FPS inst=-32363987 mode=1 core=2143330942.8 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1732577337 mode=1 core=2.0 delivered=17.0 create=0.00ms copy=0.19ms flushlat=43.8ms
+[shim] FPS inst=-32363987 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1732577337 mode=1 core=2143844470.0 delivered=15.0 create=0.00ms copy=0.22ms flushlat=56.4ms
+[shim] FPS inst=-32363987 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1732577337 mode=1 core=1.5 delivered=16.4 create=0.00ms copy=0.21ms flushlat=56.7ms
+[shim] FPS inst=-32363987 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1732577337 mode=1 core=1.0 delivered=17.5 create=0.00ms copy=0.19ms flushlat=49.6ms
+[shim] FPS inst=-32363987 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[page] DIRECT el=<object type="application/x-shockwave-flash" data="../swf/creator5_b22.swf" width="860" height="600" id="flashcontent" style="visibility: visible;"><param name= type=function
+[51670:1218/010204.932661:INFO:CONSOLE(1)] "DIRECT el=<object type="application/x-shockwave-flash" data="../swf/creator5_b22.swf" width="860" height="600" id="flashcontent" style="visibility: visible;"><param name= type=function", source:  (1)
+[shim] ei CallFunction <invoke name="scrollEvent" returntype="javascript"><arguments><number>-1</number></arguments></invoke>
+[shim] GetInterface PPP_InputEvent;0.1
+[shim] GetInterface PPP_InputEvent;0.1
+[shim] input inst=1732577337 type=3 S=0x11f02f800 shm=0x0
+[shim] input inst=1732577337 type=2 S=0x11f02f800 shm=0x0
+[shim] GetInterface PPP_Pdf;1
+[shim] input inst=1732577337 type=5 S=0x11f02f800 shm=0x0
+[shim] input inst=1732577337 type=2 S=0x11f02f800 shm=0x0
+[shim] input inst=1732577337 type=5 S=0x11f02f800 shm=0x0
+[shim] input inst=1732577337 type=2 S=0x11f02f800 shm=0x0
+[shim] input inst=1732577337 type=5 S=0x11f02f800 shm=0x0
+[shim] input inst=1732577337 type=2 S=0x11f02f800 shm=0x0
+[shim] input inst=1732577337 type=5 S=0x11f02f800 shm=0x0
+[shim] input inst=1732577337 type=2 S=0x11f02f800 shm=0x0
+[shim] input inst=1732577337 type=5 S=0x11f02f800 shm=0x0
+[shim] input inst=1732577337 type=2 S=0x11f02f800 shm=0x0
+[shim] input inst=1732577337 type=5 S=0x11f02f800 shm=0x0
+[shim] FPS inst=1732577337 mode=1 core=2139333845.7 delivered=7.5 create=0.00ms copy=0.16ms flushlat=76.5ms
+[shim] FPS inst=-32363987 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] input inst=1732577337 type=2 S=0x11f02f800 shm=0x0
+[shim] input inst=1732577337 type=5 S=0x11f02f800 shm=0x0
+[shim] input inst=1732577337 type=5 S=0x11f02f800 shm=0x0
+[shim] FPS inst=1732577337 mode=1 core=2121562391.2 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-32363987 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1732577337 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-32363987 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1732577337 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-32363987 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=1732577337 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-32363987 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] ei in-call timeout
+[shim] ei CallFunction -> (null)
+[page] DIRECT result=undefined
+[51670:1218/010214.961392:INFO:CONSOLE(1)] "DIRECT result=undefined", source:  (1)
+[shim] FPS inst=1732577337 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] FPS inst=-32363987 mode=1 core=0.0 delivered=0.0 create=0.00ms copy=0.00ms flushlat=0.0ms
+[shim] view inst=-32363987 1x1
+[shim] view inst=1732577337 860x600

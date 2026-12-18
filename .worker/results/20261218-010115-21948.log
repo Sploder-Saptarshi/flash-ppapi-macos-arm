@@ -1,0 +1,26 @@
+== ei lines:
+  10 [shim] ei eval -> <undefined/>
+   2 [shim] ei eval function __flash__arrayToXML(obj) {
+   2 [shim] ei eval -> (null)
+   1 [shim] ei in-call timeout
+   1 [shim] ei ifaces: instance_private=0x10f5bb870 var_deprecated=0x10fae3828 flash_messageloop=0x10f5bcaf8
+   1 [shim] ei eval try { __flash__toXML(setupScrolling("flashcontent")) ; } catch (e) { "<undefined/>"; }
+   1 [shim] ei eval try { __flash__toXML(eval("\r		\r			function setupScrolling(objectID) {\r		    	\r		        var flashObject = document.getElementsByName(objectID)[0];\r		      
+   1 [shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] TextureGenBridge constructed")) ; } catch (e) { "<undefined/>"; }
+   1 [shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] Stage references set up")) ; } catch (e) { "<undefined/>"; }
+   1 [shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] Stage available in constructor, setting mainStage")) ; } catch (e) { "<undefined/>"; }
+   1 [shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] notifyReady sent to JS")) ; } catch (e) { "<undefined/>"; }
+   1 [shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] ExternalInterface callbacks registered. Version=1.0.0")) ; } catch (e) { "<undefined/>"; }
+   1 [shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] Bridge ready. Callbacks: renderTexture, getBridgeVersion, clearCache")) ; } catch (e) { "<undefined/>"; }
+   1 [shim] ei eval try { __flash__toXML(console.log("[TextureGenBridge] ADDED_TO_STAGE fired")) ; } catch (e) { "<undefined/>"; }
+   1 [shim] ei eval try { __flash__toXML(__textureBridge.onBridgeReady()) ; } catch (e) { "<undefined/>"; }
+   1 [shim] ei CallFunction <invoke name="scrollEvent" returntype="javascript"><arguments><number>-1</number></arguments></invoke>
+   1 [shim] ei CallFunction -> (null)
+   1 [shim] ei addcb scrollEvent -> ok
+   1 [shim] ei addcb renderTexture -> ok
+   1 [shim] ei addcb getBridgeVersion -> ok
+   1 [shim] ei addcb endCreatorTest -> ok
+   1 [shim] ei addcb clearCache -> ok
+   1 [page] DIRECT result=undefined
+   1 [page] DIRECT el=<object type="application/x-shockwave-flash" data="../swf/creator5_b22.swf" width="860" height="600" id="flashcontent" style="visibility: visible;"><param name= type=function
+   1 [51670:1218/010214.961392:INFO:CONSOLE(1)] "DIRECT result=undefined", source:  (1)
