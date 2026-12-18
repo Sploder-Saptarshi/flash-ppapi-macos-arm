@@ -1,0 +1,85 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:86612) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[shim] ei ifaces: instance_private=0x113413870 var_deprecated=0x11393b828 flash_messageloop=0x113414af8
+[shim] url_util=0x113414e60 var=0x1135cc748
+[shim] init core=0x11379dfe0 g2d=0x113413430 img=0x1134135e8 inst=0x113413888 view=0x1134144f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=2010581589 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_self_anim.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_self_anim.swf
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] broker connect result=0
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[86612:1218/041213.202267:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] view inst=2010581589 200x100
+[shim] ei eval function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</p
+[shim] ei eval -> (null)
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInterface PPP_Instance_Private;0.1
+[shim] GetInstanceObject inst=2010581589 S=0x14b01f400 vdep=0x11393b828
+[shim] ei addcb lcnoop -> ok
+[shim] ei eval try { __flash__toXML(console.log("LC self connected")) ; } catch (e) { "<undefined/>"; }
+[page] LC self connected
+[shim] ei eval -> <undefined/>
+[86612:1218/041213.774172:INFO:CONSOLE(1)] "LC self connected", source:  (1)
+[shim] FPS inst=2010581589 mode=1 core=9.0 delivered=9.0 create=0.02ms copy=0.02ms flushlat=44.1ms
+[shim] ei eval try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self send issued
+[86612:1218/041215.840391:INFO:CONSOLE(1)] "LC self send issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC self status level=status")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self status level=status
+[86612:1218/041215.913472:INFO:CONSOLE(1)] "LC self status level=status", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC SELF got 'x'  <-- IN-PROCESS OK")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC SELF got 'x'  <-- IN-PROCESS OK
+[86612:1218/041216.008338:INFO:CONSOLE(1)] "LC SELF got 'x'  <-- IN-PROCESS OK", source:  (1)
+[shim] FPS inst=2010581589 mode=1 core=3.0 delivered=11.9 create=0.00ms copy=0.03ms flushlat=45.9ms
+[shim] ei eval try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self send issued
+[86612:1218/041217.929423:INFO:CONSOLE(1)] "LC self send issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC self status level=status")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self status level=status
+[86612:1218/041217.938737:INFO:CONSOLE(1)] "LC self status level=status", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC SELF got 'x'  <-- IN-PROCESS OK")) ; } catch (e) { "<undefined/>"; }
+[page] LC SELF got 'x'  <-- IN-PROCESS OK
+[shim] ei eval -> <undefined/>
+[86612:1218/041217.950433:INFO:CONSOLE(1)] "LC SELF got 'x'  <-- IN-PROCESS OK", source:  (1)
+[shim] FPS inst=2010581589 mode=1 core=2.0 delivered=13.9 create=0.00ms copy=0.02ms flushlat=36.7ms
+[shim] ei eval try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC self send issued
+[86612:1218/041220.059932:INFO:CONSOLE(1)] "LC self send issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC self status level=status")) ; } catch (e) { "<undefined/>"; }
+[page] LC self status level=status
+[shim] ei eval -> <undefined/>
+[86612:1218/041220.070657:INFO:CONSOLE(1)] "LC self status level=status", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC SELF got 'x'  <-- IN-PROCESS OK")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC SELF got 'x'  <-- IN-PROCESS OK
+[86612:1218/041220.079133:INFO:CONSOLE(1)] "LC SELF got 'x'  <-- IN-PROCESS OK", source:  (1)
+[shim] FPS inst=2010581589 mode=1 core=0.0 delivered=13.9 create=0.00ms copy=0.01ms flushlat=31.5ms
+[shim] FPS inst=2010581589 mode=1 core=2140528000.8 delivered=12.5 create=0.00ms copy=0.03ms flushlat=61.0ms
+[shim] FPS inst=2010581589 mode=1 core=2139686629.4 delivered=12.0 create=0.00ms copy=0.03ms flushlat=73.7ms
+[shim] view inst=2010581589 200x100

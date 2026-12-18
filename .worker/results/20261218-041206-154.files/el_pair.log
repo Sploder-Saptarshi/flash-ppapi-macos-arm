@@ -1,0 +1,147 @@
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+(node:87091) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[87091:1218/041232.740577:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[shim] ei ifaces: instance_private=0x112aff870 var_deprecated=0x113027828 flash_messageloop=0x112b00af8
+[shim] url_util=0x112b00e60 var=0x112cb8748
+[shim] init core=0x112e89fe0 g2d=0x112aff430 img=0x112aff5e8 inst=0x112aff888 view=0x112b004f0
+[shim] GetInterface PPP_Instance;1.1
+[shim] GetInterface PPP_Instance;1.1
+[shim] DidCreate inst=-2139091927 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_recv_anim.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_recv_anim.swf
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] DidCreate inst=-795422279 src=file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_send_anim.swf flashvars=(null)
+[shim] resolved url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_send_anim.swf
+[shim] spawn rc=1 pid=0
+[shim] broker mode: connect 127.0.0.1:47625 rc=-1
+[shim] broker connect result=0
+[shim] view inst=-2139091927 200x100
+[shim] view inst=-795422279 200x100
+[shim] broker connect result=0
+[shim] ei eval function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</p
+[shim] ei eval -> (null)
+[shim] ei eval function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</p
+[shim] ei eval -> (null)
+[shim] ei eval try { __flash__toXML(console.log("LC recv connected domain=localhost")) ; } catch (e) { "<undefined/>"; }
+[page] LC recv connected domain=localhost
+[shim] ei eval -> <undefined/>
+[87091:1218/041233.364660:INFO:CONSOLE(1)] "LC recv connected domain=localhost", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC send listening domain=localhost")) ; } catch (e) { "<undefined/>"; }
+[page] LC send listening domain=localhost
+[87091:1218/041233.368830:INFO:CONSOLE(1)] "LC send listening domain=localhost", source:  (1)
+[shim] ei eval -> <undefined/>
+[shim] FPS inst=-2139091927 mode=1 core=7.5 delivered=7.5 create=0.06ms copy=0.04ms flushlat=46.4ms
+[shim] FPS inst=-795422279 mode=1 core=7.5 delivered=7.5 create=0.10ms copy=0.02ms flushlat=54.6ms
+[shim] ei eval try { __flash__toXML(console.log("LC send #1 issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC send #1 issued
+[87091:1218/041235.421273:INFO:CONSOLE(1)] "LC send #1 issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC send status level=status")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC send status level=status
+[87091:1218/041235.504395:INFO:CONSOLE(1)] "LC send status level=status", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC RECV ping got 'hello1'")) ; } catch (e) { "<undefined/>"; }
+[page] LC RECV ping got 'hello1'
+[shim] ei eval -> <undefined/>
+[87091:1218/041235.525850:INFO:CONSOLE(1)] "LC RECV ping got 'hello1'", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC recv reply-send status=status")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC recv reply-send status=status
+[87091:1218/041235.533407:INFO:CONSOLE(1)] "LC recv reply-send status=status", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC SEND got reply 'hello1!'  <-- ROUNDTRIP OK")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC SEND got reply 'hello1!'  <-- ROUNDTRIP OK
+[87091:1218/041235.536662:INFO:CONSOLE(1)] "LC SEND got reply 'hello1!'  <-- ROUNDTRIP OK", source:  (1)
+[shim] FPS inst=-2139091927 mode=1 core=2.5 delivered=10.0 create=0.00ms copy=0.01ms flushlat=39.0ms
+[shim] FPS inst=-795422279 mode=1 core=4.5 delivered=12.0 create=0.00ms copy=0.02ms flushlat=33.4ms
+[shim] ei eval try { __flash__toXML(console.log("LC send #2 issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC send #2 issued
+[87091:1218/041237.519008:INFO:CONSOLE(1)] "LC send #2 issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC send status level=status")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC send status level=status
+[87091:1218/041237.533646:INFO:CONSOLE(1)] "LC send status level=status", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC RECV ping got 'hello2'")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC RECV ping got 'hello2'
+[87091:1218/041237.648821:INFO:CONSOLE(1)] "LC RECV ping got 'hello2'", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC recv reply-send status=status")) ; } catch (e) { "<undefined/>"; }
+[shim] [page] LC recv reply-send status=status
+ei eval -> <undefined/>
+[87091:1218/041237.655714:INFO:CONSOLE(1)] "LC recv reply-send status=status", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC SEND got reply 'hello2!'  <-- ROUNDTRIP OK")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC SEND got reply 'hello2!'  <-- ROUNDTRIP OK
+[87091:1218/041237.740357:INFO:CONSOLE(1)] "LC SEND got reply 'hello2!'  <-- ROUNDTRIP OK", source:  (1)
+[shim] FPS inst=-2139091927 mode=1 core=3.0 delivered=12.9 create=0.00ms copy=0.02ms flushlat=43.6ms
+[shim] FPS inst=-795422279 mode=1 core=1.5 delivered=13.4 create=0.00ms copy=0.02ms flushlat=56.1ms
+[shim] ei eval try { __flash__toXML(console.log("LC send #3 issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC send #3 issued
+[87091:1218/041239.629223:INFO:CONSOLE(1)] "LC send #3 issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC send status level=status")) ; } catch (e) { "<undefined/>"; }
+[page] LC send status level=status
+[87091:1218/041239.637277:INFO:CONSOLE(1)] "LC send status level=status", source:  (1)
+[shim] ei eval -> <undefined/>
+[shim] ei eval try { __flash__toXML(console.log("LC RECV ping got 'hello3'")) ; } catch (e) { "<undefined/>"; }
+[page] LC RECV ping got 'hello3'
+[87091:1218/041239.691605:INFO:CONSOLE(1)] "LC RECV ping got 'hello3'", source:  (1)
+[shim] ei eval -> <undefined/>
+[shim] ei eval try { __flash__toXML(console.log("LC recv reply-send status=status")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC recv reply-send status=status
+[87091:1218/041239.698301:INFO:CONSOLE(1)] "LC recv reply-send status=status", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC SEND got reply 'hello3!'  <-- ROUNDTRIP OK")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC SEND got reply 'hello3!'  <-- ROUNDTRIP OK
+[87091:1218/041239.868033:INFO:CONSOLE(1)] "LC SEND got reply 'hello3!'  <-- ROUNDTRIP OK", source:  (1)
+[shim] FPS inst=-2139091927 mode=1 core=0.5 delivered=13.4 create=0.00ms copy=0.02ms flushlat=41.9ms
+[shim] FPS inst=-795422279 mode=1 core=2.5 delivered=15.9 create=0.00ms copy=0.02ms flushlat=43.3ms
+[shim] ei eval try { __flash__toXML(console.log("LC send #4 issued")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC send #4 issued
+[87091:1218/041241.669479:INFO:CONSOLE(1)] "LC send #4 issued", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC send status level=status")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC send status level=status
+[87091:1218/041241.717906:INFO:CONSOLE(1)] "LC send status level=status", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC RECV ping got 'hello4'")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC RECV ping got 'hello4'
+[87091:1218/041241.811884:INFO:CONSOLE(1)] "LC RECV ping got 'hello4'", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC recv reply-send status=status")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC recv reply-send status=status
+[87091:1218/041241.818877:INFO:CONSOLE(1)] "LC recv reply-send status=status", source:  (1)
+[shim] ei eval try { __flash__toXML(console.log("LC SEND got reply 'hello4!'  <-- ROUNDTRIP OK")) ; } catch (e) { "<undefined/>"; }
+[shim] ei eval -> <undefined/>
+[page] LC SEND got reply 'hello4!'  <-- ROUNDTRIP OK
+[87091:1218/041241.871234:INFO:CONSOLE(1)] "LC SEND got reply 'hello4!'  <-- ROUNDTRIP OK", source:  (1)
+[shim] FPS inst=-2139091927 mode=1 core=2139728201.6 delivered=12.0 create=0.00ms copy=0.02ms flushlat=47.1ms
+[shim] FPS inst=-795422279 mode=1 core=2139987267.6 delivered=11.0 create=0.00ms copy=0.02ms flushlat=40.0ms
+[shim] FPS inst=-2139091927 mode=1 core=2145390818.8 delivered=11.5 create=0.00ms copy=0.01ms flushlat=46.9ms
+[shim] FPS inst=-795422279 mode=1 core=2.0 delivered=13.0 create=0.00ms copy=0.02ms flushlat=52.3ms
+[shim] view inst=-795422279 200x100
+[shim] view inst=-2139091927 200x100

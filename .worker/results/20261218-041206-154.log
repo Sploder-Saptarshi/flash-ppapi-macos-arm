@@ -1,0 +1,23 @@
+=== self (kept refs)
+   1 [page] LC self connected
+   3 [page] LC SELF got 'x'  <-- IN-PROCESS OK
+   3 [page] LC self send issued
+   3 [page] LC self status level=status
+=== pair (kept refs)
+   1 [page] LC recv connected domain=localhost
+   1 [page] LC RECV ping got 'hello1'
+   1 [page] LC RECV ping got 'hello2'
+   1 [page] LC RECV ping got 'hello3'
+   1 [page] LC RECV ping got 'hello4'
+   3 [page] LC recv reply-send status=status
+   1 [page] LC send #1 issued
+   1 [page] LC send #2 issued
+   1 [page] LC send #3 issued
+   1 [page] LC send #4 issued
+   1 [page] LC SEND got reply 'hello1!'  <-- ROUNDTRIP OK
+   1 [page] LC SEND got reply 'hello2!'  <-- ROUNDTRIP OK
+   1 [page] LC SEND got reply 'hello3!'  <-- ROUNDTRIP OK
+   1 [page] LC SEND got reply 'hello4!'  <-- ROUNDTRIP OK
+   1 [page] LC send listening domain=localhost
+   4 [page] LC send status level=status
+   1 [shim] [page] LC recv reply-send status=status
