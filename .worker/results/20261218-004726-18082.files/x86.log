@@ -1,0 +1,97 @@
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+(node:3151) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 34.0 r0
+[3151:1218/004741.826716:INFO:CONSOLE(2)] "PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 34.0 r0", source: http://127.0.0.1:8123/fps_http.html (2)
+NOT SANDBOXED
+[page] %cElectron Security Warning (Insecure Resources) font-weight: bold; This renderer process loads resources using insecure
+  protocols. This exposes users of this app to unnecessary security risks.
+  Consider loading the following resources over HTTPS or FTPS. 
+- http://127.0.0.1:8123/fps3.swf
+  
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[3151:1218/004745.246728:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Resources) font-weight: bold; This renderer process loads resources using insecure
+  protocols. This exposes users of this app to unnecessary security risks.
+  Consider loading the following resources over HTTPS or FTPS. 
+- http://127.0.0.1:8123/fps3.swf
+  
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[3151:1218/004745.265756:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004746.016181:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004747.015551:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004748.063449:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004749.074574:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004750.079328:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004751.094527:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004752.121659:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004753.163962:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004754.183356:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004755.252786:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004756.325367:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004757.414812:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004758.449776:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004759.474464:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004800.482009:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004801.486808:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004802.593521:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004803.603939:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004804.623102:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004805.651799:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004806.664126:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004807.672745:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004808.688591:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004809.709591:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004810.779314:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004811.795940:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry Error: Error: An invalid exception was thrown.
+[3151:1218/004812.800408:INFO:CONSOLE(4)] "retry Error: Error: An invalid exception was thrown.", source: http://127.0.0.1:8123/fps_http.html (4)
+[3151:1218/004813.144932:WARNING:gpu_process_host.cc(1267)] The GPU process has crashed 1 time(s)
+[3151:1218/004813.277778:ERROR:network_service_instance_impl.cc(286)] Network service crashed, restarting service.
