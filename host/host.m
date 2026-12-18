@@ -127,6 +127,9 @@ static void ei_install(const char *core_path) {
       if (!g_ei_player) return;
       void **p = (void **)g_ei_player;
       fprintf(stderr, "[host] lcprobe player=%p [0x156]=%p [0x158]=%p\n", g_ei_player, p[0x156], p[0x158]);
+      if (p[0x156]) { char *m = (char *)p[0x156]; char *b = m + *(long *)(*(char **)m - 0x80); void **vt = *(void ***)b;
+        fprintf(stderr, "[host] lcprobe mgr=%p vt0=%p base=%p vtb:", m, *(void **)m, b);
+        for (int i = 0; i < 16; i++) fprintf(stderr, " %lx", (long)vt[i] - (long)g_slide); fprintf(stderr, "\n"); }
       if (mode >= 2 && p[0x156]) CORE_FN(void (*)(void *), 0x10010e708)(p[0x156]);
     });
     CFRunLoopAddTimer(CFRunLoopGetMain(), t2, kCFRunLoopCommonModes);
