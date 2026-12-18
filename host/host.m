@@ -130,6 +130,10 @@ static void ei_install(const char *core_path) {
       if (p[0x156]) { char *m = (char *)p[0x156]; char *b = m + *(long *)(*(char **)m - 0x80); void **vt = *(void ***)b;
         fprintf(stderr, "[host] lcprobe mgr=%p vt0=%p base=%p vtb:", m, *(void **)m, b);
         for (int i = 0; i < 16; i++) fprintf(stderr, " %lx", (long)vt[i] - (long)g_slide); fprintf(stderr, "\n"); }
+      if (p[0x156]) { long *m = (long *)p[0x156];
+        for (long *n = (long *)m[2]; n; n = (long *)n[2]) { const char *nm = ((const char *(*)(void *))(*(void ***)n)[3])(n);
+          fprintf(stderr, "[host] lcprobe listener %p name='%s' [1]=%lx\n", n, nm ? nm : "(null)", n[1]); }
+        fprintf(stderr, "[host] lcprobe mgr fields: 2=%lx 3=%lx 8=%lx(+0x40) 9=%lx 10=%lx(+0x50) 11=%lx(+0x58) 12=%lx\n", m[2], m[3], m[8], m[9], m[10], m[11], m[12]); }
       if (mode >= 2 && p[0x156]) CORE_FN(void (*)(void *), 0x10010e708)(p[0x156]);
     });
     CFRunLoopAddTimer(CFRunLoopGetMain(), t2, kCFRunLoopCommonModes);
