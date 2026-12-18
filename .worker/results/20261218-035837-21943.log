@@ -1,0 +1,21 @@
+1 warning generated.
+wrote work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS/core.bundle
+work/plug/Flash.plugin: replacing existing signature
+[page] LC recv connected domain=localhost
+[page] LC send listening domain=localhost
+[page] LC send #1 issued
+[page] LC send status level=error
+[page] LC send #2 issued
+[page] LC send status level=error
+[page] LC send #3 issued
+[page] LC send status level=error
+[page] LC send #4 issued
+[page] LC send status level=error
+IPC status from <running system> as of Fri Dec 18 03:59:07 UTC 2026
+T     ID     KEY        MODE       OWNER    GROUP  CREATOR   CGROUP NATTCH  SEGSZ  CPID  LPID   ATIME    DTIME    CTIME
+Shared Memory:
+m  65536 0x53414e44 --rw-rw-rw-   runner    staff   runner    staff      2  64528   1905  31640  3:58:48  3:50:00  3:47:12
+
+kern.sysv.shmmax: 4194304
+kern.sysv.shmseg: 8
+kern.sysv.shmall: 1024
