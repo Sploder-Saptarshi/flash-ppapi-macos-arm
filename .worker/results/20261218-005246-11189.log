@@ -1,0 +1,137 @@
+If you do not agree, press CTRL-C and cancel this process immediately.
+Installing: 0.0%Installing: 0.0%Installing: 100.0%Installing: 100.0%Installing: -1.0%Installing: 89.5%Installing: 89.5%Installing: 100.0%Install of Rosetta 2 finished successfully
+rosetta-ok
+../ppapi_g.dmg: OK
+/tmp/ppdmg2
+/tmp/ppdmg2/.VolumeIcon.icns
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/_CodeSignature
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/_CodeSignature/CodeResources
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/CodeResources
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Helpers
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Helpers/FPInstallHelper
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Helpers/FPUninstallHelper
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Info.plist
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/MacOS
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/MacOS/Adobe Flash Player Install Manager
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/PkgInfo
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/Adobe Flash Player.pkg
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/AdobeBrandBadge.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/checkboxOff.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/checkboxOn.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/closeIcon.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/cs.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/cs.lproj/Localizable.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/de.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/de.lproj/Localizable.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/FPIMMain.nib
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/InfoPlist.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/Localizable.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/es.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/es.lproj/Localizable.strings
+pkg=/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/Adobe Flash Player.pkg
+Could not unarchive /tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/Adobe Flash Player.pkg (The operation couldn’t be completed. File exists)
+pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer
+pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer/PepperFlashPlayer.plugin.lzma
+lzma=pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer/PepperFlashPlayer.plugin.lzma
+wrote pp.macho 15323905 bytes
+mach-o end 15323904 of 15323905
+pp.macho: Mach-O 64-bit bundle x86_64
+/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/PepperFlashPlayer.plugin: replacing existing signature
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+node_modules/electron/dist/Electron.app/Contents/MacOS/Electron: Mach-O 64-bit executable x86_64
+== x86 Pepper under Rosetta (clock set to 2020 to dodge the EOL kill switch)
+Network Time is already off.
+Mon Jun 15 12:00:00 UTC 2020
+Mon Jun 15 12:00:00 UTC 2020
+runner           22591   3.1  1.2 39683992  90700   ??  S<   12:00PM   0:03.82 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Conten
+runner           22653   1.9  0.9 39367588  67692   ??  S<   12:00PM   0:01.25 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Conten
+runner           22659   1.1  0.7 35350892  48896   ??  S<   12:00PM   0:00.57 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Conten
+runner           22646   0.5  0.6 35008500  40404   ??  S<   12:00PM   0:00.69 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Conten
+runner           22676   0.0  0.3 34983876  20660   ??  S<   12:00PM   0:00.39 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Conten
+runner           22675   0.0  0.3 34843688  20480   ??  S<   12:00PM   0:00.37 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Conten
+runner           22651   0.0  0.4 35125772  28460   ??  S<   12:00PM   0:00.51 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Conten
+runner           22554   0.0  0.6 436123936  44048   ??  S<   12:00PM   0:00.26 node ./node_modules/.bin/electron .
+work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer: Mach-O 64-bit bundle x86_64
+Executable=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer
+Identifier=com.adobe.PepperFlashPlayer
+Format=bundle with Mach-O thin (x86_64)
+CodeDirectory v=20400 size=118292 flags=0x2(adhoc) hashes=3690+3 location=embedded
+Library validation warning=OS X SDK version before 10.9 does not support Library Validation
+work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer:
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 1349.64.0)
+	/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon (compatibility version 2.0.0, current version 157.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 57740.51.2)
+	/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration (compatibility version 1.0.0, current version 888.51.1)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 104.1.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1238.50.2)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 48.0.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 775.19.0)
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+[page] PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 32.0 r0
+[22591:0615/120004.363920:INFO:CONSOLE(2)] "PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 32.0 r0", source: http://127.0.0.1:8123/fps_http.html (2)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120008.390500:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[22651:0615/120008.471264:ERROR:ssl_client_socket_impl.cc(960)] handshake failed; returned -1, SSL error code 1, net_error -201
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120009.395438:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120010.418332:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120011.428772:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120012.436785:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120013.441350:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120014.456801:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120015.484401:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120016.545836:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120017.582364:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120018.638349:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120019.704587:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120020.759234:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120021.779315:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120022.799369:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120023.830302:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120024.899765:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[22591:0615/120025.914805:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+Retired
+setUsingNetworkTime: On
+}
+Fri Dec 18 00:53:46 UTC 2026
+== our arm64
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+X86FPS
+ARMFPS
+127.0.0.1 - - [18/Dec/2026 00:53:53] "GET /fps3.swf?k=1&fps=90 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:53:55] "GET /fps3.swf?k=2&fps=225 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:53:57] "GET /fps3.swf?k=3&fps=472 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:53:59] "GET /fps3.swf?k=4&fps=459 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:54:01] "GET /fps3.swf?k=5&fps=508 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:54:03] "GET /fps3.swf?k=6&fps=495 HTTP/1.1" 200 -
