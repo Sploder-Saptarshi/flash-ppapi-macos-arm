@@ -1,0 +1,12 @@
+=== self (animated stage)
+   3 [page] LC self send issued
+   3 [page] LC self status level=error
+   1 [shim] ei eval -> <undefined/>[page] LC self connected
+=== pair (animated stage)
+   1 [page] LC recv connected domain=localhost
+   1 [page] LC send #1 issued
+   1 [page] LC send #2 issued
+   1 [page] LC send #3 issued
+   1 [page] LC send #4 issued
+   1 [page] LC send listening domain=localhost
+   4 [page] LC send status level=error

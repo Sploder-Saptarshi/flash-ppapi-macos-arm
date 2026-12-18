@@ -1,0 +1,91 @@
+[broker] listening on 127.0.0.1:47625 host dir /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS
+[broker] client 0 spawn rc=0 pid=57427 url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_self_anim.swf 200x100
+[host] ei hooks installed slide=0xdd68000
+[host] lc sem_open(MacromediaSemaphoreDig, 0x200) -> 0x9 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] lc shmget(key=0x53414e44, 64528, 01666) -> 196608 errno=0
+[host] lc shmat(196608, 0666) -> 0x11a0b8000 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei evalJS(try { __flash__toXML(console.log("LC self connected")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] resize 400x300 -> 200x100
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; })
+[broker] listening on 127.0.0.1:47625 host dir /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS
+[broker] client 0 spawn rc=0 pid=57988 url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_recv_anim.swf 0x0
+[broker] client 1 spawn rc=0 pid=57989 url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_send_anim.swf 0x0
+[host] ei hooks installed slide=0x98bc000
+[host] ei hooks installed slide=0xb7d0000
+[host] lc sem_open(MacromediaSemaphoreDig, 0x200) -> 0xa errno=0
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] lc shmget(key=0x53414e44, 64528, 01666) -> 262144 errno=0
+[host] lc shmat(262144, 0666) -> 0x10b7c0000 errno=0
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei evalJS(try { __flash__toXML(console.log("LC recv connected domain=localhost")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_open(MacromediaSemaphoreDig, 0x200) -> 0xa errno=0
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] lc shmget(key=0x53414e44, 64528, 01666) -> 262144 errno=0
+[host] lc shmat(262144, 0666) -> 0x100b0c000 errno=0
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei evalJS(try { __flash__toXML(console.log("LC send listening domain=localhost")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] resize 400x300 -> 200x100
+[host] resize 400x300 -> 200x100
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #1 issued")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #2 issued")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #3 issued")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #4 issued")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] lc sem_wait(0xa) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
