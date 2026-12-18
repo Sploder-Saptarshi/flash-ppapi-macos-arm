@@ -34,15 +34,18 @@ cp tests/swf/fps3.swf work/fps3.swf
 cat > work/fps.html <<X
 <html><body style='margin:0'><script>
 console.log('PLUGINS='+Array.from(navigator.plugins).map(function(p){return p.name+':'+p.description}).join('|')); var raf=0; (function f(){raf++; requestAnimationFrame(f);})();
-setTimeout(function(){ var e=document.querySelector('embed'), c0=e.getCount(), r0=raf, t0=performance.now();
+function go(){ var e=document.querySelector('embed'), c0, r0, t0;
+  try { c0=e.getCount(); } catch(x){ console.log('retry '+x); return setTimeout(go,1000); }
+  r0=raf; t0=performance.now();
   setTimeout(function(){ var c1=e.getCount(), r1=raf, dt=(performance.now()-t0)/1000;
-    console.log('FPS flash='+((c1-c0)/dt).toFixed(1)+' pageRAF='+((r1-r0)/dt).toFixed(1)); }, 5000); }, 5000);
+    console.log('FPS flash='+((c1-c0)/dt).toFixed(1)+' pageRAF='+((r1-r0)/dt).toFixed(1)); }, 5000); }
+setTimeout(go, 4000);
 </script><embed type='application/x-shockwave-flash' src='file://$PWD/work/fps3.swf' width=400 height=300></body></html>
 X
 cp work/fps.html work/x86/el/fps.html; cp work/fps.html work/el/fps.html
 pkill -f Electron; pkill -f "Flash Player.app"; pkill -f 'http.server 8123'; (cd work && nohup python3 -m http.server 8123 --bind 127.0.0.1 >/dev/null 2>&1 &); sleep 1; cp work/fps.html work/fps_http.html; sed -i '' "s#file://$PWD/work/fps3.swf#http://127.0.0.1:8123/fps3.swf#" work/fps_http.html
 echo "== x86 Pepper under Rosetta"
-(cd work/x86/el && arch -x86_64 env EL_FLAGS="--enable-logging=stderr --v=1" FLASH_VER=34.0.0.388 ELECTRON_ENABLE_LOGGING=1 PAGE="http://127.0.0.1:8123/fps_http.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=30000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
+(cd work/x86/el && arch -x86_64 env EL_FLAGS="--enable-logging=stderr --v=1" FLASH_VER=34.0.0.388 ELECTRON_ENABLE_LOGGING=1 PAGE="http://127.0.0.1:8123/fps_http.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=45000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
 sleep 10; ps aux | grep -i "[E]lectron" | cut -c1-200 | head -12 > $OUT/x86.ps; sleep 4; screencapture -x $OUT/x86.png; sleep 20; cat $OUT/x86.ps; arch -x86_64 file work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer; codesign -dv work/x86/PepperFlashPlayer.plugin 2>&1 | head -5; otool -L work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer | head -12; grep -a -i "PLUGINS\|FPS\|arch\|rror\|ppapi\|plugin\|pepper\|flash" $OUT/x86.log | cut -c1-240 | head -40; ls -t ~/Library/Logs/DiagnosticReports | head -3; for f in $(ls -t ~/Library/Logs/DiagnosticReports/* | head -1); do head -30 "$f"; done
 pkill -f Electron; sleep 2
 echo "== our arm64"
