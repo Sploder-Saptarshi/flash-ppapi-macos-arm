@@ -1,0 +1,88 @@
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+(node:27325) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 32.0 r0
+[27325:1220/120003.534110:INFO:CONSOLE(2)] "PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 32.0 r0", source: http://127.0.0.1:8123/fps_http.html (2)
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[27325:1220/120003.633843:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+NOT SANDBOXED
+[27335:1220/120007.264826:ERROR:ssl_client_socket_impl.cc(960)] handshake failed; returned -1, SSL error code 1, net_error -201
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120007.805199:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120008.828228:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120009.833509:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120010.850723:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120011.883043:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120012.877632:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120013.898120:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120014.901869:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120015.920051:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120016.940867:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120017.988607:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120018.993284:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120020.080097:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120021.189560:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120022.207195:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120023.215745:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120024.220683:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120025.225120:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120026.227451:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120027.236300:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120028.307273:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120029.323319:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120030.347025:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120031.356570:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120032.361551:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120033.383206:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120034.404161:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120035.446184:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120036.470731:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120037.474566:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120038.479646:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[27325:1220/120039.577780:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[27325:1220/120039.978665:WARNING:gpu_process_host.cc(1267)] The GPU process has crashed 1 time(s)
+[27325:1220/120040.164301:ERROR:network_service_instance_impl.cc(286)] Network service crashed, restarting service.
