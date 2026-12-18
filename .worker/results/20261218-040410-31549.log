@@ -1,0 +1,14 @@
+== shm dump (self test running)
+header: 00000001 00000001  byte@0xa010=00
+00000: 01 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00  |................|
+00010: 02 00 06 5f 73 65 6c 66 31 02 00 09 6c 6f 63 61  |..._self1...loca|
+00020: 6c 68 6f 73 74 02 00 04 70 69 6e 67 02 00 01 78  |lhost...ping...x|
+0a010: 00 73 65 6c 66 31 00 3a 3a 34 00 3a 3a 32 00 00  |.self1.::4.::2..|
+IPC status from <running system> as of Fri Dec 18 04:04:29 UTC 2026
+T     ID     KEY        MODE       OWNER    GROUP
+Shared Memory:
+m 131072 0x53414e44 --rw-rw-rw-   runner    staff
+
+   1 [page] LC self connected
+   3 [page] LC self send issued
+   3 [page] LC self status level=error

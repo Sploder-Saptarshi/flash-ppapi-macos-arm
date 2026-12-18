@@ -1,0 +1,34 @@
+[broker] listening on 127.0.0.1:47625 host dir /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS
+[broker] client 0 spawn rc=0 pid=53805 url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_self.swf 200x100
+[host] ei hooks installed slide=0x9ae0000
+[host] lc sem_open(MacromediaSemaphoreDig, 0x200) -> 0x9 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] lc shmget(key=0x53414e44, 64528, 01666) -> 131072 errno=0
+[host] lc shmat(131072, 0666) -> 0x1099cc000 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei evalJS(try { __flash__toXML(console.log("LC self connected")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] resize 400x300 -> 200x100
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self send issued")) ; } catch (e) { "<undefined/>"; })
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] lc sem_wait(0x9) -> 0 errno=0
+[host] ei evalJS(try { __flash__toXML(console.log("LC self status level=error")) ; } catch (e) { "<undefined/>"; })
