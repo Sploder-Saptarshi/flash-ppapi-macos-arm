@@ -2,9 +2,9 @@
 # vs. our arm64 plugin in arm64 Electron, same page: Flash timeline rate (getCount) + page rAF rate + screenshot.
 (softwareupdate --install-rosetta --agree-to-license 2>&1 | tail -2); arch -x86_64 /usr/bin/true && echo rosetta-ok
 mkdir -p work/x86 && cd work/x86
-[ -f ../ppapi_cn.dmg ] || curl -fsSL --retry 3 -o ../ppapi_cn.dmg "https://archive.org/download/flash-player-34.0.0.388-20261209/9a570b20eb61fffac1a0c46f05afa1a0020e91aa8141037a50bd5ec1ac35c6af/install_flash_player_osx_ppapi.dmg"
-echo "9a570b20eb61fffac1a0c46f05afa1a0020e91aa8141037a50bd5ec1ac35c6af  ../ppapi_cn.dmg" | shasum -a 256 -c -
-hdiutil attach ../ppapi_cn.dmg -mountpoint /tmp/ppdmg2 -nobrowse -quiet 2>/dev/null
+[ -f ../ppapi_g.dmg ] || curl -fsSL --retry 3 -o ../ppapi_g.dmg "https://archive.org/download/flash-player-32.0.0.465-20241223/849b0c86e194830b3fd24d96855ebbc864907a936ef6870c2be9afacd5dc9581/install_flash_player_osx_ppapi.dmg"
+echo "849b0c86e194830b3fd24d96855ebbc864907a936ef6870c2be9afacd5dc9581  ../ppapi_g.dmg" | shasum -a 256 -c -
+hdiutil attach ../ppapi_g.dmg -mountpoint /tmp/ppdmg2 -nobrowse -quiet 2>/dev/null
 find /tmp/ppdmg2 -maxdepth 5 | head -30
 PK=$(find /tmp/ppdmg2 -name "*.pkg" | head -1); echo "pkg=$PK"
 pkgutil --expand-full "$PK" pkgx 2>&1 | tail -2; find pkgx -iname "*Pepper*" | head
@@ -45,7 +45,7 @@ X
 cp work/fps.html work/x86/el/fps.html; cp work/fps.html work/el/fps.html
 pkill -f Electron; pkill -f "Flash Player.app"; pkill -f 'http.server 8123'; (cd work && nohup python3 -m http.server 8123 --bind 127.0.0.1 >$OUT/http.log 2>&1 &); sleep 1; cp work/fps.html work/fps_http.html; sed -i '' "s#file://$PWD/work/fps3.swf#http://127.0.0.1:8123/fps3.swf#" work/fps_http.html
 echo "== x86 Pepper under Rosetta"
-(cd work/x86/el && arch -x86_64 env EL_FLAGS="--enable-logging=stderr --disable-gpu --disable-gpu-compositing" FLASH_VER=34.0.0.388 ELECTRON_ENABLE_LOGGING=1 PAGE="http://127.0.0.1:8123/fps_http.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=45000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
+(cd work/x86/el && arch -x86_64 env EL_FLAGS="--enable-logging=stderr --disable-gpu --disable-gpu-compositing" FLASH_VER=32.0.0.465 ELECTRON_ENABLE_LOGGING=1 PAGE="http://127.0.0.1:8123/fps_http.html" PLUGIN="$OLDPWD/work/x86/PepperFlashPlayer.plugin" WAIT_MS=45000 ./node_modules/.bin/electron . > $OUT/x86.log 2>&1 &)
 sleep 10; : > $OUT/http.mark; ps aux | grep -i "[E]lectron" | cut -c1-200 | head -12 > $OUT/x86.ps; sleep 4; screencapture -x $OUT/x86.png; sleep 25; grep -a 'fps=' $OUT/http.log | cut -c1-120 > $OUT/x86.fps; cat $OUT/x86.ps; arch -x86_64 file work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer; codesign -dv work/x86/PepperFlashPlayer.plugin 2>&1 | head -5; otool -L work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer | head -12; grep -a -i "PLUGINS\|FPS\|arch\|rror\|ppapi\|plugin\|pepper\|flash" $OUT/x86.log | cut -c1-240 | head -40; ls -t ~/Library/Logs/DiagnosticReports | head -3; for f in $(ls -t ~/Library/Logs/DiagnosticReports/* | head -1); do head -30 "$f"; done
 pkill -f Electron; sleep 2
 : > $OUT/http.log
