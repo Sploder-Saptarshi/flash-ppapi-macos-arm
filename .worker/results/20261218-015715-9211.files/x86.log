@@ -1,0 +1,6 @@
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+(node:2052) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 32.0 r0
+[2052:1220/120111.328814:INFO:CONSOLE(2)] "PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 32.0 r0", source: http://127.0.0.1:8123/fps_http.html (2)
+[2052:1220/120114.892481:WARNING:gpu_process_host.cc(1267)] The GPU process has crashed 1 time(s)
+[2052:1220/120115.262612:ERROR:network_service_instance_impl.cc(286)] Network service crashed, restarting service.
