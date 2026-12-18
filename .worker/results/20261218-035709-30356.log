@@ -1,0 +1,129 @@
+INFO  SymRefs.java> SYM _sem_open @ 10088df8c (GhidraScript)  
+INFO  SymRefs.java>   REF 100b254d8 fn=? (GhidraScript)  
+INFO  SymRefs.java>   REF 1003ef58c fn=FUN_1003ef450@1003ef450 (GhidraScript)  
+INFO  SymRefs.java>   REF 1003ef5b8 fn=FUN_1003ef450@1003ef450 (GhidraScript)  
+INFO  SymRefs.java>   REF 100424100 fn=FUN_1004240d8@1004240d8 (GhidraScript)  
+INFO  SymRefs.java>   REF 10088df94 fn=_sem_open@10088df8c (GhidraScript)  
+INFO  SymRefs.java> SYM _sem_open @ EXTERNAL:0000029c (GhidraScript)  
+INFO  SymRefs.java> SYM _sem_wait @ 10088dfa4 (GhidraScript)  
+INFO  SymRefs.java>   REF 100b254e8 fn=? (GhidraScript)  
+INFO  SymRefs.java>   REF 1003ef5cc fn=FUN_1003ef450@1003ef450 (GhidraScript)  
+INFO  SymRefs.java>   REF 1003efacc fn=FUN_1003efa38@1003efa38 (GhidraScript)  
+INFO  SymRefs.java>   REF 1003efafc fn=FUN_1003efa38@1003efa38 (GhidraScript)  
+INFO  SymRefs.java>   REF 10088dfac fn=_sem_wait@10088dfa4 (GhidraScript)  
+INFO  SymRefs.java> SYM _sem_wait @ EXTERNAL:0000029e (GhidraScript)  
+INFO  SymRefs.java> SYM _sem_post @ 10088df98 (GhidraScript)  
+INFO  SymRefs.java>   REF 100b254e0 fn=? (GhidraScript)  
+INFO  SymRefs.java>   REF 1003ef6f0 fn=FUN_1003ef450@1003ef450 (GhidraScript)  
+INFO  SymRefs.java>   REF 1003efbf8 fn=FUN_1003efb6c@1003efb6c (GhidraScript)  
+INFO  SymRefs.java>   REF 1003efc20 fn=FUN_1003efb6c@1003efb6c (GhidraScript)  
+INFO  SymRefs.java>   REF 10088dfa0 fn=_sem_post@10088df98 (GhidraScript)  
+INFO  SymRefs.java> SYM _sem_post @ EXTERNAL:0000029d (GhidraScript)  
+INFO  SymRefs.java> SYM _mmap @ 10088dbf0 (GhidraScript)  
+INFO  SymRefs.java>   REF 100b25270 fn=? (GhidraScript)  
+INFO  SymRefs.java>   REF 100753ad8 fn=FUN_100753a34@100753a34 (GhidraScript)  
+INFO  SymRefs.java>   REF 100753c78 fn=FUN_100753b70@100753b70 (GhidraScript)  
+INFO  SymRefs.java>   REF 100753d54 fn=FUN_100753cb8@100753cb8 (GhidraScript)  
+INFO  SymRefs.java>   REF 10088dbf8 fn=_mmap@10088dbf0 (GhidraScript)  
+INFO  SymRefs.java> SYM _mmap @ EXTERNAL:0000024f (GhidraScript)  
+===DEC
+     425 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261218-035709-30356.files/dec_raw.txt
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/FileFormats/ghidra_scripts
+    /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/tools/ghidra
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/8051/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/BSim/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Swift/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/PDB/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/BytePatterns/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/PyGhidra/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/Base/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.2/libexec/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts (HeadlessAnalyzer)  
+uint FUN_10035f9b0(long *param_1,int param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  char cVar5;
+  bool bVar6;
+  int iVar7;
+  long lVar8;
+  byte bVar9;
+  int iVar10;
+  undefined4 uVar11;
+  uint uVar12;
+  uint uVar13;
+  long *plVar14;
+  undefined8 uVar15;
+  long lVar16;
+  long lVar17;
+  long *unaff_x21;
+  double dVar18;
+  double dVar19;
+  double local_58;
+  undefined1 auStack_50 [30];
+  undefined2 local_32;
+  
+  if (*(char *)((long)param_1 + 0x1204) == '\0') {
+    if ((param_1[0xf] != 0) && (*(int *)(param_1[0xf] + 0xab8) != 0)) {
+      if (*(char *)((long)param_1 + 0xafb) != '\0') goto LAB_10035fc24;
+      goto LAB_10035f9d8;
+    }
+    if (*(char *)((long)param_1 + 0xafb) == '\0') goto LAB_10035f9d8;
+    if (*(char *)((long)param_1 + 0xafc) == '\0') {
+      *(undefined1 *)((long)param_1 + 0xafc) = 1;
+      FUN_10043affc(param_1,"FSCommand:quit",0,1);
+      FUN_100350c90(param_1,1);
+      if (*(char *)((long)param_1 + 0xafb) == '\0') goto LAB_10035f9d8;
+    }
+  }
+  else {
+LAB_10035f9d8:
+    if (param_1[0x1db] != 0) {
+      FUN_1003d1728(param_1);
+    }
+    uVar12 = *(uint *)(param_1 + 0x24a);
+    if ((DAT_100b661a8 ^ uVar12) != *(uint *)param_1[0x248]) {
+      FUN_10072cfc4();
+      uVar12 = *(uint *)(param_1 + 0x24a);
+    }
+    if (uVar12 != 0) {
+      unaff_x21 = (long *)0x0;
+      do {
+        plVar14 = *(long **)((long)unaff_x21 + param_1[0x248] + 8);
+        (**(code **)(*plVar14 + 0x18))(plVar14,param_1);
+        unaff_x21 = unaff_x21 + 1;
+      } while ((long *)((ulong)uVar12 * 8) != unaff_x21);
+    }
+    if (*(char *)((long)param_1 + 0x444) == '\0') {
+      lVar17 = param_1[0x89];
+      if ((((lVar17 == 0) || (*(char *)(lVar17 + 0x20) == '\0')) || (*(int *)(lVar17 + 0x1c) != 1))
+         || (iVar10 = (**(code **)(*param_1 + 0x3b8))(param_1),
+            iVar10 - *(int *)(param_1[0x89] + 0x18) < 15000)) {
+        if ((param_1[0x106] != 0) && (1 < *(int *)(param_1[0x106] + 0x14))) {
+          FUN_10013e278();
+        }
+        if (((char)param_1[0x105] != '\0') && ((long *)param_1[0xc] == param_1)) {
+          *(undefined1 *)(param_1 + 0x105) = 0;
+          (**(code **)(*param_1 + 0x1e0))(param_1,0,0,0);
+        }
+        plVar14 = (long *)(**(code **)(*param_1 + 0x3b8))(param_1);
+        if ((((int)param_1[0x11d] != 0) && (unaff_x21 = plVar14, param_1[0x118] != 0)) &&
+           (lVar17 = FUN_10074b1c0(), lVar17 != 0)) {
