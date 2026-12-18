@@ -1,0 +1,95 @@
+If you do not agree, press CTRL-C and cancel this process immediately.
+Installing: 0.0%Installing: 0.0%Installing: 100.0%Installing: 100.0%Installing: -1.0%Installing: 88.8%Installing: 88.8%Installing: 100.0%Install of Rosetta 2 finished successfully
+rosetta-ok
+../ppapi_465.dmg: OK
+/tmp/ppdmg3
+/tmp/ppdmg3/.VolumeIcon.icns
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/_CodeSignature
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/_CodeSignature/CodeResources
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/CodeResources
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Helpers
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Helpers/FPInstallHelper
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Helpers/FPUninstallHelper
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Info.plist
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/MacOS
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/MacOS/Adobe Flash Player Install Manager
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/PkgInfo
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/Adobe Flash Player.pkg
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/AdobeBrandBadge.png
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/checkboxOff.png
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/checkboxOn.png
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/closeIcon.png
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/cs.lproj
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/cs.lproj/Localizable.strings
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/de.lproj
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/de.lproj/Localizable.strings
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/FPIMMain.nib
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/InfoPlist.strings
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/Localizable.strings
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/es.lproj
+/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/es.lproj/Localizable.strings
+pkg=/tmp/ppdmg3/Install Adobe Pepper Flash Player.app/Contents/Resources/Adobe Flash Player.pkg
+pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer
+pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer/PepperFlashPlayer.plugin.lzma
+lzma=pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer/PepperFlashPlayer.plugin.lzma
+wrote pp.macho 27794224 bytes
+mach-o end 27794224 of 27794224
+pp.macho: Mach-O 64-bit bundle x86_64
+/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/PepperFlashPlayer.plugin: replacing existing signature
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+node_modules/electron/dist/Electron.app/Contents/MacOS/Electron: Mach-O 64-bit executable x86_64
+== x86 Pepper under Rosetta (clock set to 2020-12-20 to dodge the EOL kill switch)
+Network Time is already off.
+Sun Dec 20 12:00:00 UTC 2020
+Sun Dec 20 12:00:00 UTC 2020
+  364767 work/fsu.txt
+cut: stdout: Broken pipe
+runner           93804   0.0  0.0 33856480    940   ??  S<   12:00PM   0:00.05 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Conten
+runner           93796   0.0  0.6 436123744  44176   ??  S<   12:00PM   0:00.26 node ./node_modules/.bin/electron .
+work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer: Mach-O 64-bit bundle x86_64
+Executable=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer
+Identifier=com.adobe.PepperFlashPlayer
+Format=bundle with Mach-O thin (x86_64)
+CodeDirectory v=20400 size=214548 flags=0x2(adhoc) hashes=6698+3 location=embedded
+Signature=adhoc
+work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer:
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 1348.15.0)
+	/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon (compatibility version 2.0.0, current version 157.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 57740.20.22)
+	/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration (compatibility version 1.0.0, current version 888.20.5)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 1349.0.0)
+	/usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 104.1.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1238.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 48.0.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 775.8.2)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron exited with signal SIGSEGV
+Retired
+setUsingNetworkTime: On
+}
+Fri Dec 18 04:15:16 UTC 2026
+== our arm64
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+[page] retry TypeError: e.getCount is not a function
+X86FPS
+ARMFPS
+127.0.0.1 - - [18/Dec/2026 04:15:33] "GET /fps3.swf?k=1&fps=92 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 04:15:35] "GET /fps3.swf?k=2&fps=361 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 04:15:37] "GET /fps3.swf?k=3&fps=528 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 04:15:39] "GET /fps3.swf?k=4&fps=506 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 04:15:41] "GET /fps3.swf?k=5&fps=492 HTTP/1.1" 200 -
