@@ -1,0 +1,90 @@
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+(node:10380) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[page] PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 34.0 r0
+[10380:1218/004927.654035:INFO:CONSOLE(2)] "PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 34.0 r0", source: http://127.0.0.1:8123/fps_http.html (2)
+NOT SANDBOXED
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[10380:1218/004930.771503:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004931.691127:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004932.717153:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004933.740548:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004934.748548:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004935.776653:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004936.782806:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004937.859919:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004938.865845:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004939.903856:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004940.921787:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004941.951271:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004942.962843:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004944.011958:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004945.015700:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004946.028153:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004947.114134:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004948.129490:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004949.139459:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004950.164782:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004951.262360:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004952.321295:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004953.326855:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004954.352737:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004955.364477:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004956.442618:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004957.448311:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004958.532182:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/004959.537462:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/005000.544223:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/005001.582818:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/005002.622467:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/005003.627854:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[page] retry TypeError: e.getCount is not a function
+[10380:1218/005004.660117:INFO:CONSOLE(4)] "retry TypeError: e.getCount is not a function", source: http://127.0.0.1:8123/fps_http.html (4)
+[10380:1218/005004.914699:WARNING:gpu_process_host.cc(1267)] The GPU process has crashed 1 time(s)
+[10380:1218/005004.987079:ERROR:network_service_instance_impl.cc(286)] Network service crashed, restarting service.
+Renderer process killed - see https://www.electronjs.org/docs/tutorial/application-debugging for potential debugging information.
