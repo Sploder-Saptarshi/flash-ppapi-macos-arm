@@ -1,0 +1,74 @@
+If you do not agree, press CTRL-C and cancel this process immediately.
+Installing: 0.0%Installing: 0.0%Installing: 100.0%Installing: 100.0%Installing: -1.0%Installing: 89.5%Installing: 89.5%Installing: 100.0%Install of Rosetta 2 finished successfully
+rosetta-ok
+../ppapi_cn.dmg: OK
+/tmp/ppdmg2
+/tmp/ppdmg2/.VolumeIcon.icns
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/_CodeSignature
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/_CodeSignature/CodeResources
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/CodeResources
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Helpers
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Helpers/FPInstallHelper
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Helpers/FPUninstallHelper
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Info.plist
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/MacOS
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/MacOS/Adobe Flash Player Install Manager
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/PkgInfo
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/Adobe Flash Player.pkg
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/AdobeBrandBadge.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/checkboxOff.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/checkboxOn.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/closeIcon.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/cs.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/cs.lproj/Localizable.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/de.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/de.lproj/Localizable.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/FPIMMain.nib
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/InfoPlist.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/Localizable.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/es.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/es.lproj/Localizable.strings
+pkg=/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/Adobe Flash Player.pkg
+Could not unarchive /tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/Adobe Flash Player.pkg (The operation couldn’t be completed. File exists)
+pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer
+pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer/PepperFlashPlayer.plugin.lzma
+lzma=pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer/PepperFlashPlayer.plugin.lzma
+wrote pp.macho 15323905 bytes
+mach-o end 15323904 of 15323905
+pp.macho: Mach-O 64-bit bundle x86_64
+/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/PepperFlashPlayer.plugin: replacing existing signature
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+node_modules/electron/dist/Electron.app/Contents/MacOS/Electron: Mach-O 64-bit executable x86_64
+== x86 Pepper under Rosetta
+runner           90859   2.2  1.1 39678952  81680   ??  S<   12:45AM   0:02.30 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Conten
+runner           90904   0.0  0.5 39354324  38876   ??  S<   12:45AM   0:00.37 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Conten
+runner           90868   0.0  0.3 34862656  25092   ??  S<   12:45AM   0:00.33 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Conten
+runner           90864   0.0  0.4 35143932  28196   ??  S<   12:45AM   0:00.51 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Conten
+runner           90858   0.0  0.6 436123264  44160   ??  S<   12:45AM   0:00.11 node ./node_modules/.bin/electron .
+work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer: Mach-O 64-bit bundle x86_64
+Executable=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer
+Identifier=com.adobe.PepperFlashPlayer
+Format=bundle with Mach-O thin (x86_64)
+CodeDirectory v=20400 size=118292 flags=0x2(adhoc) hashes=3690+3 location=embedded
+Library validation warning=OS X SDK version before 10.9 does not support Library Validation
+work/x86/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer:
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 1349.64.0)
+	/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon (compatibility version 2.0.0, current version 157.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 57740.51.2)
+	/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration (compatibility version 1.0.0, current version 888.51.1)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 104.1.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1238.50.2)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 48.0.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 775.19.0)
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+[90868:1218/004502.422897:VERBOSE1:network_delegate.cc(32)] NetworkDelegate::NotifyBeforeURLRequest: http://127.0.0.1:8123/fps_http.html
+Retired
+== our arm64
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+[page] FPS flash=43.6 pageRAF=22.1

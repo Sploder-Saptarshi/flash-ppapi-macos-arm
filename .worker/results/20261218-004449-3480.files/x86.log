@@ -1,0 +1,8 @@
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+(node:90859) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[90904:1218/004502.145890:INFO:cpu_info.cc(53)] Available number of cores: 3
+[90864:1218/004502.169531:VERBOSE1:gles2_cmd_decoder.cc(3854)] GL_EXT_packed_depth_stencil supported.
+[90868:1218/004502.422897:VERBOSE1:network_delegate.cc(32)] NetworkDelegate::NotifyBeforeURLRequest: http://127.0.0.1:8123/fps_http.html
+[90864:1218/004502.487044:VERBOSE1:gles2_cmd_decoder.cc(3854)] GL_EXT_packed_depth_stencil supported.
+[90859:1218/004534.809537:WARNING:gpu_process_host.cc(1267)] The GPU process has crashed 1 time(s)
+[90859:1218/004534.867248:ERROR:network_service_instance_impl.cc(286)] Network service crashed, restarting service.
