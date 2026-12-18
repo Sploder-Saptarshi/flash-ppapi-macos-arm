@@ -1,0 +1,50 @@
+If you do not agree, press CTRL-C and cancel this process immediately.
+Installing: 0.0%Installing: 0.0%Installing: 100.0%Installing: 100.0%Installing: -1.0%Installing: 89.0%Installing: 89.0%Installing: 100.0%Install of Rosetta 2 finished successfully
+rosetta-ok
+../ppapi_cn.dmg: OK
+/tmp/ppdmg2
+/tmp/ppdmg2/.VolumeIcon.icns
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/_CodeSignature
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/_CodeSignature/CodeResources
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/CodeResources
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Helpers
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Helpers/FPInstallHelper
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Helpers/FPUninstallHelper
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Info.plist
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/MacOS
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/MacOS/Adobe Flash Player Install Manager
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/PkgInfo
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/Adobe Flash Player.pkg
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/AdobeBrandBadge.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/checkboxOff.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/checkboxOn.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/closeIcon.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/cs.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/cs.lproj/Localizable.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/de.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/de.lproj/Localizable.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/FPIMMain.nib
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/InfoPlist.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/Localizable.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/es.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/es.lproj/Localizable.strings
+pkg=/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/Adobe Flash Player.pkg
+pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer
+pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer/PepperFlashPlayer.plugin.lzma
+lzma=pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer/PepperFlashPlayer.plugin.lzma
+wrote pp.macho 15323905 bytes
+pp.macho: Mach-O 64-bit bundle x86_64
+/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/PepperFlashPlayer.plugin: main executable failed strict validation
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+node_modules/electron/dist/Electron.app/Contents/MacOS/Electron: Mach-O 64-bit executable x86_64
+cp: work/el/fps.html: No such file or directory
+== x86 Pepper under Rosetta
+1899 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron .
+Retired
+== our arm64
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
