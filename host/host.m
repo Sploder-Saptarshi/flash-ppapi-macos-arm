@@ -121,6 +121,16 @@ static void ei_install(const char *core_path) {
   /* static stages never flush: also service page->AS calls from a main-thread run-loop timer */
   CFRunLoopTimerRef t = CFRunLoopTimerCreateWithHandler(NULL, CFAbsoluteTimeGetCurrent() + 0.05, 0.01, 0, 0, ^(CFRunLoopTimerRef tm) { if (g_shm) ei_service_in(); });
   CFRunLoopAddTimer(CFRunLoopGetMain(), t, kCFRunLoopCommonModes);
+  if (getenv("LC_PROBE")) {   /* diagnostics: log the player's LocalConnection manager; LC_PROBE=2 also drives the core's poll */
+    int mode = atoi(getenv("LC_PROBE"));
+    CFRunLoopTimerRef t2 = CFRunLoopTimerCreateWithHandler(NULL, CFAbsoluteTimeGetCurrent() + 1.0, 0.5, 0, 0, ^(CFRunLoopTimerRef tm) {
+      if (!g_ei_player) return;
+      void **p = (void **)g_ei_player;
+      fprintf(stderr, "[host] lcprobe player=%p [0x156]=%p [0x158]=%p\n", g_ei_player, p[0x156], p[0x158]);
+      if (mode >= 2 && p[0x156]) CORE_FN(void (*)(void *), 0x10010e708)(p[0x156]);
+    });
+    CFRunLoopAddTimer(CFRunLoopGetMain(), t2, kCFRunLoopCommonModes);
+  }
 }
 
 static void hooked_flush(id self, SEL _cmd) {

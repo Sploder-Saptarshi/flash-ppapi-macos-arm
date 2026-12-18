@@ -9,6 +9,7 @@ class Main {
   static function main() {
     flash.Lib.current.stage.frameRate = 30; flash.Lib.current.addChild(spr);
     spr.addEventListener(flash.events.Event.ENTER_FRAME, function(_) { n++; spr.graphics.clear(); spr.graphics.beginFill(0xff0000 + (n & 255)); spr.graphics.drawRect((n * 5) % 150, 10, 40, 40); });
+    try ExternalInterface.addCallback("lcnoop", function() {}) catch (e:Dynamic) {}
     var a = new LocalConnection(); var b = new LocalConnection();
     (cast a).client = { ping: function(m:String) log("SELF got '" + m + "'  <-- IN-PROCESS OK") };
     try { a.connect("_self1"); log("self connected"); } catch (e:Dynamic) { log("self connect ERROR " + e); }
