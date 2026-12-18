@@ -1,0 +1,21 @@
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+=== LC over file
+   1 [page] LC recv connected domain=localhost
+   1 [page] LC send #1 issued
+   1 [page] LC send #2 issued
+   1 [page] LC send #3 issued
+   1 [page] LC send #4 issued
+   1 [page] LC send listening domain=localhost
+   3 [page] LC send status level=error
+   1 [shim] [page] LC send status level=error
+2
+=== LC over http
+   1 [page] LC recv connected domain=127.0.0.1
+   1 [page] LC send #1 issued
+   1 [page] LC send #2 issued
+   1 [page] LC send #3 issued
+   1 [page] LC send #4 issued
+   4 [page] LC send status level=error
+   1 [shim] [page] LC send listening domain=127.0.0.1
+2

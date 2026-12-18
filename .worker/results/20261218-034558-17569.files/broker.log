@@ -1,0 +1,68 @@
+[broker] listening on 127.0.0.1:47625 host dir /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS
+[broker] client 1 spawn rc=0 pid=1906 url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_send.swf 200x100
+[broker] client 0 spawn rc=0 pid=1905 url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/lc_recv.swf 200x100
+[host] ei hooks installed slide=0x99b4000
+[host] ei hooks installed slide=0xb8bc000
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei evalJS(try { __flash__toXML(console.log("LC recv connected domain=localhost")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send listening domain=localhost")) ; } catch (e) { "<undefined/>"; })
+[host] resize 400x300 -> 200x100
+[host] resize 400x300 -> 200x100
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #1 issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #2 issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #3 issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #4 issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
+[broker] listening on 127.0.0.1:47625 host dir /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS
+[broker] client 0 spawn rc=0 pid=2215 url=http://127.0.0.1:8124/lc_recv.swf 0x0
+[broker] client 1 spawn rc=0 pid=2216 url=http://127.0.0.1:8124/lc_send.swf 0x0
+[host] ei hooks installed slide=0xd28c000
+[host] ei hooks installed slide=0xd6c8000
+[host] resize 72x72 -> 200x100
+[host] resize 72x72 -> 200x100
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei evalJS(try { __flash__toXML(console.log("LC send listening domain=127.0.0.1")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC recv connected domain=127.0.0.1")) ; } catch (e) { "<undefined/>"; })
+[host] resize 400x300 -> 200x100
+[host] resize 400x300 -> 200x100
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #1 issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #2 issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #3 issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send #4 issued")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("LC send status level=error")) ; } catch (e) { "<undefined/>"; })
