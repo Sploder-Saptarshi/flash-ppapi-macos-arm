@@ -210,3 +210,7 @@ Served over http://127.0.0.1:8123 the x86 Pepper plugin loads the SWF, but under
 
 ### x86 baseline attempt 6 (--disable-gpu --disable-gpu-compositing)
 No GPU crash this time, but the x86 Pepper (CN 34.0.0.388) `getCount()` still throws "An invalid exception was thrown" on every 1 s retry for 40 s, so no x86 Flash-timeline fps was obtained. Same page on arm64: FPS flash=51.3 pageRAF=21.7. The x86 baseline remains unavailable from CI.
+
+### x86 baseline attempts 7-10 (EI-free beacon SWF `tests/swf/fps4.swf`, no ExternalInterface needed)
+`tests/x86_baseline.sh` now has the SWF report its own fps via HTTP beacons (`/fps3.swf?k=N&fps=<10x>`), so the x86 side needs no EI. arm64 numbers: ~41-58 fps ramping to ~50 (e.g. 41.7/55.3/42.4 fps, 60 fps stage, headless).
+x86 Pepper under Rosetta (Electron 11.5 x64, --disable-gpu): CN 34.0.0.388 shows "not compatible with your region"; global 32.0.0.465 shows the same with a 2026 clock; with the runner clock set to 2020 (Jun / Dec 20) 32.0.0.465 and (Feb 10) 32.0.0.330 all show Adobe's "Please update to the latest version" overlay and never run the SWF (no beacons). So the x86 originals refuse to run in this setup (kill switch / update check, not a date issue); getting a baseline would need patching the x86 plugin or a real Mac with a working legacy Pepper. No x86 numbers exist.
