@@ -1,0 +1,27 @@
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+(node:1970) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[2828:1220/120057.967506:INFO:cpu_info.cc(53)] Available number of cores: 3
+[2826:1220/120058.090909:VERBOSE1:network_delegate.cc(32)] NetworkDelegate::NotifyBeforeURLRequest: http://127.0.0.1:8123/fps_http.html
+[2826:1220/120058.207405:VERBOSE1:simple_index_file.cc(583)] Simple Cache Index is being restored from disk.
+[2828:1220/120058.489531:VERBOSE1:script_context.cc(273)] Created context:
+  extension id:           (none)
+  frame:                  0x70007e22b0
+  URL:                    
+  context_type:           WEB_PAGE
+  effective extension id: (none)
+  effective context type: WEB_PAGE
+[2828:1220/120058.491202:VERBOSE1:script_context.cc(273)] Created context:
+  extension id:           (none)
+  frame:                  0x0
+  URL:                    
+  context_type:           UNSPECIFIED
+  effective extension id: (none)
+  effective context type: UNSPECIFIED
+[2828:1220/120058.493440:VERBOSE1:dispatcher.cc(373)] Num tracked contexts: 1
+[page] PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 32.0 r0
+[1970:1220/120058.795228:INFO:CONSOLE(2)] "PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 32.0 r0", source: http://127.0.0.1:8123/fps_http.html (2)
+[2828:1220/120058.853448:VERBOSE1:html_plugin_element.cc(647)] EMBED Plugin URL: "http://127.0.0.1:8123/fps3.swf"
+[2828:1220/120058.853832:VERBOSE1:html_plugin_element.cc(648)] Loaded URL: "http://127.0.0.1:8123/fps3.swf"
+NOT SANDBOXED
+[1970:1220/120105.459460:ERROR:network_service_instance_impl.cc(286)] Network service crashed, restarting service.
+Renderer process killed - see https://www.electronjs.org/docs/tutorial/application-debugging for potential debugging information.
