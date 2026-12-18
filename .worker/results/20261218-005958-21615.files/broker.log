@@ -1,0 +1,55 @@
+[broker] listening on 127.0.0.1:47625 host dir /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/plug/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS
+[broker] client 0 spawn rc=0 pid=47108 url=/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/anim.swf 400x300
+[host] ei hooks installed slide=0x9478000
+[broker] client done
+[broker] client 1 spawn rc=0 pid=47491 url=https://www.sploder.net/swf/creator5_b22.swf?v=15&copyaction=false&PHPSESSID=demo&userid=demo&username=demo&creationdate=20070102003743 0x0
+[broker] client 2 spawn rc=0 pid=47492 url=https://www.sploder.net/swf/TextureGenBridge.swf 1x1
+[host] ei hooks installed slide=0xa09c000
+[host] ei hooks installed slide=0x9c94000
+[host] resize 72x72 -> 1x1
+[host] resize 72x72 -> 860x600
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei evalJS(function __flash__arrayToXML(obj) {
+	var s = "<array>";
+	for (var i=0; i<obj.length; i++) {
+		s += "<property id=\"" + i + "\">" + __flash__toXML(obj[i]) + "</property>";
+	}
+	return s+"</array>";
+}
+fu)
+[host] ei addCallback(scrollEvent) player=0x700102f000 node=0x700115d040 vt=0x10a701118
+[host] ei evalJS(try { __flash__toXML(console.log("[TextureGenBridge] TextureGenBridge constructed")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("[TextureGenBridge] Stage available in constructor, setting mainStage")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(eval("\r		\r			function setupScrolling(objectID) {\r		    	\r		        var flashObject = document.getElementsByName(objectID)[0];\r		        var eventListenerObject = flashObject;)
+[host] ei evalJS(try { __flash__toXML(console.log("[TextureGenBridge] ADDED_TO_STAGE fired")) ; } catch (e) { "<undefined/>"; })
+[host] ei objectID
+[host] ei evalJS(try { __flash__toXML(setupScrolling("flashcontent")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("[TextureGenBridge] Stage references set up")) ; } catch (e) { "<undefined/>"; })
+[host] ei addCallback(renderTexture) player=0x700102f000 node=0x7001044040 vt=0x10ab09118
+[host] ei addCallback(endCreatorTest) player=0x700102f000 node=0x700115d0a8 vt=0x10a701118
+[host] ei addCallback(getBridgeVersion) player=0x700102f000 node=0x70010440a8 vt=0x10ab09118
+[host] ei addCallback(clearCache) player=0x700102f000 node=0x7001044110 vt=0x10ab09118
+[host] ei evalJS(try { __flash__toXML(console.log("[TextureGenBridge] ExternalInterface callbacks registered. Version=1.0.0")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("[TextureGenBridge] Bridge ready. Callbacks: renderTexture, getBridgeVersion, clearCache")) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(__textureBridge.onBridgeReady()) ; } catch (e) { "<undefined/>"; })
+[host] ei evalJS(try { __flash__toXML(console.log("[TextureGenBridge] notifyReady sent to JS")) ; } catch (e) { "<undefined/>"; })
+[host] resize 500x375 -> 1x1
+[host] input 3 events, window=0x805321680
+[host] window NSKVONotifying_NSWindow title=Open Location {{31, 592}, {480, 134}}
+[host] window NSKVONotifying_FP_FPWindow title=https://www.sploder.net/swf/creator5_b22.swf?v=15&copyaction=false&PHPSESSID=demo&userid=demo&username=demo&creationdate=20070102003743 {{0, 105}, {860, 632}}
+[host] fv=0x805449680 active=1 key=1 fr=FP_FPContentView
+[host] input 2 events, window=0x805321680
+[host] input 2 events, window=0x805321680
+[host] input 1 events, window=0x805321680
+[host] input 4 events, window=0x805321680
+[host] input 2 events, window=0x805321680
+[host] input 2 events, window=0x805321680
+[broker] client done
+[broker] client done
