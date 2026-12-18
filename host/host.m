@@ -14,22 +14,22 @@
 #include <limits.h>
 #include <stdlib.h>
 
-/* LocalConnection diagnostics: the core uses a SysV shm segment + POSIX semaphore; interpose to log (FLASH_TRACE). */
+/* LocalConnection: the core calls sem_open(name, O_CREAT) WITHOUT the mode/value varargs (garbage on the stack) and uses a SysV shm
+ * segment + that semaphore as its cross-process mailbox. Route the core's imports through wrappers that supply sane args (and log). */
 #include <semaphore.h>
 #include <sys/shm.h>
 #include <stdarg.h>
 #include <errno.h>
-#define LCI(new_, old_) __attribute__((used)) static struct { const void *n; const void *o; } _lci_##old_ __attribute__((section("__DATA,__interpose"))) = { (const void *)(unsigned long)&new_, (const void *)(unsigned long)&old_ }
+static int lc_trace(void) { static int t = -1; if (t < 0) t = getenv("FLASH_TRACE") != NULL; return t; }
 static sem_t *lc_sem_open(const char *n, int fl, ...) {
-  va_list ap; va_start(ap, fl); int mode = va_arg(ap, int); unsigned val = va_arg(ap, unsigned); va_end(ap);
-  sem_t *r = sem_open(n, fl, (mode_t)mode, val); int e = errno;
-  if (getenv("FLASH_TRACE")) fprintf(stderr, "[host] lc sem_open(%s, 0x%x, mode=%o, val=%u) -> %p errno=%d\n", n, fl, mode, val, (void *)r, r == SEM_FAILED ? e : 0);
+  sem_t *r = (fl & O_CREAT) ? sem_open(n, fl, (mode_t)0666, 1u) : sem_open(n, fl); int e = errno;
+  if (lc_trace()) fprintf(stderr, "[host] lc sem_open(%s, 0x%x) -> %p errno=%d\n", n, fl, (void *)r, r == SEM_FAILED ? e : 0);
   errno = e; return r; }
+static int lc_sem_wait(sem_t *s) { int r = sem_wait(s); int e = errno; if (lc_trace()) fprintf(stderr, "[host] lc sem_wait(%p) -> %d errno=%d\n", (void *)s, r, r ? e : 0); errno = e; return r; }
 static int lc_shmget(key_t k, size_t sz, int fl) { int r = shmget(k, sz, fl); int e = errno;
-  if (getenv("FLASH_TRACE")) fprintf(stderr, "[host] lc shmget(key=0x%x, %zu, 0%o) -> %d errno=%d\n", (unsigned)k, sz, fl, r, r < 0 ? e : 0); errno = e; return r; }
+  if (lc_trace()) fprintf(stderr, "[host] lc shmget(key=0x%x, %zu, 0%o) -> %d errno=%d\n", (unsigned)k, sz, fl, r, r < 0 ? e : 0); errno = e; return r; }
 static void *lc_shmat(int id, const void *a, int fl) { void *r = shmat(id, a, fl); int e = errno;
-  if (getenv("FLASH_TRACE")) fprintf(stderr, "[host] lc shmat(%d, 0%o) -> %p errno=%d\n", id, fl, r, r == (void *)-1 ? e : 0); errno = e; return r; }
-LCI(lc_sem_open, sem_open); LCI(lc_shmget, shmget); LCI(lc_shmat, shmat);
+  if (lc_trace()) fprintf(stderr, "[host] lc shmat(%d, 0%o) -> %p errno=%d\n", id, fl, r, r == (void *)-1 ? e : 0); errno = e; return r; }
 
 static FrameShm *g_shm;
 static void (*orig_flush)(id, SEL);
@@ -115,6 +115,8 @@ static void ei_install(const char *core_path) {
   core_strdup = CORE_FN(void *(*)(const char *), 0x1000c9808);
   void **slots = (void **)(0x100b76000 + g_slide);
   slots[0] = (void *)hk_eval; slots[1] = (void *)hk_callout; slots[2] = (void *)hk_addcb; slots[3] = (void *)hk_objid;
+  { void **g = (void **)(0x100b25000 + g_slide);   /* core's lazy-pointer slots */
+    g[(0x4d8) / 8] = (void *)lc_sem_open; g[(0x4e8) / 8] = (void *)lc_sem_wait; g[(0x528) / 8] = (void *)lc_shmget; g[(0x510) / 8] = (void *)lc_shmat; }
   if (g_ei_trace) fprintf(stderr, "[host] ei hooks installed slide=%#lx\n", (long)g_slide);
   /* static stages never flush: also service page->AS calls from a main-thread run-loop timer */
   CFRunLoopTimerRef t = CFRunLoopTimerCreateWithHandler(NULL, CFAbsoluteTimeGetCurrent() + 0.05, 0.01, 0, 0, ^(CFRunLoopTimerRef tm) { if (g_shm) ei_service_in(); });
