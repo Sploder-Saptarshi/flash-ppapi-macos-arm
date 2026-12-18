@@ -10,16 +10,21 @@ git config user.name "warm-worker"; git config user.email "warm-worker@users.nor
 branch=$(git rev-parse --abbrev-ref HEAD)
 push_results() {
   for i in 1 2 3 4 5; do
-    git pull --rebase -q origin "$branch" && git push -q origin "HEAD:$branch" && return 0
+    sync_branch; git push -q origin "HEAD:$branch" && return 0
     sleep 1
   done; return 1
+}
+sync_branch() {  # recover from a wedged rebase (race with client pushes)
+  git pull --rebase -q origin "$branch" 2>/dev/null && return 0
+  git rebase --abort 2>/dev/null; git merge --abort 2>/dev/null
+  git fetch -q origin "$branch" && git merge --no-edit -q FETCH_HEAD 2>/dev/null || { git reset -q --hard "origin/$branch" 2>/dev/null; }
 }
 echo "worker up on $branch ($(uname -m)), polling every ${POLL}s"
 while :; do
   now=$(date +%s)
   [ $((now-start)) -gt "$MAX_SECS" ] && { echo "max time reached"; break; }
   [ $((now-last)) -gt "$IDLE_SECS" ] && { echo "idle timeout"; break; }
-  git pull --rebase -q origin "$branch" 2>/dev/null
+  sync_branch
   ran=0
   for q in .worker/queue/*.sh; do
     [ -e "$q" ] || continue
