@@ -1,0 +1,24 @@
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+(node:1991) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[2775:1220/120101.822428:INFO:cpu_info.cc(53)] Available number of cores: 3
+[2775:1220/120102.364478:VERBOSE1:script_context.cc(273)] Created context:
+  extension id:           (none)
+  frame:                  0x70007e22b0
+  URL:                    
+  context_type:           WEB_PAGE
+  effective extension id: (none)
+  effective context type: WEB_PAGE
+[2775:1220/120102.367630:VERBOSE1:script_context.cc(273)] Created context:
+  extension id:           (none)
+  frame:                  0x0
+  URL:                    
+  context_type:           UNSPECIFIED
+  effective extension id: (none)
+  effective context type: UNSPECIFIED
+[2775:1220/120102.371036:VERBOSE1:dispatcher.cc(373)] Num tracked contexts: 1
+[page] PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 32.0 r0
+[1991:1220/120102.807432:INFO:CONSOLE(2)] "PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 32.0 r0", source: http://127.0.0.1:8123/fps_http.html (2)
+[2775:1220/120102.897321:VERBOSE1:html_plugin_element.cc(647)] EMBED Plugin URL: "http://127.0.0.1:8123/fps3.swf"
+[2775:1220/120102.898567:VERBOSE1:html_plugin_element.cc(648)] Loaded URL: "http://127.0.0.1:8123/fps3.swf"
+NOT SANDBOXED
+Renderer process killed - see https://www.electronjs.org/docs/tutorial/application-debugging for potential debugging information.
