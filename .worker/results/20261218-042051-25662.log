@@ -1,0 +1,13 @@
+      |                        ^~~
+1 warning generated.
+wrote dist/Flash.plugin/Contents/Resources/host/Flash Player.app/Contents/MacOS/core.bundle
+dist/Flash.plugin: replacing existing signature
+built dist/Flash.plugin
+dist/electron:
+flash-broker.js
+flash-cookies.js
+
+dist/Flash.plugin/Contents/Resources:
+flash-broker
+host
+dist/Flash.plugin/Contents/MacOS/FlashShim: Mach-O 64-bit bundle arm64
