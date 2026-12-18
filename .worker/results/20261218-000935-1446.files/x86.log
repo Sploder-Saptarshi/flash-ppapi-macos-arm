@@ -1,0 +1,107 @@
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+(node:6159) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+[6455:1218/001005.960045:VERBOSE1:gles2_cmd_decoder.cc(3854)] GL_EXT_packed_depth_stencil supported.
+[6630:1218/001005.967542:INFO:cpu_info.cc(53)] Available number of cores: 3
+[6455:1218/001006.734161:VERBOSE1:gles2_cmd_decoder.cc(3854)] GL_EXT_packed_depth_stencil supported.
+[6630:1218/001006.790976:VERBOSE1:script_context.cc(273)] Created context:
+  extension id:           (none)
+  frame:                  0x70007e22b0
+  URL:                    
+  context_type:           WEB_PAGE
+  effective extension id: (none)
+  effective context type: WEB_PAGE
+[6630:1218/001006.793314:VERBOSE1:script_context.cc(273)] Created context:
+  extension id:           (none)
+  frame:                  0x0
+  URL:                    
+  context_type:           UNSPECIFIED
+  effective extension id: (none)
+  effective context type: UNSPECIFIED
+[6630:1218/001006.795845:VERBOSE1:dispatcher.cc(373)] Num tracked contexts: 1
+[page] PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 34.0 r0
+[6159:1218/001007.173729:INFO:CONSOLE(2)] "PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 34.0 r0", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/fps.html (2)
+[page] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[6159:1218/001007.357315:INFO:CONSOLE(111)] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+    Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+    this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: electron/js2c/renderer_init.js (111)
+[6630:1218/001007.366125:VERBOSE1:html_plugin_element.cc(647)] EMBED Plugin URL: "file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/fps3.swf"
+[6630:1218/001007.371469:VERBOSE1:html_plugin_element.cc(648)] Loaded URL: "file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/fps3.swf"
+NOT SANDBOXED
+[6455:1218/001014.540272:VERBOSE1:gles2_cmd_decoder.cc(3854)] GL_EXT_packed_depth_stencil supported.
+[page] Uncaught TypeError: e.getCount is not a function
+[6159:1218/001014.814652:INFO:CONSOLE(3)] "Uncaught TypeError: e.getCount is not a function", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/fps.html (3)
+[6738:1218/001018.396903:VERBOSE1:statistics_recorder.cc(428)] Collections of all histograms
+Histogram: ChildProcess.FieldTrials.CreateFromShmemSuccess recorded 1 samples, mean = 1.0 (flags = 0x1)
+0  O                                                                         (0 = 0.0%)
+1  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+2  O                                                                         (0 = 0.0%) {100.0%}
+
+Histogram: SharedMemory.MapBlockedForSecurity recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: ThreadPool.DetachDuration.ContentChild.Background recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.DetachDuration.ContentChild.Foreground recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.HeartbeatLatencyMicroseconds.ContentChild.BackgroundTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.HeartbeatLatencyMicroseconds.ContentChild.UserBlockingTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.HeartbeatLatencyMicroseconds.ContentChild.UserVisibleTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksBeforeDetach.ContentChild.Background recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksBeforeDetach.ContentChild.Foreground recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksRunWhileQueuing.ContentChild.BackgroundTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksRunWhileQueuing.ContentChild.UserBlockingTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.NumTasksRunWhileQueuing.ContentChild.UserVisibleTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.TaskLatencyMicroseconds.ContentChild.BackgroundTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: ThreadPool.TaskLatencyMicroseconds.ContentChild.UserBlockingTaskPriority recorded 1 samples, mean = 4446.0 (flags = 0x1)
+0     ... 
+4434  ------------------------------------------------------------------------O (1 = 100.0%) {0.0%}
+5353  ... 
+
+Histogram: ThreadPool.TaskLatencyMicroseconds.ContentChild.UserVisibleTaskPriority recorded 0 samples (flags = 0x1)
+0 ... 
+
+Histogram: V8.Initializer.LoadV8Snapshot.Result recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+Histogram: V8.Initializer.OpenV8File.Result recorded 1 samples, mean = 0.0 (flags = 0x1)
+0  ------------------------------------------------------------------------O (1 = 100.0%)
+1  ... 
+
+
+[6159:1218/001028.690580:WARNING:gpu_process_host.cc(1267)] The GPU process has crashed 1 time(s)
+[6159:1218/001028.975186:ERROR:network_service_instance_impl.cc(286)] Network service crashed, restarting service.
+Renderer process killed - see https://www.electronjs.org/docs/tutorial/application-debugging for potential debugging information.

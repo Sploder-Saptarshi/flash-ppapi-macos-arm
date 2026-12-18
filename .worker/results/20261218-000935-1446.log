@@ -1,0 +1,61 @@
+If you do not agree, press CTRL-C and cancel this process immediately.
+Installing: 0.0%Installing: 0.0%Installing: 100.0%Installing: 100.0%Installing: -1.0%Installing: 88.4%Installing: 100.0%Install of Rosetta 2 finished successfully
+rosetta-ok
+../ppapi_cn.dmg: OK
+/tmp/ppdmg2
+/tmp/ppdmg2/.VolumeIcon.icns
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/_CodeSignature
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/_CodeSignature/CodeResources
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/CodeResources
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Helpers
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Helpers/FPInstallHelper
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Helpers/FPUninstallHelper
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Info.plist
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/MacOS
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/MacOS/Adobe Flash Player Install Manager
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/PkgInfo
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/Adobe Flash Player.pkg
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/AdobeBrandBadge.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/checkboxOff.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/checkboxOn.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/closeIcon.png
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/cs.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/cs.lproj/Localizable.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/de.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/de.lproj/Localizable.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/FPIMMain.nib
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/InfoPlist.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/English.lproj/Localizable.strings
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/es.lproj
+/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/es.lproj/Localizable.strings
+pkg=/tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/Adobe Flash Player.pkg
+Could not unarchive /tmp/ppdmg2/Install Adobe Pepper Flash Player.app/Contents/Resources/Adobe Flash Player.pkg (The operation couldn’t be completed. File exists)
+pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer
+pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer/PepperFlashPlayer.plugin.lzma
+lzma=pkgx/AdobeFlashPlayerComponent.pkg/Payload/Library/Internet Plug-Ins/PepperFlashPlayer/PepperFlashPlayer.plugin.lzma
+wrote pp.macho 15323905 bytes
+mach-o end 15323904 of 15323905
+pp.macho: Mach-O 64-bit bundle x86_64
+/Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/PepperFlashPlayer.plugin: replacing existing signature
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+node_modules/electron/dist/Electron.app/Contents/MacOS/Electron: Mach-O 64-bit executable x86_64
+== x86 Pepper under Rosetta
+6159 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron .
+6455 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (GPU).app/Contents/MacOS/Electron Helper (GPU) --type=gpu-process --field-trial-handle=1718379636,13826773018703408799,15108429678607345442,131072 --enable-features=WebComponentsV0Enabled --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess --no-sandbox --enable-logging=stderr --v=1 --gpu-preferences=MAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAA6AAAABwAAADgAAAAAAAAAOgAAAAAAAAA8AAAAAAAAAD4AAAAAAAAAAABAAAAAAAACAEAAAAAAAAQAQAAAAAAABgBAAAAAAAAIAEAAAAAAAAoAQAAAAAAADABAAAAAAAAOAEAAAAAAABAAQAAAAAAAEgBAAAAAAAAUAEAAAAAAABYAQAAAAAAAGABAAAAAAAAaAEAAAAAAABwAQAAAAAAAHgBAAAAAAAAgAEAAAAAAACIAQAAAAAAAJABAAAAAAAAmAEAAAAAAACgAQAAAAAAAKgBAAAAAAAAsAEAAAAAAAC4AQAAAAAAABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAAAAAAABwAAABAAAAAAAAAAAAAAAAgAAAAQAAAAAAAAAAAAAAAKAAAAEAAAAAAAAAAAAAAACwAAABAAAAAAAAAAAAAAAA0AAAAQAAAAAAAAAAEAAAAAAAAAEAAAAAAAAAABAAAABgAAABAAAAAAAAAAAQAAAAcAAAAQAAAAAAAAAAEAAAAIAAAAEAAAAAAAAAABAAAACgAAABAAAAAAAAAAAQAAAAsAAAAQAAAAAAAAAAEAAAANAAAAEAAAAAAAAAAEAAAAAAAAABAAAAAAAAAABAAAAAYAAAAQAAAAAAAAAAQAAAAHAAAAEAAAAAAAAAAEAAAACAAAABAAAAAAAAAABAAAAAoAAAAQAAAAAAAAAAQAAAALAAAAEAAAAAAAAAAEAAAADQAAABAAAAAAAAAABgAAAAAAAAAQAAAAAAAAAAYAAAAGAAAAEAAAAAAAAAAGAAAABwAAABAAAAAAAAAABgAAAAgAAAAQAAAAAAAAAAYAAAAKAAAAEAAAAAAAAAAGAAAACwAAABAAAAAAAAAABgAAAA0AAAA= --enable-logging=stderr --v=1 --shared-files
+6563 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1718379636,13826773018703408799,15108429678607345442,131072 --enable-features=WebComponentsV0Enabled --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess --lang=en-US --service-sandbox-type=network --no-sandbox --enable-logging=stderr --v=1 --enable-logging=stderr --v=1 --shared-files
+electron 11.5.0 chrome 87.0.4280.141 arch x64
+[page] PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 34.0 r0
+[6159:1218/001007.173729:INFO:CONSOLE(2)] "PLUGINS=Chromium PDF Viewer:Portable Document Format|Chromium PDF Viewer:|Shockwave Flash:Shockwave Flash 34.0 r0", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/wor
+[6630:1218/001007.366125:VERBOSE1:html_plugin_element.cc(647)] EMBED Plugin URL: "file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/fps3.swf"
+[6630:1218/001007.371469:VERBOSE1:html_plugin_element.cc(648)] Loaded URL: "file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/fps3.swf"
+[page] Uncaught TypeError: e.getCount is not a function
+[6159:1218/001014.814652:INFO:CONSOLE(3)] "Uncaught TypeError: e.getCount is not a function", source: file:///Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/work/x86/el/fps.html (3)
+Retired
+== our arm64
+electron 11.5.0 chrome 87.0.4280.141 arch arm64
+[page] FPS flash=58.2 pageRAF=31.0
