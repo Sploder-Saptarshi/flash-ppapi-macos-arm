@@ -1,0 +1,1 @@
+tools/ghidra_run.sh: line 3: /opt/homebrew/Cellar/ghidra/12.2/libexec/support/analyzeHeadless: No such file or directory
