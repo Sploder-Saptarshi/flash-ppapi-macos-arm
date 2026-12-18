@@ -1,1 +1,1 @@
-tail -c 1500 ~/gx86proj/import.log; ps aux | grep -c "[a]nalyzeHeadless\|[g]hidra"; uptime
+ls -la ~/gx86proj/ ; ls /opt/homebrew/Cellar/ghidra 2>&1 | head -2; brew list ghidra >/dev/null 2>&1 && echo installed || echo notinstalled
