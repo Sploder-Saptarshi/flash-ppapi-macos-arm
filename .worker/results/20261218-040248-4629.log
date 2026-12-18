@@ -1,0 +1,7 @@
+     210 /Users/runner/work/flash-ppapi-macos-arm/flash-ppapi-macos-arm/.worker/results/20261218-040248-4629.files/dec_clean.txt
+INFO  FindStr.java> STR LocalConnection.send @ 1009e1445 (GhidraScript)  
+INFO  FindStr.java>    xref from 1001111a0 fn=FUN_1001110b8@1001110b8 (GhidraScript)  
+INFO  FindStr.java>    xref from 100110454 fn=FUN_1001101d8@1001101d8 (GhidraScript)  
+INFO  FindStr.java> STR allowDomain @ 1009e13f6 (GhidraScript)  
+INFO  FindStr.java>    xref from 10010df3c fn=FUN_10010dedc@10010dedc (GhidraScript)  
+INFO  FindStr.java>    xref from 10010d494 fn=FUN_10010d348@10010d348 (GhidraScript)  
