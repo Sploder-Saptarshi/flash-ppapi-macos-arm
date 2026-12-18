@@ -1,0 +1,13 @@
+[32m==>[0m [1mInstalling [32mghidra[39m[0m
+[34m==>[0m [1mPouring ghidra--12.2.arm64_tahoe.bottle.1.tar.gz[0m
+🍺  /opt/homebrew/Cellar/ghidra/12.2: 5,315 files, 800.9MB
+G=/opt/homebrew/Cellar/ghidra/12.2/libexec
+total 29936
+drwxr-xr-x   3 runner  staff        96 Dec 18 01:09 .
+drwxr-x---+ 43 runner  staff      1376 Dec 18 01:09 ..
+-rwxr-xr-x   1 runner  staff  15323680 Dec 18 01:11 pp.macho
+ERROR Invalid PNG data at 00479f96 (PngDataType)  
+ERROR Invalid PNG data at 005226eb (PngDataType)  
+ERROR Invalid PNG data at 0053c307 (PngDataType)  
+ERROR Invalid PNG data at 00b0d130 (PngDataType)  
+INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)  
