@@ -217,3 +217,6 @@ x86 Pepper under Rosetta (Electron 11.5 x64, --disable-gpu): CN 34.0.0.388 shows
 
 ### scrollEvent probe (tests/scrollev.sh, WHEEL=20000)
 Sent 8 mouseWheel events over the ppg.php editor plus a synthetic window `scroll`/`wheel` event at 20 s. No `ei invoke` (page->AS) line appeared: wheel over the embed is consumed by the plugin (forwarded as EV_WHEEL) rather than reaching the page's setupScrolling listener, so the page never calls `scrollEvent`. Not a failure of the bridge (page->AS calls are verified with ei3/so tests); whether Pepper Flash behaves identically is unverified. SWF-side addcb for scrollEvent/renderTexture/getBridgeVersion/endCreatorTest/clearCache all OK.
+
+### scrollEvent direct call (verified)
+Page JS `document.querySelector('object').scrollEvent(-1)` on the real ppg.php editor (creator5_b22.swf, sandbox+broker): `typeof scrollEvent == function`, shim logs `CallFunction <invoke name="scrollEvent" ...>`, the call returns (undefined, the AS handler is void). So the page->AS scrollEvent path works end-to-end on the Sploder editor; the earlier wheel probe simply never made the page's own listener fire (wheel is consumed by the plugin).
